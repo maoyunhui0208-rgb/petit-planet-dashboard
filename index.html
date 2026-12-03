@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>星布谷地 · 创作者活动核查看板</title>
+  <title>活动参与核查看板 · 模板</title>
   <style>
 :root{
   --ink:#19233b; --muted:#657189; --line:#e5e9f1; --bg:#f5f7fb;
@@ -61,6 +61,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .rank .track{background:#f0edff;border-radius:5px;height:11px}
 .rank .track i{display:block;height:100%;background:var(--accent);border-radius:5px}
 .rank b{text-align:right;font-size:13px}
+.rank.clickable{cursor:pointer;border-radius:10px;padding:8px 10px;margin:6px -10px;transition:background .15s}
+.rank.clickable:hover{background:var(--tint)}
 
 /* toolbar */
 .toolbar{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center;margin:24px 0 12px}
@@ -99,6 +101,12 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
 .pill.unknown{background:#eef1f7;color:var(--muted)}
 .tag{display:inline-block;background:var(--tint);color:#453a88;border-radius:5px;padding:2px 7px;font-size:12px;margin:2px 4px 2px 0}
 
+/* 分组视图 · 平台账号格 */
+.plat-cell{min-width:150px}
+.plat-cell .title{max-width:170px;font-size:13px}
+.plat-cell.empty{color:var(--muted);text-align:center}
+.title.static{color:var(--muted);cursor:default}
+
 /* pagination */
 .pagination{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:14px}
 .pagination button:disabled{opacity:.4;cursor:not-allowed}
@@ -106,6 +114,83 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 12px}
 .section-head h2{font-size:18px;margin:0}
 .note-box{font-size:13px;line-height:1.8;padding:14px 18px;background:#f0edff;border-radius:8px;color:#453a88;margin:16px 0}
+
+.creator-row{cursor:pointer}
+.creator-row:hover td{background:#f7f6ff}
+
+/* 备注列：折叠两行，避免竖排单字 */
+.td-note{max-width:200px}
+.td-note .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 创作者详情抽屉 */
+.drawer-overlay{position:fixed;inset:0;background:rgba(20,28,48,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,92vw);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(20,28,48,.18)}
+.drawer.open{transform:translateX(0)}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{margin:0;font-size:18px}
+.drawer-head .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1;cursor:pointer}
+.drawer-body{padding:18px 22px;overflow-y:auto;flex:1}
+.drawer-section{margin-bottom:22px}
+.drawer-section h4{margin:0 0 10px;font-size:14px}
+.drawer-section h4 small{color:var(--muted);font-weight:400}
+.account-chips{display:flex;flex-wrap:wrap;gap:10px}
+.account-chip{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:150px;flex:1}
+.account-chip .plat{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.account-chip a{color:var(--accent);text-decoration:none;font-size:13px;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-chip .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.trend-svg{width:100%;height:auto}
+.live-row,.work-row{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.live-row .row-top,.work-row .row-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.live-row .kpis-mini{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.mini{font-size:12px;color:var(--muted)}
+.mini b{display:block;font-size:15px;color:var(--ink)}
+.work-row .title{color:var(--accent);text-decoration:none;font-size:13px}
+.work-row .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.empty-sm{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* 趋势柱可点击 / 选中态 */
+.bar-col.clickable{cursor:pointer;border-radius:8px;padding:4px 2px;transition:background .15s}
+.bar-col.clickable:hover{background:var(--tint)}
+.bar-col.active{background:var(--tint)}
+.bar-col.active .bar{background:var(--nav)}
+.bar-col .bar.pre{background:#b9b2e6}
+.delta-row{margin-top:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+.delta{display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;margin:0 2px}
+.delta.up{background:#e6f4f2;color:var(--green)}
+.delta.down{background:#fbecec;color:var(--red)}
+.delta.flat{background:#eef1f7;color:var(--muted)}
+
+/* 当日概览 */
+.day-summary{margin-top:20px}
+.day-summary .day-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.day-summary .day-head h2{margin:0;font-size:17px}
+.day-stats{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 14px}
+.day-stat{background:var(--bg);border-radius:10px;padding:12px 16px;min-width:120px}
+.day-stat .label{font-size:12px;color:var(--muted)}
+.day-stat .value{font-size:22px;font-weight:700;margin-top:2px}
+.day-creators{display:grid;gap:8px}
+.day-creator{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.day-creator .views{font-variant-numeric:tabular-nums}
+.day-creator .vc{color:var(--muted);font-size:12px}
+
+/* 两日对比 */
+.compare-toolbar{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+.compare-toolbar label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.compare-table{width:100%;border-collapse:collapse;font-size:14px}
+.compare-table th,.compare-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+.compare-table th:first-child,.compare-table td:first-child{text-align:left}
+.compare-table .metric{color:var(--muted)}
+.compare-diff{display:inline-flex;border-radius:5px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.compare-diff.up{background:#e6f4f2;color:var(--green)}
+.compare-diff.down{background:#fbecec;color:var(--red)}
+.compare-diff.flat{background:#eef1f7;color:var(--muted)}
+.compare-sets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.compare-set{border:1px solid var(--line);border-radius:10px;padding:12px}
+.compare-set h4{margin:0 0 8px;font-size:13px}
+.compare-set .names{font-size:13px;color:var(--ink)}
+.compare-set .empty{padding:8px;text-align:center}
 
 @media(max-width:1000px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -119,7 +204,7 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
   input[type=text]{min-width:100%}
 }
 
-  </style>
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -139,8 +224,10 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
     <div class="meta-line" id="meta-line"></div>
     <div class="note-box" id="note-box"></div>
 
+    <!-- KPI -->
     <section class="kpis" id="kpis"></section>
 
+    <!-- 状态分层 + Top 达人 -->
     <section class="grid">
       <div class="panel">
         <h2>参与状态分层</h2>
@@ -154,12 +241,28 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
       </div>
     </section>
 
+    <!-- 每日趋势 -->
     <section class="panel" style="margin-top:20px">
       <h2>每日发布与播放趋势</h2>
-      <div class="note">活动窗口内按发布日期聚合</div>
+      <div class="note">活动窗口内按发布日期聚合；点击柱状图下钻当天明细，再次点击取消</div>
       <div id="trend"></div>
     </section>
 
+    <!-- 当日概览（下钻日期后展示） -->
+    <section class="panel day-summary" id="day-summary"></section>
+
+    <!-- 两日趋势对比 -->
+    <section class="panel" id="compare-panel">
+      <h2>两日趋势对比</h2>
+      <div class="note">选择两个日期，对比视频数、播放量与参与达人变化</div>
+      <div class="compare-toolbar">
+        <label>基准日 <select id="cmp-a"></select></label>
+        <label>对比日 <select id="cmp-b"></select></label>
+      </div>
+      <div id="compare-body"></div>
+    </section>
+
+    <!-- 达人总览 -->
     <section class="section-head">
       <div>
         <h2>达人总览</h2>
@@ -174,6 +277,7 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
             <option value="tiktok">TikTok</option>
             <option value="youtube">YouTube</option>
             <option value="instagram">Instagram</option>
+            <option value="twitch">Twitch</option>
           </select>
         </label>
         <label>参与状态
@@ -195,7 +299,7 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
       <table>
         <thead>
           <tr>
-            <th>达人</th><th>平台</th><th class="num">粉丝</th><th class="num">均播</th><th class="num">互动率</th>
+            <th>创作者</th><th>TikTok</th><th>Instagram</th><th>YouTube</th><th>Twitch</th>
             <th class="num">窗口视频</th><th class="num">窗口播放</th><th>标签合规</th><th>身份</th><th>状态</th><th>备注</th>
           </tr>
         </thead>
@@ -208,6 +312,7 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
       </div>
     </div>
 
+    <!-- 视频明细 -->
     <section class="section-head">
       <div>
         <h2>活动视频明细</h2>
@@ -215,7 +320,19 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
       </div>
     </section>
     <div class="toolbar">
-      <div class="filters"><span style="font-size:13px;color:var(--muted)">筛选条件与达人表联动</span></div>
+      <div class="filters">
+        <label>日期
+          <select id="video-date"><option value="all">全部日期</option></select>
+        </label>
+        <label>排序
+          <select id="video-sort">
+            <option value="latest">最新发布</option>
+            <option value="views">播放最高</option>
+            <option value="likes">点赞最高</option>
+          </select>
+        </label>
+        <span style="font-size:13px;color:var(--muted)">与达人表筛选联动</span>
+      </div>
       <button class="primary" id="export-videos">导出视频 CSV</button>
     </div>
     <div class="table-wrap">
@@ -234,6 +351,36 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
         <button id="video-next">下一页</button>
       </div>
     </div>
+
+    <!-- 创作者详情抽屉 -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="创作者详情">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawer-name"></h3>
+          <div class="sub" id="drawer-meta"></div>
+        </div>
+        <button id="drawer-close" class="icon-btn" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-section">
+          <h4>各平台账号</h4>
+          <div id="drawer-accounts" class="account-chips"></div>
+        </div>
+        <div class="drawer-section">
+          <h4>每日播放与作品趋势 <small>（浅色柱为开播前预热期）</small></h4>
+          <div id="drawer-trend"></div>
+        </div>
+        <div class="drawer-section">
+          <h4>直播记录</h4>
+          <div id="drawer-live"></div>
+        </div>
+        <div class="drawer-section">
+          <h4>窗口内作品</h4>
+          <div id="drawer-works"></div>
+        </div>
+      </div>
+    </aside>
   </main>
 
   <script>
@@ -241,11 +388,11 @@ window.CAMPAIGN_DATA = {
   "meta": {
     "campaignName": "星布谷地 · 活动参与核查看板",
     "campaignNameEn": "PETIT PLANET CAMPAIGN",
-    "generatedAt": "2026-12-01 15:23",
+    "generatedAt": "2026-12-03 12:35",
     "source": "社媒公开数据（TikTok / YouTube / Instagram）",
     "window": {
       "gte": "2026-12-01",
-      "lte": "2026-12-01"
+      "lte": "2026-12-03"
     },
     "requiredHashtags": [
       "petitplanet",
@@ -258,7 +405,7 @@ window.CAMPAIGN_DATA = {
       "petitplanetcc",
       "finalbetatest"
     ],
-    "note": "活动窗口 2026-12-01 当天；当日内容存在入库延迟，未检索到不代表当日未发布。"
+    "note": "活动窗口 2026-12-01 ~ 2026-12-03；当日视频存在入库延迟，未检索到不代表当日未发布。"
   },
   "creators": [
     {
@@ -286,7 +433,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC9g_kZP583aJWIBzy2jO-3g",
@@ -313,7 +461,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCWIwwcRa89gzqZ85_JA4RNQ",
@@ -340,7 +489,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCSl4r2KPT6Wo2lqCv02kcbg",
@@ -367,7 +517,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC_0e2aDouIKzGUr87dWCc4w",
@@ -394,7 +545,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC1wCuCy3YvhGQdFEeN0hqAw",
@@ -421,7 +573,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCovdcIqLtEAFaVAM5epAWdg",
@@ -448,7 +601,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCKaUQvn9QoDW8OQDM7tqUOg",
@@ -475,7 +629,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCMdAykDknIvNwwQ5LRRb7Kw",
@@ -502,7 +657,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCi_CWOrVA6Bp5_vKqkOhwTQ",
@@ -529,7 +685,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC82vPW2862h-hab7r3Sr0Mw",
@@ -556,7 +713,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCuwVgPq6J-b6kTJy8mP8bPA",
@@ -583,7 +741,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC0Wba6lFuNUBu4R-qnLlMrA",
@@ -610,7 +769,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCuBYfcqbO09tTequ1DV5irA",
@@ -637,7 +797,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCCLVf7wyOpUmB63mVpJmU5w",
@@ -664,7 +825,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCGNa066kviH0E3ua4lwLFeg",
@@ -691,7 +853,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCZfI8s2f205BNInORuLM9FA",
@@ -718,7 +881,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCvCY0TSC-wTEWgDhr2BoZ0A",
@@ -745,7 +909,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC65KOqDTOiH8eJQEDdnpLSQ",
@@ -772,7 +937,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC0hxBp0zlYW-ZXKMHVyK8lA",
@@ -799,7 +965,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCCbItq0Nj7SWQONpI0wfPtQ",
@@ -826,7 +993,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UC6jcp2UXC8AXiAcLwGLRfeQ",
@@ -853,7 +1021,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCsuVxi8Kll6hFN90vaauqCQ",
@@ -880,7 +1049,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCzVnWzvQkrIGUyaQmSfVFbQ",
@@ -907,7 +1077,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCDaEUT_FTPFzq-SGidaS91Q",
@@ -934,7 +1105,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCe5fA1c5gwyrh9KPzfBMsrQ",
@@ -961,7 +1133,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCVkbqCidwq2X2pevAe6zr5w",
@@ -988,7 +1161,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCVd7qm7ldfwtupww4paiE2w",
@@ -1015,7 +1189,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCAgSsJ2JDzFEZ0ydS3FTt0A",
@@ -1042,7 +1217,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UChCikcmTwSRj28QXqvtzKWg",
@@ -1069,7 +1245,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCg54UsGrbD8p3m6bTX8UZdw",
@@ -1096,7 +1273,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCcS_Jvi-IvmtWR97Mv5VOIA",
@@ -1123,7 +1301,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "UCs6_-KVYvrOpkpGZ9nr1A5w",
@@ -1150,7 +1329,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7406087072920978478",
@@ -1177,7 +1357,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6816627163552695302",
@@ -1204,7 +1385,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6806215527557481474",
@@ -1231,7 +1413,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6645733149270392838",
@@ -1258,7 +1441,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7597463873519617037",
@@ -1285,7 +1469,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6773354992826745862",
@@ -1312,7 +1497,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7129093065177056302",
@@ -1339,7 +1525,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6970723348171064322",
@@ -1366,7 +1553,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7576897904796976135",
@@ -1393,7 +1581,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7458869611368154117",
@@ -1420,7 +1609,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7165148540254028846",
@@ -1447,7 +1637,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7024025057077232641",
@@ -1474,7 +1665,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7437748316463891464",
@@ -1501,7 +1693,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7234575215103362055",
@@ -1528,7 +1721,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7144590911913329690",
@@ -1555,7 +1749,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6959612245983265797",
@@ -1573,16 +1768,23 @@ window.CAMPAIGN_DATA = {
       "engagementRate": 14.1,
       "lastPublishDate": "2026-12-01",
       "audience": {},
-      "windowVideos": 0,
-      "windowViews": 0,
-      "windowLikes": 0,
-      "windowComments": 0,
-      "windowShares": 0,
-      "status": "no_video",
-      "tagCompliance": "n/a",
+      "windowVideos": 1,
+      "windowViews": 8033,
+      "windowLikes": 582,
+      "windowComments": 107,
+      "windowShares": 337,
+      "status": "missing_tag",
+      "tagCompliance": "partial",
       "identityStatus": "unknown",
-      "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "bestVideoUrl": "https://www.tiktok.com/@luciamiauvy/video/7714094628265348372",
+      "note": "窗口内有相关视频，但必备标签不齐",
+      "daily": [
+        {
+          "date": "2026-12-01",
+          "videos": 1,
+          "views": 8033
+        }
+      ]
     },
     {
       "uid": "7391508482753168391",
@@ -1609,7 +1811,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7289850345509291014",
@@ -1636,7 +1839,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7072118584685003803",
@@ -1663,7 +1867,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6996330126372045850",
@@ -1690,7 +1895,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7138474544507880474",
@@ -1708,16 +1914,28 @@ window.CAMPAIGN_DATA = {
       "engagementRate": 5.5,
       "lastPublishDate": "2026-12-01",
       "audience": {},
-      "windowVideos": 0,
-      "windowViews": 0,
-      "windowLikes": 0,
-      "windowComments": 0,
-      "windowShares": 0,
-      "status": "no_video",
-      "tagCompliance": "n/a",
+      "windowVideos": 5,
+      "windowViews": 10087,
+      "windowLikes": 846,
+      "windowComments": 11,
+      "windowShares": 269,
+      "status": "missing_tag",
+      "tagCompliance": "partial",
       "identityStatus": "unknown",
-      "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "bestVideoUrl": "https://www.tiktok.com/@dailycozyseenam/video/7714357551709572360",
+      "note": "窗口内有相关视频，但必备标签不齐",
+      "daily": [
+        {
+          "date": "2026-12-01",
+          "videos": 2,
+          "views": 9521
+        },
+        {
+          "date": "2026-12-02",
+          "videos": 3,
+          "views": 566
+        }
+      ]
     },
     {
       "uid": "7280839080886830081",
@@ -1744,7 +1962,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6634601505499365377",
@@ -1771,7 +1990,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7021900863850529794",
@@ -1798,7 +2018,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "6880835425612465154",
@@ -1825,7 +2046,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "7411499822609384454",
@@ -1852,7 +2074,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "67690528272",
@@ -1879,7 +2102,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "60514388863",
@@ -1906,7 +2130,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "28329932530",
@@ -1933,7 +2158,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "32258322569",
@@ -1951,16 +2177,23 @@ window.CAMPAIGN_DATA = {
       "engagementRate": 5.3,
       "lastPublishDate": "2026-12-01",
       "audience": {},
-      "windowVideos": 0,
-      "windowViews": 0,
-      "windowLikes": 0,
-      "windowComments": 0,
+      "windowVideos": 1,
+      "windowViews": 1935,
+      "windowLikes": 86,
+      "windowComments": 4,
       "windowShares": 0,
-      "status": "no_video",
-      "tagCompliance": "n/a",
+      "status": "missing_tag",
+      "tagCompliance": "partial",
       "identityStatus": "unknown",
-      "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "bestVideoUrl": "https://www.instagram.com/p/DgYsi4-TG0E/",
+      "note": "窗口内有相关视频，但必备标签不齐",
+      "daily": [
+        {
+          "date": "2026-12-01",
+          "videos": 1,
+          "views": 1935
+        }
+      ]
     },
     {
       "uid": "78454923913",
@@ -1987,7 +2220,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "30384166051",
@@ -2014,7 +2248,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "72131300415",
@@ -2041,7 +2276,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "53705725697",
@@ -2068,7 +2304,8 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     },
     {
       "uid": "51271074986",
@@ -2095,15 +2332,3636 @@ window.CAMPAIGN_DATA = {
       "tagCompliance": "n/a",
       "identityStatus": "unknown",
       "bestVideoUrl": "",
-      "note": "窗口内未检索到活动视频；当日视频可能尚未入库"
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UCWghAuUSbtjm5gDW9JJ7kVA",
+      "platform": "youtube",
+      "username": "imchanelokay",
+      "nickname": "imchanelokay",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@ImChanelOkay",
+      "country": "",
+      "language": "en",
+      "industry": "",
+      "followers": 31,
+      "videoCount": 8,
+      "avgViews": 109,
+      "engagementRate": 6.1,
+      "lastPublishDate": "2026-11-03",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UCvk4wE32YLgO7MhSBNDx2Xw",
+      "platform": "youtube",
+      "username": "ripryofficial",
+      "nickname": "ripryofficial",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@RIPryOfficial",
+      "country": "泰国",
+      "language": "th",
+      "industry": "",
+      "followers": 11500,
+      "videoCount": 928,
+      "avgViews": 2613,
+      "engagementRate": 4.4,
+      "lastPublishDate": "2026-10-04",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UClfCR1L0iG7mbXHnsZF3LKw",
+      "platform": "youtube",
+      "username": "veshurik",
+      "nickname": "veshurik",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@veshurik",
+      "country": "美国",
+      "language": "ru",
+      "industry": "",
+      "followers": 503,
+      "videoCount": 337,
+      "avgViews": 132,
+      "engagementRate": 2.9,
+      "lastPublishDate": "2026-11-28",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UC-xnnqSR2UzEnR8nys52-Lw",
+      "platform": "youtube",
+      "username": "ajayyp",
+      "nickname": "ajayyp",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@AJayyP",
+      "country": "",
+      "language": "en",
+      "industry": "",
+      "followers": 19800,
+      "videoCount": 351,
+      "avgViews": 2938,
+      "engagementRate": 1.1,
+      "lastPublishDate": "2026-11-30",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UCkux7PxaZWFrBA6PBCe9xlw",
+      "platform": "youtube",
+      "username": "blinchikkks",
+      "nickname": "blinchikkks",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@blinchikkks",
+      "country": "俄罗斯",
+      "language": "en",
+      "industry": "",
+      "followers": 7000,
+      "videoCount": 438,
+      "avgViews": 4079,
+      "engagementRate": 5,
+      "lastPublishDate": "2026-12-03",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UCLNGXLxEtM12gWvltmVpYFw",
+      "platform": "youtube",
+      "username": "itskyovt",
+      "nickname": "itskyovt",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@itsKyoVT",
+      "country": "",
+      "language": "id",
+      "industry": "",
+      "followers": 4350,
+      "videoCount": 305,
+      "avgViews": 789,
+      "engagementRate": 11.5,
+      "lastPublishDate": "2026-11-26",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "6930707368414020613",
+      "platform": "tiktok",
+      "username": "bruhofsteel",
+      "nickname": "BruhOfSteel",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@bruhofsteel",
+      "country": "US",
+      "language": "en",
+      "industry": "",
+      "followers": 816,
+      "videoCount": 436,
+      "avgViews": 1112,
+      "engagementRate": 8.5,
+      "lastPublishDate": "2026-11-30",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "7062915052953355310",
+      "platform": "tiktok",
+      "username": "sweetsncozy",
+      "nickname": "SweetsnCozy",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@sweetsncozy",
+      "country": "US",
+      "language": "en",
+      "industry": "",
+      "followers": 362,
+      "videoCount": 242,
+      "avgViews": 317,
+      "engagementRate": 3.5,
+      "lastPublishDate": "2026-11-21",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "6727794260949009413",
+      "platform": "tiktok",
+      "username": "imchanelokay",
+      "nickname": "Chanel",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@imchanelokay",
+      "country": "US",
+      "language": "en",
+      "industry": "",
+      "followers": 156,
+      "videoCount": 17,
+      "avgViews": 559,
+      "engagementRate": 6,
+      "lastPublishDate": "2026-11-18",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "7504450443583652882",
+      "platform": "tiktok",
+      "username": "cutebyxd",
+      "nickname": "Cuteby",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@cutebyxd",
+      "country": "ID",
+      "language": "en",
+      "industry": "",
+      "followers": 17390,
+      "videoCount": 1005,
+      "avgViews": 15396,
+      "engagementRate": 9.2,
+      "lastPublishDate": "2026-12-02",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "7230036115469206554",
+      "platform": "tiktok",
+      "username": "itskyovt",
+      "nickname": "Kyō 可叶",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@itskyovt",
+      "country": "ID",
+      "language": "en",
+      "industry": "",
+      "followers": 2488,
+      "videoCount": 135,
+      "avgViews": 699,
+      "engagementRate": 7.3,
+      "lastPublishDate": "2026-12-01",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "7100429324319605802",
+      "platform": "tiktok",
+      "username": "hobikage_games",
+      "nickname": "⛅️YT: hobikage_games🌱",
+      "avatarUrl": "",
+      "profileUrl": "https://www.tiktok.com/@hobikage_games",
+      "country": "US",
+      "language": "en",
+      "industry": "",
+      "followers": 38853,
+      "videoCount": 376,
+      "avgViews": 2799,
+      "engagementRate": 6.7,
+      "lastPublishDate": "2026-12-03",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "1983433836",
+      "platform": "instagram",
+      "username": "itskyovt",
+      "nickname": "itsKyoVT 可叶",
+      "avatarUrl": "",
+      "profileUrl": "https://www.instagram.com/itskyovt/",
+      "country": "ID",
+      "language": "en",
+      "industry": "",
+      "followers": 1268,
+      "videoCount": 45,
+      "avgViews": 720,
+      "engagementRate": 6.6,
+      "lastPublishDate": "2026-11-23",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
+    },
+    {
+      "uid": "UCPF7N74pE-fh06t7ALb_CXw",
+      "platform": "youtube",
+      "username": "GagalPaham",
+      "nickname": "GagalPaham",
+      "avatarUrl": "",
+      "profileUrl": "http://www.youtube.com/@GagalPaham",
+      "country": "印度尼西亚",
+      "language": "id",
+      "industry": "",
+      "followers": 26000,
+      "videoCount": 0,
+      "avgViews": 179,
+      "engagementRate": 2.4,
+      "lastPublishDate": "2026-11-28",
+      "audience": {},
+      "windowVideos": 0,
+      "windowViews": 0,
+      "windowLikes": 0,
+      "windowComments": 0,
+      "windowShares": 0,
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "bestVideoUrl": "",
+      "note": "窗口内未检索到活动视频",
+      "daily": []
     }
   ],
-  "videos": [],
-  "dailyTrend": []
+  "videos": [
+    {
+      "platform": "tiktok",
+      "creatorUid": "7138474544507880474",
+      "creatorUsername": "dailycozyseenam",
+      "title": "Petit Planet | ส่องสินค้าประจำฤดูกาลแบบไวๆ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ ตอนเทสยังไม่มีตู้ชุดตัวละครผู้ชาย (ไร้ฝน) แต่ตอนเปิดจริงจะมีชุดผู้ชายเพิ่มเข้ามาด้วยค่ะ ดูจาก PV ใหม่ล่าสุดของออฟฟิเชียลได้เลย ⭐ เซ็ตเสื้อผ้า \"เมฆาฟ้าใส\" ⭐ เฟอร์นิเจอร์ธีม \"ดาวต้นอ่อนลูก้า\" รอดูของจริงตอนเกมอีกทีนะคะ #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 10:45:45+00:00",
+      "views": 201,
+      "likes": 11,
+      "comments": 0,
+      "shares": 3,
+      "engagementRate": "6.97",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714656061310946568"
+    },
+    {
+      "platform": "tiktok",
+      "creatorUid": "7138474544507880474",
+      "creatorUsername": "dailycozyseenam",
+      "title": "Petit Planet | ส่องของในตู้กาชา \"ที่พำนักทุ่งดอกไม้\" (Floradise) แบบไวๆ 🌸✨ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ *รายละเอียดอาจมีการเปลี่ยนแปลงตอนเซิร์ฟเปิดจริงนะคะ* #PetitPlanet #PetitPlanet1204 #Floradise #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:53:50+00:00",
+      "views": 266,
+      "likes": 15,
+      "comments": 0,
+      "shares": 2,
+      "engagementRate": "6.39",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "floradise",
+        "dailycozyseenam"
+      ],
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642685276982536"
+    },
+    {
+      "platform": "tiktok",
+      "creatorUid": "7138474544507880474",
+      "creatorUsername": "dailycozyseenam",
+      "title": "Countdown 2 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:51:34+00:00",
+      "views": 99,
+      "likes": 9,
+      "comments": 1,
+      "shares": 0,
+      "engagementRate": "10.10",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642099748097287"
+    },
+    {
+      "platform": "tiktok",
+      "creatorUid": "7138474544507880474",
+      "creatorUsername": "dailycozyseenam",
+      "title": "Countdown 3 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-01 15:29:44+00:00",
+      "views": 238,
+      "likes": 11,
+      "comments": 4,
+      "shares": 0,
+      "engagementRate": "6.30",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714358164770163969"
+    },
+    {
+      "platform": "tiktok",
+      "creatorUid": "7138474544507880474",
+      "creatorUsername": "dailycozyseenam",
+      "title": "สีน้ำหยิบไกด์เก่าช่วงเทสรอบก่อนๆ มาให้ส่องระบบน่ารักๆ ภายในเกมเรียกน้ำย่อยกันก่อน แชร์ไปป้ายยาเพื่อนได้เลยค่ะ ส่วนไกด์ฉบับใหม่แบบอัปเดตล่าสุด ไว้มาทยอยลงแบบจัดเต็มวันที่ 4 ธันวาคมนี้นะคะ รอบนี้จะชวนช่อง ขอเล่นอีกตา มาช่วยกันลุยทำข้อมูลไกด์ด้วย  ฝากกดติดตามทั้ง Daily Cozy Seenam และ @ขอเล่นอีกตา  ด้วยนะคะ 💕 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam #HoYoverse",
+      "publishDate": "2026-12-01 15:27:21+00:00",
+      "views": 9283,
+      "likes": 800,
+      "comments": 6,
+      "shares": 264,
+      "engagementRate": "11.53",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "hoyoverse"
+      ],
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714357551709572360"
+    },
+    {
+      "platform": "instagram",
+      "creatorUid": "32258322569",
+      "creatorUsername": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 08:30:06",
+      "views": 1935,
+      "likes": 86,
+      "comments": 4,
+      "shares": 0,
+      "engagementRate": "4.65",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "url": "https://www.instagram.com/p/DgYsi4-TG0E/"
+    },
+    {
+      "platform": "tiktok",
+      "creatorUid": "6959612245983265797",
+      "creatorUsername": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 00:30:00+00:00",
+      "views": 8033,
+      "likes": 582,
+      "comments": 107,
+      "shares": 337,
+      "engagementRate": "12.77",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7714094628265348372"
+    }
+  ],
+  "dailyTrend": [
+    {
+      "date": "2026-12-01",
+      "videos": 4,
+      "views": 19489
+    },
+    {
+      "date": "2026-12-02",
+      "videos": 3,
+      "views": 566
+    }
+  ],
+  "creatorGroups": [
+    {
+      "id": "g001",
+      "name": "Barbara Filled Out",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCotFIzJvCHeqaZQD9G9Sktg",
+          "username": "BarbsCorner",
+          "nickname": "BarbsCorner",
+          "profileUrl": "http://www.youtube.com/@BarbsCorner",
+          "followers": 8190,
+          "avgViews": 1263,
+          "engagementRate": 3.9,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "BarbsCorner",
+          "profileUrl": "https://www.twitch.tv/BarbsCorner",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g002",
+      "name": "Van",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC9g_kZP583aJWIBzy2jO-3g",
+          "username": "callalily_van",
+          "nickname": "callalily_van",
+          "profileUrl": "http://www.youtube.com/@callalily_van",
+          "followers": 1730,
+          "avgViews": 364,
+          "engagementRate": 1.8,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7406087072920978478",
+          "username": "callalilyvan",
+          "nickname": "Van | coloring & gaming",
+          "profileUrl": "https://www.tiktok.com/@callalilyvan",
+          "followers": 2268,
+          "avgViews": 640,
+          "engagementRate": 5.7,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "callalilyvan",
+          "profileUrl": "https://www.twitch.tv/callalilyvan",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g003",
+      "name": "Fable SnowFable",
+      "country": "",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCWIwwcRa89gzqZ85_JA4RNQ",
+          "username": "SnowFable",
+          "nickname": "SnowFable",
+          "profileUrl": "http://www.youtube.com/@SnowFable",
+          "followers": 1310,
+          "avgViews": 161,
+          "engagementRate": 10.9,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "snowfable_",
+          "profileUrl": "https://www.twitch.tv/snowfable_",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g004",
+      "name": "Justinated Non",
+      "country": "泰国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCSl4r2KPT6Wo2lqCv02kcbg",
+          "username": "Justinated",
+          "nickname": "Justinated",
+          "profileUrl": "http://www.youtube.com/@Justinated",
+          "followers": 119000,
+          "avgViews": 17355,
+          "engagementRate": 1.4,
+          "country": "泰国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g005",
+      "name": "Beanhive Cafe",
+      "country": "英国",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC_0e2aDouIKzGUr87dWCc4w",
+          "username": "BeanhiveCafe",
+          "nickname": "BeanhiveCafe",
+          "profileUrl": "http://www.youtube.com/@BeanhiveCafe",
+          "followers": 4330,
+          "avgViews": null,
+          "engagementRate": null,
+          "country": "英国",
+          "language": "",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6816627163552695302",
+          "username": "beanhivecafe",
+          "nickname": "Megi & Gormeck ☕Beanhive Cafe☕",
+          "profileUrl": "https://www.tiktok.com/@beanhivecafe",
+          "followers": 21896,
+          "avgViews": 220,
+          "engagementRate": 4.6,
+          "country": "GB",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "beanhivecafe",
+          "profileUrl": "https://www.twitch.tv/beanhivecafe",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g006",
+      "name": "Powder Colour",
+      "country": "泰国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC1wCuCy3YvhGQdFEeN0hqAw",
+          "username": "PowderColour",
+          "nickname": "PowderColour",
+          "profileUrl": "http://www.youtube.com/@PowderColour",
+          "followers": 2680,
+          "avgViews": 215,
+          "engagementRate": 2.3,
+          "country": "泰国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g007",
+      "name": "Raylazerkitty",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCovdcIqLtEAFaVAM5epAWdg",
+          "username": "Raylazerkitty",
+          "nickname": "Raylazerkitty",
+          "profileUrl": "http://www.youtube.com/@Raylazerkitty",
+          "followers": 394,
+          "avgViews": 44,
+          "engagementRate": 10.1,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "raylazerkitty",
+          "profileUrl": "https://www.twitch.tv/raylazerkitty",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g008",
+      "name": "AyumiLeeVT",
+      "country": "菲律宾",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCKaUQvn9QoDW8OQDM7tqUOg",
+          "username": "AyumiLeeVT",
+          "nickname": "AyumiLeeVT",
+          "profileUrl": "http://www.youtube.com/@AyumiLeeVT",
+          "followers": 303,
+          "avgViews": 307,
+          "engagementRate": 12.1,
+          "country": "菲律宾",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6806215527557481474",
+          "username": "ayumileevt",
+          "nickname": "AyumiLeeVT 🌸🦊",
+          "profileUrl": "https://www.tiktok.com/@ayumileevt",
+          "followers": 1227,
+          "avgViews": 379,
+          "engagementRate": 13.3,
+          "country": "PH",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "ayumileevt",
+          "profileUrl": "https://www.twitch.tv/ayumileevt",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g009",
+      "name": "Fluff'isle",
+      "country": "瑞士",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCMdAykDknIvNwwQ5LRRb7Kw",
+          "username": "fluffisle",
+          "nickname": "fluffisle",
+          "profileUrl": "http://www.youtube.com/@Fluffisle",
+          "followers": 15600,
+          "avgViews": 446,
+          "engagementRate": 6.5,
+          "country": "瑞士",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6645733149270392838",
+          "username": "fluffykawaiijo_",
+          "nickname": "Fluff’isle",
+          "profileUrl": "https://www.tiktok.com/@fluffykawaiijo_",
+          "followers": 2088,
+          "avgViews": 1099,
+          "engagementRate": 3.8,
+          "country": "BE",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "fluffisle",
+          "profileUrl": "https://www.twitch.tv/fluffisle",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g010",
+      "name": "hannahpangea",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCi_CWOrVA6Bp5_vKqkOhwTQ",
+          "username": "hannahpangea",
+          "nickname": "hannahpangea",
+          "profileUrl": "http://www.youtube.com/@hannahpangea",
+          "followers": 87,
+          "avgViews": 28,
+          "engagementRate": 24.3,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "hannahpangea",
+          "profileUrl": "https://www.twitch.tv/hannahpangea",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g011",
+      "name": "lirinnnn",
+      "country": "泰国",
+      "language": "th",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC82vPW2862h-hab7r3Sr0Mw",
+          "username": "Lirinnnnfc",
+          "nickname": "Lirinnnnfc",
+          "profileUrl": "http://www.youtube.com/@Lirinnnnfc",
+          "followers": 10500,
+          "avgViews": 4151,
+          "engagementRate": 1.4,
+          "country": "泰国",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g012",
+      "name": "Neko Mom",
+      "country": "",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCuwVgPq6J-b6kTJy8mP8bPA",
+          "username": "thenekomom",
+          "nickname": "thenekomom",
+          "profileUrl": "http://www.youtube.com/@thenekomom",
+          "followers": 1310,
+          "avgViews": 371,
+          "engagementRate": 5.6,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g013",
+      "name": "pinkaeons",
+      "country": "英国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC0Wba6lFuNUBu4R-qnLlMrA",
+          "username": "pinkaeons",
+          "nickname": "pinkaeons",
+          "profileUrl": "http://www.youtube.com/@pinkaeons",
+          "followers": 3580,
+          "avgViews": 6402,
+          "engagementRate": 2.2,
+          "country": "英国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6773354992826745862",
+          "username": "pinkaeons",
+          "nickname": "pinkaeons",
+          "profileUrl": "https://www.tiktok.com/@pinkaeons",
+          "followers": 1279,
+          "avgViews": 4505,
+          "engagementRate": 15.3,
+          "country": "GB",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "pinkaeons",
+          "profileUrl": "https://www.twitch.tv/pinkaeons",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g014",
+      "name": "SeraNiia",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCuBYfcqbO09tTequ1DV5irA",
+          "username": "SeraNiiaVT",
+          "nickname": "SeraNiiaVT",
+          "profileUrl": "http://www.youtube.com/@SeraNiiaVT",
+          "followers": 3200,
+          "avgViews": 172,
+          "engagementRate": 10.1,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7129093065177056302",
+          "username": "seraniiavt",
+          "nickname": "Sera Niia",
+          "profileUrl": "https://www.tiktok.com/@seraniiavt",
+          "followers": 14687,
+          "avgViews": 1743,
+          "engagementRate": 12.4,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "seraniia",
+          "profileUrl": "https://www.twitch.tv/seraniia",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g015",
+      "name": "GamingMobile#4114",
+      "country": "越南",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCCLVf7wyOpUmB63mVpJmU5w",
+          "username": "GamingMobileGM",
+          "nickname": "GamingMobileGM",
+          "profileUrl": "http://www.youtube.com/@GamingMobileGM",
+          "followers": 417000,
+          "avgViews": 5824,
+          "engagementRate": 1.6,
+          "country": "越南",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g016",
+      "name": "Bear",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCGNa066kviH0E3ua4lwLFeg",
+          "username": "ATKBonus",
+          "nickname": "ATKBonus",
+          "profileUrl": "http://www.youtube.com/@ATKBonus",
+          "followers": 1900,
+          "avgViews": 8929,
+          "engagementRate": 2.4,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g017",
+      "name": "emiiary Emily",
+      "country": "加拿大",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCZfI8s2f205BNInORuLM9FA",
+          "username": "emiiaryy",
+          "nickname": "emiiaryy",
+          "profileUrl": "http://www.youtube.com/@emiiaryy",
+          "followers": 9710,
+          "avgViews": 3970,
+          "engagementRate": 3.9,
+          "country": "加拿大",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g018",
+      "name": "Magical Pi",
+      "country": "西班牙",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCvCY0TSC-wTEWgDhr2BoZ0A",
+          "username": "MagicalPi",
+          "nickname": "MagicalPi",
+          "profileUrl": "http://www.youtube.com/@MagicalPi",
+          "followers": 3260,
+          "avgViews": 3507,
+          "engagementRate": 3.8,
+          "country": "西班牙",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g019",
+      "name": "moonsugarcake",
+      "country": "英国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC65KOqDTOiH8eJQEDdnpLSQ",
+          "username": "MoonSugarCake",
+          "nickname": "MoonSugarCake",
+          "profileUrl": "http://www.youtube.com/@MoonSugarCake",
+          "followers": 29900,
+          "avgViews": 12466,
+          "engagementRate": 4.4,
+          "country": "英国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "moonsugarcake",
+          "profileUrl": "https://www.twitch.tv/moonsugarcake",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g020",
+      "name": "Moonstar",
+      "country": "英国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC0hxBp0zlYW-ZXKMHVyK8lA",
+          "username": "PlanetMooooonstar",
+          "nickname": "PlanetMooooonstar",
+          "profileUrl": "http://www.youtube.com/@PlanetMooooonstar",
+          "followers": 14800,
+          "avgViews": 2649,
+          "engagementRate": 3.3,
+          "country": "英国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g021",
+      "name": "g4t0",
+      "country": "西班牙",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCCbItq0Nj7SWQONpI0wfPtQ",
+          "username": "G4T0_4",
+          "nickname": "G4T0_4",
+          "profileUrl": "http://www.youtube.com/@G4T0_4",
+          "followers": 5050,
+          "avgViews": 2479,
+          "engagementRate": 5.4,
+          "country": "西班牙",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g022",
+      "name": "zoibean",
+      "country": "意大利",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC6jcp2UXC8AXiAcLwGLRfeQ",
+          "username": "thezoibean",
+          "nickname": "thezoibean",
+          "profileUrl": "http://www.youtube.com/@thezoibean",
+          "followers": 104000,
+          "avgViews": 31886,
+          "engagementRate": 2.9,
+          "country": "意大利",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g023",
+      "name": "Arcane",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCsuVxi8Kll6hFN90vaauqCQ",
+          "username": "arcanehemlock",
+          "nickname": "arcanehemlock",
+          "profileUrl": "http://www.youtube.com/@ArcaneHemlock",
+          "followers": 158,
+          "avgViews": 105,
+          "engagementRate": 5.1,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7165148540254028846",
+          "username": "arcanehemlock",
+          "nickname": "Arcane Hemlock | Twitch ✨️",
+          "profileUrl": "https://www.tiktok.com/@arcanehemlock",
+          "followers": 938,
+          "avgViews": 1285,
+          "engagementRate": 10,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g024",
+      "name": "gerdastr",
+      "country": "俄罗斯",
+      "language": "ru",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCzVnWzvQkrIGUyaQmSfVFbQ",
+          "username": "Lazy_Lisa",
+          "nickname": "Lazy_Lisa",
+          "profileUrl": "http://www.youtube.com/@Lazy_Lisa",
+          "followers": 8090,
+          "avgViews": 935,
+          "engagementRate": 6,
+          "country": "俄罗斯",
+          "language": "ru",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g025",
+      "name": "Jey jeyellez",
+      "country": "菲律宾",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCDaEUT_FTPFzq-SGidaS91Q",
+          "username": "jeyellez",
+          "nickname": "jeyellez",
+          "profileUrl": "http://www.youtube.com/@jeyellez",
+          "followers": 140,
+          "avgViews": 92,
+          "engagementRate": 5.2,
+          "country": "菲律宾",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7437748316463891464",
+          "username": "jeyellez",
+          "nickname": "Jey (JL) | cozy games",
+          "profileUrl": "https://www.tiktok.com/@jeyellez",
+          "followers": 1631,
+          "avgViews": 323,
+          "engagementRate": 8.1,
+          "country": "PH",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "28329932530",
+          "username": "jeyellez",
+          "nickname": "Jey (JL) | Cozy Games",
+          "profileUrl": "https://www.instagram.com/jeyellez/",
+          "followers": 568,
+          "avgViews": 684,
+          "engagementRate": 5.5,
+          "country": "Philippines",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g026",
+      "name": "luciamiauvy",
+      "country": "印度尼西亚",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCe5fA1c5gwyrh9KPzfBMsrQ",
+          "username": "LuciaMiauvyCh",
+          "nickname": "LuciaMiauvyCh",
+          "profileUrl": "http://www.youtube.com/@LuciaMiauvyCh",
+          "followers": 8250,
+          "avgViews": 944,
+          "engagementRate": 7,
+          "country": "印度尼西亚",
+          "language": "id",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6959612245983265797",
+          "username": "luciamiauvy",
+          "nickname": "Cia",
+          "profileUrl": "https://www.tiktok.com/@luciamiauvy",
+          "followers": 36905,
+          "avgViews": 11430,
+          "engagementRate": 14.1,
+          "country": "ID",
+          "language": "id",
+          "status": "missing_tag",
+          "tagCompliance": "partial",
+          "identityStatus": "unknown",
+          "windowVideos": 1,
+          "windowViews": 8033,
+          "note": "窗口内有相关视频，但必备标签不齐",
+          "daily": [
+            {
+              "date": "2026-12-01",
+              "videos": 1,
+              "views": 8033
+            }
+          ]
+        },
+        "instagram": {
+          "uid": "32258322569",
+          "username": "luciamiauvy",
+          "nickname": "Cia💜",
+          "profileUrl": "https://www.instagram.com/luciamiauvy/",
+          "followers": 3595,
+          "avgViews": 2002,
+          "engagementRate": 5.3,
+          "country": "ID",
+          "language": "en",
+          "status": "missing_tag",
+          "tagCompliance": "partial",
+          "identityStatus": "unknown",
+          "windowVideos": 1,
+          "windowViews": 1935,
+          "note": "窗口内有相关视频，但必备标签不齐",
+          "daily": [
+            {
+              "date": "2026-12-01",
+              "videos": 1,
+              "views": 1935
+            }
+          ]
+        }
+      },
+      "status": "missing_tag",
+      "tagCompliance": "partial",
+      "identityStatus": "unknown",
+      "windowVideos": 2,
+      "windowViews": 9968,
+      "daily": [
+        {
+          "date": "2026-12-01",
+          "videos": 2,
+          "views": 9968
+        }
+      ],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频；窗口内有相关视频，但必备标签不齐"
+    },
+    {
+      "id": "g027",
+      "name": "Melomue",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCVkbqCidwq2X2pevAe6zr5w",
+          "username": "petit.melomue",
+          "nickname": "petit.melomue",
+          "profileUrl": "http://www.youtube.com/@petit.melomue",
+          "followers": 198,
+          "avgViews": 8118,
+          "engagementRate": 2.2,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "30384166051",
+          "username": "petit.melomue",
+          "nickname": "Melomue on Petit Planet 🌱🌎",
+          "profileUrl": "https://www.instagram.com/petit.melomue/",
+          "followers": 194,
+          "avgViews": 1326,
+          "engagementRate": 3.4,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g028",
+      "name": "Petit Planet   Short Form Video   Pinkshblu",
+      "country": "",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCVd7qm7ldfwtupww4paiE2w",
+          "username": "pinkshblu",
+          "nickname": "pinkshblu",
+          "profileUrl": "http://www.youtube.com/@Pinkshblu",
+          "followers": 49,
+          "avgViews": 106,
+          "engagementRate": 2.1,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7072118584685003803",
+          "username": "pinkshblu",
+          "nickname": "Pinkish",
+          "profileUrl": "https://www.tiktok.com/@pinkshblu",
+          "followers": 2115,
+          "avgViews": 6891,
+          "engagementRate": 17.8,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "72131300415",
+          "username": "infinity_pinkish",
+          "nickname": "Pinkish",
+          "profileUrl": "https://www.instagram.com/infinity_pinkish/",
+          "followers": 251,
+          "avgViews": 576,
+          "engagementRate": 8,
+          "country": "Indonesia",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g029",
+      "name": "recelix",
+      "country": "美国",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCAgSsJ2JDzFEZ0ydS3FTt0A",
+          "username": "itsrecelix",
+          "nickname": "itsrecelix",
+          "profileUrl": "http://www.youtube.com/@itsrecelix",
+          "followers": 2420,
+          "avgViews": 680,
+          "engagementRate": 1.6,
+          "country": "美国",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g030",
+      "name": "Seenam",
+      "country": "",
+      "language": "th",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UChCikcmTwSRj28QXqvtzKWg",
+          "username": "DailyCozySeenam",
+          "nickname": "DailyCozySeenam",
+          "profileUrl": "http://www.youtube.com/@DailyCozySeenam",
+          "followers": 2250,
+          "avgViews": 970,
+          "engagementRate": 3.8,
+          "country": "",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7138474544507880474",
+          "username": "dailycozyseenam",
+          "nickname": "Daily Cozy Seenam",
+          "profileUrl": "https://www.tiktok.com/@dailycozyseenam",
+          "followers": 24896,
+          "avgViews": 365,
+          "engagementRate": 5.5,
+          "country": "TH",
+          "language": "th",
+          "status": "missing_tag",
+          "tagCompliance": "partial",
+          "identityStatus": "unknown",
+          "windowVideos": 5,
+          "windowViews": 10087,
+          "note": "窗口内有相关视频，但必备标签不齐",
+          "daily": [
+            {
+              "date": "2026-12-01",
+              "videos": 2,
+              "views": 9521
+            },
+            {
+              "date": "2026-12-02",
+              "videos": 3,
+              "views": 566
+            }
+          ]
+        },
+        "instagram": {
+          "uid": "53705725697",
+          "username": "dailycozyseenam",
+          "nickname": "Daily Cozy Seenam",
+          "profileUrl": "https://www.instagram.com/dailycozyseenam/",
+          "followers": 4136,
+          "avgViews": 2375,
+          "engagementRate": 4.5,
+          "country": "TH",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "missing_tag",
+      "tagCompliance": "partial",
+      "identityStatus": "unknown",
+      "windowVideos": 5,
+      "windowViews": 10087,
+      "daily": [
+        {
+          "date": "2026-12-01",
+          "videos": 2,
+          "views": 9521
+        },
+        {
+          "date": "2026-12-02",
+          "videos": 3,
+          "views": 566
+        }
+      ],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频；窗口内有相关视频，但必备标签不齐"
+    },
+    {
+      "id": "g031",
+      "name": "siciko",
+      "country": "印度尼西亚",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCg54UsGrbD8p3m6bTX8UZdw",
+          "username": "siciko",
+          "nickname": "siciko",
+          "profileUrl": "http://www.youtube.com/@siciko",
+          "followers": 9310,
+          "avgViews": 1053,
+          "engagementRate": 1.8,
+          "country": "印度尼西亚",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7280839080886830081",
+          "username": "siciko.sck",
+          "nickname": "Siciko",
+          "profileUrl": "https://www.tiktok.com/@siciko.sck",
+          "followers": 361,
+          "avgViews": 14039,
+          "engagementRate": 7.7,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g032",
+      "name": "stagflationtv",
+      "country": "泰国",
+      "language": "th",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCcS_Jvi-IvmtWR97Mv5VOIA",
+          "username": "STAGFLATIONTH",
+          "nickname": "STAGFLATIONTH",
+          "profileUrl": "http://www.youtube.com/@STAGFLATIONTH",
+          "followers": 195000,
+          "avgViews": 4588,
+          "engagementRate": 1.3,
+          "country": "泰国",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6634601505499365377",
+          "username": "stagflationtv",
+          "nickname": "Stag เป็นต้นไม้ 🌱",
+          "profileUrl": "https://www.tiktok.com/@stagflationtv",
+          "followers": 49090,
+          "avgViews": 8947,
+          "engagementRate": 12.5,
+          "country": "TH",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "51271074986",
+          "username": "stagflationtv",
+          "nickname": "StagflationTV",
+          "profileUrl": "https://www.instagram.com/stagflationtv/",
+          "followers": 2226,
+          "avgViews": 1354,
+          "engagementRate": 5.7,
+          "country": "TH",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g033",
+      "name": "Yui Berezhnaya",
+      "country": "乌克兰",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCs6_-KVYvrOpkpGZ9nr1A5w",
+          "username": "yui_berezhnaya",
+          "nickname": "yui_berezhnaya",
+          "profileUrl": "http://www.youtube.com/@yui_berezhnaya",
+          "followers": 2420,
+          "avgViews": 1860,
+          "engagementRate": 5.9,
+          "country": "乌克兰",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7411499822609384454",
+          "username": "yui_berezhnaya",
+          "nickname": "Юи Бережная",
+          "profileUrl": "https://www.tiktok.com/@yui_berezhnaya",
+          "followers": 1503,
+          "avgViews": 5045,
+          "engagementRate": 20.4,
+          "country": "UA",
+          "language": "ru",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g034",
+      "name": "fourndy",
+      "country": "US",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7597463873519617037",
+          "username": "iamsillynd",
+          "nickname": "NDsillypants",
+          "profileUrl": "https://www.tiktok.com/@iamsillynd",
+          "followers": 4,
+          "avgViews": 918,
+          "engagementRate": 10.7,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "fourndy",
+          "profileUrl": "https://twitch.tv/fourndy",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g035",
+      "name": "Hannyuuu4",
+      "country": "ID",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "6970723348171064322",
+          "username": "hannyuuu4",
+          "nickname": "Hanny",
+          "profileUrl": "https://www.tiktok.com/@hannyuuu4",
+          "followers": 23546,
+          "avgViews": 42400,
+          "engagementRate": 2.4,
+          "country": "ID",
+          "language": "id",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g036",
+      "name": "Antimetax",
+      "country": "ID",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7576897904796976135",
+          "username": "antimetax",
+          "nickname": "AntimetaX",
+          "profileUrl": "https://www.tiktok.com/@antimetax",
+          "followers": 18682,
+          "avgViews": 10581,
+          "engagementRate": 3.8,
+          "country": "ID",
+          "language": "id",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g037",
+      "name": "nori",
+      "country": "VN",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7458869611368154117",
+          "username": "tired._.tofu",
+          "nickname": "Nori | cozy desk diaries",
+          "profileUrl": "https://www.tiktok.com/@tired._.tofu",
+          "followers": 575,
+          "avgViews": 38946,
+          "engagementRate": 3.5,
+          "country": "VN",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "67690528272",
+          "username": "tired._.tofu",
+          "nickname": "Nori | cozy lifestyle + desk diaries",
+          "profileUrl": "https://www.instagram.com/tired._.tofu/",
+          "followers": 2130,
+          "avgViews": 8925,
+          "engagementRate": 0.9,
+          "country": "VN",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g038",
+      "name": "hirokyasuta",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7024025057077232641",
+          "username": "hirokyasuta",
+          "nickname": "Hiro Kyasuta [UVER ID]",
+          "profileUrl": "https://www.tiktok.com/@hirokyasuta",
+          "followers": 10127,
+          "avgViews": 47825,
+          "engagementRate": 10.8,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g039",
+      "name": "IIUU3009",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7234575215103362055",
+          "username": "iiuu3009",
+          "nickname": "IIUU",
+          "profileUrl": "https://www.tiktok.com/@iiuu3009",
+          "followers": 860,
+          "avgViews": 2887,
+          "engagementRate": 3.2,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g040",
+      "name": "lalinthealien",
+      "country": "TH",
+      "language": "th",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7144590911913329690",
+          "username": "lalinthealien",
+          "nickname": "LALINชอบเล่นเกม",
+          "profileUrl": "https://www.tiktok.com/@lalinthealien",
+          "followers": 9503,
+          "avgViews": 2806,
+          "engagementRate": 8.4,
+          "country": "TH",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g041",
+      "name": "Mavis",
+      "country": "PH",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7391508482753168391",
+          "username": "heartopiamavis",
+          "nickname": "Mavis",
+          "profileUrl": "https://www.tiktok.com/@heartopiamavis",
+          "followers": 12142,
+          "avgViews": 2320,
+          "engagementRate": 4.8,
+          "country": "PH",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g042",
+      "name": "Gind",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7289850345509291014",
+          "username": "gindgaming",
+          "nickname": "Gind",
+          "profileUrl": "https://www.tiktok.com/@gindgaming",
+          "followers": 6923,
+          "avgViews": 11979,
+          "engagementRate": 3.7,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g043",
+      "name": "scardia",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "6996330126372045850",
+          "username": "scardiaagni",
+          "nickname": "skardi",
+          "profileUrl": "https://www.tiktok.com/@scardiaagni",
+          "followers": 18001,
+          "avgViews": 43962,
+          "engagementRate": 3.3,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g044",
+      "name": "Syafii",
+      "country": "ID",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7021900863850529794",
+          "username": "syafii12_1",
+          "nickname": "Syafii",
+          "profileUrl": "https://www.tiktok.com/@syafii12_1",
+          "followers": 2905,
+          "avgViews": 37525,
+          "engagementRate": 3.5,
+          "country": "ID",
+          "language": "id",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g045",
+      "name": "Bunnyxo",
+      "country": "IN",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "instagram": {
+          "uid": "78454923913",
+          "username": "hey.bunnyxo",
+          "nickname": "Bunnyxo | Heartopia & Petit Planet Guides",
+          "profileUrl": "https://www.instagram.com/hey.bunnyxo/",
+          "followers": 29712,
+          "avgViews": 13192,
+          "engagementRate": 3.6,
+          "country": "IN",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g046",
+      "name": "ImChanelOkay",
+      "country": "",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCWghAuUSbtjm5gDW9JJ7kVA",
+          "username": "imchanelokay",
+          "nickname": "imchanelokay",
+          "profileUrl": "http://www.youtube.com/@ImChanelOkay",
+          "followers": 31,
+          "avgViews": 109,
+          "engagementRate": 6.1,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "6727794260949009413",
+          "username": "imchanelokay",
+          "nickname": "Chanel",
+          "profileUrl": "https://www.tiktok.com/@imchanelokay",
+          "followers": 156,
+          "avgViews": 559,
+          "engagementRate": 6,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "imchanelokay",
+          "profileUrl": "https://twitch.tv/imchanelokay",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g047",
+      "name": "Leo RIPry",
+      "country": "泰国",
+      "language": "th",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCvk4wE32YLgO7MhSBNDx2Xw",
+          "username": "ripryofficial",
+          "nickname": "ripryofficial",
+          "profileUrl": "http://www.youtube.com/@RIPryOfficial",
+          "followers": 11500,
+          "avgViews": 2613,
+          "engagementRate": 4.4,
+          "country": "泰国",
+          "language": "th",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g048",
+      "name": "bertranway",
+      "country": "美国",
+      "language": "ru",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UClfCR1L0iG7mbXHnsZF3LKw",
+          "username": "veshurik",
+          "nickname": "veshurik",
+          "profileUrl": "http://www.youtube.com/@veshurik",
+          "followers": 503,
+          "avgViews": 132,
+          "engagementRate": 2.9,
+          "country": "美国",
+          "language": "ru",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g049",
+      "name": "AJayy",
+      "country": "",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UC-xnnqSR2UzEnR8nys52-Lw",
+          "username": "ajayyp",
+          "nickname": "ajayyp",
+          "profileUrl": "http://www.youtube.com/@AJayyP",
+          "followers": 19800,
+          "avgViews": 2938,
+          "engagementRate": 1.1,
+          "country": "",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g050",
+      "name": "Anastasia",
+      "country": "俄罗斯",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCkux7PxaZWFrBA6PBCe9xlw",
+          "username": "blinchikkks",
+          "nickname": "blinchikkks",
+          "profileUrl": "http://www.youtube.com/@blinchikkks",
+          "followers": 7000,
+          "avgViews": 4079,
+          "engagementRate": 5,
+          "country": "俄罗斯",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g051",
+      "name": "Kyō",
+      "country": "",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCLNGXLxEtM12gWvltmVpYFw",
+          "username": "itskyovt",
+          "nickname": "itskyovt",
+          "profileUrl": "http://www.youtube.com/@itsKyoVT",
+          "followers": 4350,
+          "avgViews": 789,
+          "engagementRate": 11.5,
+          "country": "",
+          "language": "id",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "tiktok": {
+          "uid": "7230036115469206554",
+          "username": "itskyovt",
+          "nickname": "Kyō 可叶",
+          "profileUrl": "https://www.tiktok.com/@itskyovt",
+          "followers": 2488,
+          "avgViews": 699,
+          "engagementRate": 7.3,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "instagram": {
+          "uid": "1983433836",
+          "username": "itskyovt",
+          "nickname": "itsKyoVT 可叶",
+          "profileUrl": "https://www.instagram.com/itskyovt/",
+          "followers": 1268,
+          "avgViews": 720,
+          "engagementRate": 6.6,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g052",
+      "name": "BruhOfSteel",
+      "country": "US",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "6930707368414020613",
+          "username": "bruhofsteel",
+          "nickname": "BruhOfSteel",
+          "profileUrl": "https://www.tiktok.com/@bruhofsteel",
+          "followers": 816,
+          "avgViews": 1112,
+          "engagementRate": 8.5,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "bruhofsteel",
+          "profileUrl": "https://twitch.tv/bruhofsteel",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g053",
+      "name": "CozieSweets",
+      "country": "US",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7062915052953355310",
+          "username": "sweetsncozy",
+          "nickname": "SweetsnCozy",
+          "profileUrl": "https://www.tiktok.com/@sweetsncozy",
+          "followers": 362,
+          "avgViews": 317,
+          "engagementRate": 3.5,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        },
+        "twitch": {
+          "username": "sweetsncozy",
+          "profileUrl": "https://twitch.tv/sweetsncozy",
+          "note": "",
+          "paired": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g054",
+      "name": "Cuteby",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7504450443583652882",
+          "username": "cutebyxd",
+          "nickname": "Cuteby",
+          "profileUrl": "https://www.tiktok.com/@cutebyxd",
+          "followers": 17390,
+          "avgViews": 15396,
+          "engagementRate": 9.2,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g055",
+      "name": "hobikage",
+      "country": "US",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "7100429324319605802",
+          "username": "hobikage_games",
+          "nickname": "⛅️YT: hobikage_games🌱",
+          "profileUrl": "https://www.tiktok.com/@hobikage_games",
+          "followers": 38853,
+          "avgViews": 2799,
+          "engagementRate": 6.7,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g056",
+      "name": "Aan Kuswira YT Gagal Paham",
+      "country": "印度尼西亚",
+      "language": "id",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "uid": "UCPF7N74pE-fh06t7ALb_CXw",
+          "platform": "youtube",
+          "username": "GagalPaham",
+          "nickname": "GagalPaham",
+          "avatarUrl": "",
+          "profileUrl": "http://www.youtube.com/@GagalPaham",
+          "country": "印度尼西亚",
+          "language": "id",
+          "industry": "",
+          "followers": 26000,
+          "videoCount": 0,
+          "avgViews": 179,
+          "engagementRate": 2.4,
+          "lastPublishDate": "2026-11-28",
+          "audience": {},
+          "windowVideos": 0,
+          "windowViews": 0,
+          "windowLikes": 0,
+          "windowComments": 0,
+          "windowShares": 0,
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "bestVideoUrl": "",
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g057",
+      "name": "AnnaKcau",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "annakcau",
+          "profileUrl": "https://twitch.tv/annakcau",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g058",
+      "name": "Baguette Chaussette",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "baguettechaussette",
+          "profileUrl": "https://twitch.tv/baguettechaussette",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g059",
+      "name": "Bunnies",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "bunnies",
+          "profileUrl": "https://www.twitch.tv/bunnies",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g060",
+      "name": "Destiny Snow",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "destinysnow_",
+          "profileUrl": "https://www.twitch.tv/destinysnow_",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g061",
+      "name": "Katleenz",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "Katleenz",
+          "profileUrl": "https://www.twitch.tv/Katleenz",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g062",
+      "name": "Meloka",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "meloka",
+          "profileUrl": "https://www.twitch.tv/meloka",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g063",
+      "name": "Otako",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "otako",
+          "profileUrl": "https://twitch.tv/otako",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g064",
+      "name": "Pan Kat",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "panthekat",
+          "profileUrl": "https://www.twitch.tv/panthekat",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g065",
+      "name": "PerditaVulpecula",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "perditavulpecula",
+          "profileUrl": "https://www.twitch.tv/perditavulpecula",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g066",
+      "name": "TheMamaPotat",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "themamapotat",
+          "profileUrl": "https://www.twitch.tv/themamapotat",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g067",
+      "name": "Tinksy",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "t1nksy",
+          "profileUrl": "https://www.twitch.tv/t1nksy",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g068",
+      "name": "Zeraora",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "zeraora",
+          "profileUrl": "https://www.twitch.tv/zeraora",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g069",
+      "name": "butterflygarden gaming",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "butterflygarden_gaming",
+          "profileUrl": "https://twitch.tv/butterflygarden_gaming",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g070",
+      "name": "eggdropmoon",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "eggdropmoon",
+          "profileUrl": "https://twitch.tv/eggdropmoon",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g071",
+      "name": "leeniehunnie",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "leeniehunnie",
+          "profileUrl": "https://www.twitch.tv/leeniehunnie",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g072",
+      "name": "morifae",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "morifae",
+          "profileUrl": "https://twitch.tv/morifae",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g073",
+      "name": "shalalaka",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "shalalaka",
+          "profileUrl": "https://www.twitch.tv/shalalaka",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g074",
+      "name": "margoggi",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "margoggi",
+          "profileUrl": "https://www.twitch.tv/margoggi",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g075",
+      "name": "StarCrossedCh",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "starcrossedch",
+          "profileUrl": "https://twitch.tv/starcrossedch",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g076",
+      "name": "stal",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "stal",
+          "profileUrl": "https://twitch.tv/stal",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g077",
+      "name": "yuuki",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "yuukina",
+          "profileUrl": "https://twitch.tv/yuukina",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": ""
+    },
+    {
+      "id": "g078",
+      "name": "Vinxie",
+      "country": "ID",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "uid": "6880835425612465154",
+          "username": "im_vinn.z",
+          "nickname": "𝗩𝗹𝗲𝗲𝘆𝗻",
+          "profileUrl": "https://www.tiktok.com/@im_vinn.z",
+          "followers": 2025,
+          "avgViews": 19587,
+          "engagementRate": 2.4,
+          "country": "ID",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    },
+    {
+      "id": "g079",
+      "name": "Arcane",
+      "country": "US",
+      "language": "en",
+      "source": "",
+      "accounts": {
+        "instagram": {
+          "uid": "60514388863",
+          "username": "arcanehemlock_ttv",
+          "nickname": "Arcane ✨️",
+          "profileUrl": "https://www.instagram.com/arcanehemlock_ttv/",
+          "followers": 1848,
+          "avgViews": 3931,
+          "engagementRate": 5,
+          "country": "US",
+          "language": "en",
+          "status": "no_video",
+          "tagCompliance": "n/a",
+          "identityStatus": "unknown",
+          "windowVideos": 0,
+          "windowViews": 0,
+          "note": "窗口内未检索到活动视频",
+          "daily": []
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "note": "窗口内未检索到活动视频"
+    }
+  ]
 };
-  </script>
+</script>
   <script>
-/* 活动参与核查看板 · 渲染逻辑（原生 JS，无构建依赖） */
+/* 活动参与核查看板 · 渲染逻辑（原生 JS，无构建依赖）
+ * 总览按创作者分组：一人一行，TikTok / Instagram / YouTube / Twitch 分列展示。
+ * 支持：趋势柱下钻当日、日期/状态/平台/搜索筛选、视频排序、两日对比、创作者详情抽屉。
+ */
 (function () {
   "use strict";
 
@@ -2128,10 +5986,37 @@ window.CAMPAIGN_DATA = {
     candidate:{ label: "待核验", cls: "candidate" },
     unknown:  { label: "未知",   cls: "unknown" }
   };
-  const PLAT = { tiktok: "TikTok", youtube: "YouTube", instagram: "Instagram" };
+  const PLAT = { tiktok: "TikTok", youtube: "YouTube", instagram: "Instagram", twitch: "Twitch" };
+  const PLAT_ORDER = ["tiktok", "instagram", "youtube", "twitch"];
+  const LAUNCH_DATE = "2026-12-04"; // 开播日：早于该日期的为预热期数据
 
-  const state = { platform: "all", status: "all", q: "", creatorPage: 1, videoPage: 1 };
+  const state = {
+    platform: "all", status: "all", q: "",
+    date: "", sort: "latest",
+    cmpA: "", cmpB: "",
+    creatorPage: 1, videoPage: 1
+  };
   const PAGE_SIZE = 10;
+
+  /* ---------- 分组数据 ---------- */
+  function fallbackGroups() {
+    return DATA.creators.map((c) => ({
+      id: c.uid || c.username,
+      name: c.nickname || c.username,
+      country: c.country,
+      language: c.language,
+      accounts: { [c.platform]: c },
+      status: c.status,
+      tagCompliance: c.tagCompliance,
+      identityStatus: c.identityStatus,
+      windowVideos: c.windowVideos,
+      windowViews: c.windowViews,
+      note: c.note,
+    }));
+  }
+  const GROUPS = Array.isArray(DATA.creatorGroups) && DATA.creatorGroups.length
+    ? DATA.creatorGroups
+    : fallbackGroups();
 
   /* ---------- helpers ---------- */
   const $ = (sel) => document.querySelector(sel);
@@ -2142,45 +6027,102 @@ window.CAMPAIGN_DATA = {
     return Number(n).toLocaleString("en-US");
   };
   const pct = (n) => (n === null || n === undefined || n === "") ? "—" : Number(n).toFixed(1) + "%";
-  const platLabel = (p) => PLAT[p] || p || "—";
+  const groupUids = (g) => Object.values(g.accounts || {}).map((a) => a.uid).filter(Boolean);
+  const dayOf = (v) => String(v.publishDate || "").slice(0, 10);
+
+  const ALL_DATES = [...new Set([
+    ...(DATA.dailyTrend || []).map((x) => x.date),
+    ...(DATA.videos || []).map(dayOf)
+  ].filter(Boolean))].sort();
+
+  if (ALL_DATES.length) {
+    state.cmpB = ALL_DATES[ALL_DATES.length - 1];
+    state.cmpA = ALL_DATES[ALL_DATES.length - 2] || ALL_DATES[0];
+  }
+
+  function dayStats(date) {
+    const vids = (DATA.videos || []).filter((v) => dayOf(v) === date);
+    const uids = new Set(vids.map((v) => v.creatorUid));
+    const groups = GROUPS.filter((g) => groupUids(g).some((u) => uids.has(u))).map((g) => {
+      const dayVids = vids.filter((v) => groupUids(g).includes(v.creatorUid));
+      return {
+        ...g,
+        _dayVideos: dayVids.length,
+        _dayViews: dayVids.reduce((a, v) => a + (Number(v.views) || 0), 0)
+      };
+    });
+    return {
+      date,
+      videos: vids.length,
+      views: vids.reduce((a, v) => a + (Number(v.views) || 0), 0),
+      creators: groups.length,
+      groups, vids,
+      names: groups.map((g) => g.name)
+    };
+  }
+
+  function deltaChip(delta, unit) {
+    if (delta === null || delta === undefined) return '<span class="delta flat">—</span>';
+    const cls = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+    const sign = delta > 0 ? "+" : "";
+    return `<span class="delta ${cls}">${sign}${fmtNum(delta)} ${unit}</span>`;
+  }
+  function diffCell(a, b, unit) {
+    const d = b - a;
+    const cls = d > 0 ? "up" : d < 0 ? "down" : "flat";
+    const sign = d > 0 ? "+" : "";
+    const ratio = a ? (((b - a) / a) * 100).toFixed(1) + "%" : "—";
+    return `<span class="compare-diff ${cls}">${sign}${fmtNum(d)} ${unit}</span> <span class="delta flat">${ratio}</span>`;
+  }
 
   function summarize() {
-    const c = DATA.creators;
-    const active = c.filter((x) => x.status === "compliant" || x.status === "missing_tag");
-    const sum = (k) => c.reduce((a, x) => a + (Number(x[k]) || 0), 0);
+    const active = GROUPS.filter((g) => g.status === "compliant" || g.status === "missing_tag");
+    const accountCount = GROUPS.reduce((a, g) => a + Object.keys(g.accounts || {}).length, 0);
     const v = DATA.videos || [];
+    const sum = (k) => GROUPS.reduce((a, g) => a + (Number(g[k]) || 0), 0);
     return {
-      total: c.length,
+      total: GROUPS.length,
+      accountCount,
       active: active.length,
-      activeRate: c.length ? (active.length / c.length * 100).toFixed(1) : "0.0",
+      activeRate: GROUPS.length ? (active.length / GROUPS.length * 100).toFixed(1) : "0.0",
       videos: v.length,
-      views: sum("windowViews"), likes: sum("windowLikes"), comments: sum("windowComments"), shares: sum("windowShares"),
-      byStatus: ["compliant", "missing_tag", "no_video", "not_found"].map((k) => ({ key: k, count: c.filter((x) => x.status === k).length, meta: STATUS[k] }))
+      views: sum("windowViews"),
+      byStatus: ["compliant", "missing_tag", "no_video", "not_found"].map((k) => ({ key: k, count: GROUPS.filter((g) => g.status === k).length, meta: STATUS[k] }))
     };
   }
 
   /* ---------- filters ---------- */
-  function filterCreators() {
+  function filterGroups() {
     const q = state.q.trim().toLowerCase();
-    return DATA.creators.filter((x) => {
-      if (state.platform !== "all" && x.platform !== state.platform) return false;
-      if (state.status !== "all" && x.status !== state.status) return false;
+    const dayUids = state.date
+      ? new Set((DATA.videos || []).filter((v) => dayOf(v) === state.date).map((v) => v.creatorUid))
+      : null;
+    return GROUPS.filter((g) => {
+      if (state.platform !== "all" && !g.accounts[state.platform]) return false;
+      if (state.status !== "all" && g.status !== state.status) return false;
+      if (dayUids && !groupUids(g).some((u) => dayUids.has(u))) return false;
       if (q) {
-        const hay = [x.username, x.nickname, x.country, x.language, x.industry, x.note].join(" ").toLowerCase();
+        const accHay = Object.values(g.accounts || {}).map((a) => [a.username, a.nickname, a.note]).join(" ");
+        const hay = [g.name, g.country, g.language, accHay].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   }
-  function filterVideos(creators) {
-    const ids = new Set(creators.map((x) => x.uid).filter(Boolean));
+  function filterVideos(groups) {
+    const ids = new Set(groups.flatMap(groupUids));
     const q = state.q.trim().toLowerCase();
-    return (DATA.videos || []).filter((v) => {
+    let list = (DATA.videos || []).filter((v) => {
       if (state.platform !== "all" && v.platform !== state.platform) return false;
+      if (state.date && dayOf(v) !== state.date) return false;
       if (ids.size && v.creatorUid && !ids.has(v.creatorUid)) return false;
       if (q && ![v.title, v.creatorUsername].join(" ").toLowerCase().includes(q)) return false;
       return true;
     });
+    if (state.sort === "views") list.sort((a, b) => b.views - a.views);
+    else if (state.sort === "likes") list.sort((a, b) => b.likes - a.likes);
+    else list.sort((a, b) => String(b.publishDate).localeCompare(String(a.publishDate)));
+    return list;
   }
 
   /* ---------- render: header / KPI ---------- */
@@ -2193,15 +6135,16 @@ window.CAMPAIGN_DATA = {
   }
 
   function renderKpis(s) {
+    const fullTag = GROUPS.filter((g) => g.tagCompliance === "full").length;
     $("#kpis").innerHTML = `
-      <div class="kpi"><div class="label">导入达人</div><div class="value">${s.total}</div><div class="sub">名单总数</div></div>
-      <div class="kpi"><div class="label">已参与达人</div><div class="value">${s.active}</div><div class="sub">参与率 ${s.activeRate}%</div></div>
+      <div class="kpi"><div class="label">导入创作者</div><div class="value">${s.total}</div><div class="sub">账号 ${s.accountCount} 个</div></div>
+      <div class="kpi"><div class="label">已参与创作者</div><div class="value">${s.active}</div><div class="sub">参与率 ${s.activeRate}%</div></div>
       <div class="kpi"><div class="label">活动视频</div><div class="value">${s.videos}</div><div class="sub">窗口内已检索到</div></div>
-      <div class="kpi"><div class="label">窗口总播放</div><div class="value">${fmtNum(s.views)}</div><div class="sub">赞 ${fmtNum(s.likes)} · 评 ${fmtNum(s.comments)}</div></div>
-      <div class="kpi"><div class="label">标签齐备达人</div><div class="value">${DATA.creators.filter((x) => x.tagCompliance === "full").length}</div><div class="sub">占已参与 ${s.active ? (DATA.creators.filter((x) => x.tagCompliance === "full").length / s.active * 100).toFixed(0) : 0}%</div></div>`;
+      <div class="kpi"><div class="label">窗口总播放</div><div class="value">${fmtNum(s.views)}</div><div class="sub">窗口视频累计</div></div>
+      <div class="kpi"><div class="label">标签齐备创作者</div><div class="value">${fullTag}</div><div class="sub">占已参与 ${s.active ? (fullTag / s.active * 100).toFixed(0) : 0}%</div></div>`;
   }
 
-  /* ---------- render: breakdown / trend / top ---------- */
+  /* ---------- render: breakdown / top ---------- */
   function renderBreakdown(s) {
     const max = Math.max(1, ...s.byStatus.map((x) => x.count));
     $("#breakdown").innerHTML = s.byStatus.map((x) => `
@@ -2212,59 +6155,159 @@ window.CAMPAIGN_DATA = {
       </div>`).join("");
   }
 
-  function renderTrend() {
-    const t = DATA.dailyTrend || [];
-    const max = Math.max(1, ...t.map((x) => x.views));
-    $("#trend").innerHTML = `<div class="bars">` + t.map((x) => `
-      <div class="bar-col">
-        <b>${x.videos} 条</b>
-        <div class="bar" style="height:${Math.max(4, x.views / max * 160)}px" title="${fmtNum(x.views)} 播放"></div>
-        <small>${x.date.slice(5)}</small>
-      </div>`).join("") + `</div>
-      <div class="note">柱高按当日播放量；标签内为当日视频条数</div>`;
-  }
-
-  function renderTop(creators) {
-    const top = [...creators].filter((x) => x.windowViews > 0).sort((a, b) => b.windowViews - a.windowViews).slice(0, 5);
+  function renderTop(groups) {
+    const top = [...groups].filter((g) => g.windowViews > 0).sort((a, b) => b.windowViews - a.windowViews).slice(0, 5);
     if (!top.length) { $("#top").innerHTML = '<div class="empty">暂无播放数据</div>'; return; }
     const max = top[0].windowViews;
-    $("#top").innerHTML = top.map((x, i) => `
-      <div class="rank">
-        <span>${i + 1}. ${esc(x.nickname || x.username)}</span>
-        <span class="track"><i style="width:${(x.windowViews / max * 100).toFixed(1)}%"></i></span>
-        <b>${fmtNum(x.windowViews)}</b>
+    $("#top").innerHTML = top.map((g, i) => `
+      <div class="rank clickable" data-id="${esc(g.id)}" title="点击查看 ${esc(g.name)} 近期投稿">
+        <span>${i + 1}. ${esc(g.name)}</span>
+        <span class="track"><i style="width:${(g.windowViews / max * 100).toFixed(1)}%"></i></span>
+        <b>${fmtNum(g.windowViews)}</b>
       </div>`).join("");
   }
 
-  /* ---------- render: creator table ---------- */
-  function creatorRows(list) {
-    const start = (state.creatorPage - 1) * PAGE_SIZE;
-    const rows = list.slice(start, start + PAGE_SIZE);
-    if (!rows.length) return '<div class="empty">没有符合条件的达人</div>';
-    return rows.map((x) => `
-      <tr>
+  /* ---------- render: daily trend (clickable, delta vs previous day) ---------- */
+  function renderTrend() {
+    const t = DATA.dailyTrend || [];
+    if (!t.length) { $("#trend").innerHTML = '<div class="empty-sm">窗口内暂无每日趋势数据</div>'; return; }
+    const max = Math.max(1, ...t.map((x) => x.views));
+    const cols = t.map((x, i) => {
+      const p = t[i - 1];
+      const pre = x.date < LAUNCH_DATE;
+      const active = state.date === x.date;
+      const vDelta = p ? x.views - p.views : null;
+      const nDelta = p ? x.videos - p.videos : null;
+      return `
+        <div class="bar-col clickable${active ? " active" : ""}" data-date="${x.date}" title="点击查看 ${x.date} 当天明细">
+          <b>${x.videos} 条</b>
+          <div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 160)}px"></div>
+          <small>${x.date.slice(5)}</small>
+          <div class="delta-row">${p ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">首日</span>'}</div>
+        </div>`;
+    }).join("");
+    $("#trend").innerHTML = `<div class="bars">${cols}</div>
+      <div class="note">柱下为较前一日变化（绿涨 / 红跌）；浅色柱为开播前预热期；点击柱体下钻当天明细</div>`;
+    $("#trend").querySelectorAll(".bar-col").forEach((el) => el.addEventListener("click", () => {
+      state.date = state.date === el.dataset.date ? "" : el.dataset.date;
+      state.creatorPage = 1; state.videoPage = 1;
+      syncControls(); render();
+    }));
+  }
+
+  /* ---------- render: selected-day summary ---------- */
+  function renderDaySummary() {
+    const box = $("#day-summary");
+    if (!state.date) {
+      box.innerHTML = `<div class="empty-sm">点击上方趋势柱、或在视频表选择日期，即可查看当天参与达人与作品明细</div>`;
+      return;
+    }
+    const d = dayStats(state.date);
+    const creators = [...d.groups].sort((a, b) => b._dayViews - a._dayViews);
+    box.innerHTML = `
+      <div class="day-head">
+        <h2>当日概览 · ${esc(d.date)}</h2>
+        <button id="day-clear">清除日期筛选</button>
+      </div>
+      <div class="day-stats">
+        <div class="day-stat"><div class="label">当天视频</div><div class="value">${d.videos}</div></div>
+        <div class="day-stat"><div class="label">当天播放</div><div class="value">${fmtNum(d.views)}</div></div>
+        <div class="day-stat"><div class="label">参与达人</div><div class="value">${d.creators}</div></div>
+      </div>
+      <div class="day-creators">
+        ${creators.length ? creators.map((g) => `
+          <div class="day-creator">
+            <span>${esc(g.name)}</span>
+            <span class="vc">${g._dayVideos} 条</span>
+            <span class="views">${fmtNum(g._dayViews)} 播放</span>
+          </div>`).join("") : '<div class="empty-sm">当天无已发布活动作品</div>'}
+      </div>`;
+    const clear = $("#day-clear");
+    if (clear) clear.addEventListener("click", () => {
+      state.date = ""; state.creatorPage = 1; state.videoPage = 1;
+      syncControls(); render();
+    });
+  }
+
+  /* ---------- render: two-day compare ---------- */
+  function renderCompare() {
+    const body = $("#compare-body");
+    if (!ALL_DATES.length) { body.innerHTML = '<div class="empty-sm">暂无日期可对比</div>'; return; }
+    const a = dayStats(state.cmpA);
+    const b = dayStats(state.cmpB);
+    const rows = [
+      { label: "视频数", unit: "条", av: a.videos, bv: b.videos },
+      { label: "播放量", unit: "播放", av: a.views, bv: b.views },
+      { label: "参与达人", unit: "人", av: a.creators, bv: b.creators }
+    ];
+    const added = b.names.filter((n) => !a.names.includes(n));
+    const dropped = a.names.filter((n) => !b.names.includes(n));
+    body.innerHTML = `
+      <table class="compare-table">
+        <thead><tr><th>指标</th><th>${esc(a.date)}</th><th>${esc(b.date)}</th><th>差值 / 环比（对比日 − 基准日）</th></tr></thead>
+        <tbody>
+          ${rows.map((r) => `
+            <tr>
+              <td class="metric">${r.label}</td>
+              <td>${fmtNum(r.av)}</td>
+              <td>${fmtNum(r.bv)}</td>
+              <td>${diffCell(r.av, r.bv, r.unit)}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="compare-sets">
+        <div class="compare-set">
+          <h4>对比日新增达人</h4>
+          <div class="names">${added.length ? added.map(esc).join("、") : '<span class="empty">无新增</span>'}</div>
+        </div>
+        <div class="compare-set">
+          <h4>对比日掉出达人</h4>
+          <div class="names">${dropped.length ? dropped.map(esc).join("、") : '<span class="empty">无掉出</span>'}</div>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- render: creator grouped table ---------- */
+  function platCell(acc) {
+    if (!acc) return '<td class="plat-cell empty">—</td>';
+    const handle = acc.username || acc.handle || "";
+    const link = acc.profileUrl
+      ? `<a class="title" href="${esc(acc.profileUrl)}" target="_blank" rel="noopener">@${esc(handle)}</a>`
+      : `<span class="title static">@${esc(handle)}</span>`;
+    const meta = [
+      acc.followers !== null && acc.followers !== undefined && acc.followers !== "" ? fmtNum(acc.followers) + " 粉" : "",
+      acc.avgViews ? fmtNum(acc.avgViews) + " 均播" : ""
+    ].filter(Boolean).join(" · ");
+    const sub = acc.unresolved ? '<span class="sub">名单已列·未收录</span>' : (meta ? `<span class="sub">${meta}</span>` : "");
+    return `<td class="plat-cell">${link}${sub}</td>`;
+  }
+
+  function groupRow(g) {
+    return `
+      <tr class="creator-row" data-id="${esc(g.id)}" title="点击查看创作者详情">
         <td>
-          <a class="title" href="${esc(x.profileUrl)}" target="_blank" rel="noopener">${esc(x.nickname || x.username)}</a>
-          <span class="sub">@${esc(x.username)}${x.country ? " · " + esc(x.country) : ""}${x.language ? " · " + esc(x.language) : ""}</span>
+          <span class="title">${esc(g.name)}</span>
+          <span class="sub">${[g.country, g.language].filter(Boolean).join(" · ")}</span>
         </td>
-        <td>${platLabel(x.platform)}</td>
-        <td class="num">${fmtNum(x.followers)}</td>
-        <td class="num">${fmtNum(x.avgViews)}</td>
-        <td class="num">${pct(x.engagementRate)}</td>
-        <td class="num">${x.windowVideos ?? "—"}</td>
-        <td class="num">${fmtNum(x.windowViews)}</td>
-        <td><span class="pill ${TAG[x.tagCompliance]?.cls}">${TAG[x.tagCompliance]?.label || "—"}</span></td>
-        <td><span class="pill ${IDENT[x.identityStatus]?.cls}">${IDENT[x.identityStatus]?.label || "未知"}</span></td>
-        <td><span class="pill ${STATUS[x.status]?.cls}">${STATUS[x.status]?.label}</span></td>
-        <td><span class="sub">${esc(x.note || "")}</span></td>
-      </tr>`).join("");
+        ${PLAT_ORDER.map((p) => platCell(g.accounts[p])).join("")}
+        <td class="num">${g.windowVideos ?? "—"}</td>
+        <td class="num">${fmtNum(g.windowViews)}</td>
+        <td><span class="pill ${TAG[g.tagCompliance]?.cls}">${TAG[g.tagCompliance]?.label || "—"}</span></td>
+        <td><span class="pill ${IDENT[g.identityStatus]?.cls}">${IDENT[g.identityStatus]?.label || "未知"}</span></td>
+        <td><span class="pill ${STATUS[g.status]?.cls}">${STATUS[g.status]?.label}</span></td>
+        <td class="td-note"><span class="sub">${esc(g.note || "")}</span></td>
+      </tr>`;
   }
 
   function renderCreators(list) {
     const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     if (state.creatorPage > pages) state.creatorPage = pages;
-    $("#creator-body").innerHTML = creatorRows(list);
-    $("#creator-page").textContent = `${state.creatorPage} / ${pages}（共 ${list.length} 人）`;
+    const start = (state.creatorPage - 1) * PAGE_SIZE;
+    const rows = list.slice(start, start + PAGE_SIZE);
+    $("#creator-body").innerHTML = rows.length
+      ? rows.map(groupRow).join("")
+      : '<div class="empty">没有符合条件的创作者</div>';
+    $("#creator-page").textContent = `${state.creatorPage} / ${pages}（共 ${list.length} 位创作者）`;
     $("#creator-prev").disabled = state.creatorPage <= 1;
     $("#creator-next").disabled = state.creatorPage >= pages;
   }
@@ -2278,7 +6321,7 @@ window.CAMPAIGN_DATA = {
       <tr>
         <td><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a></td>
         <td><span class="sub">@${esc(v.creatorUsername)}</span></td>
-        <td>${platLabel(v.platform)}<span class="sub">${esc(v.publishDate)}</span></td>
+        <td>${PLAT[v.platform] || v.platform}<span class="sub">${esc(v.publishDate)}</span></td>
         <td class="num">${fmtNum(v.views)}</td>
         <td class="num">${fmtNum(v.likes)}</td>
         <td class="num">${fmtNum(v.comments)}</td>
@@ -2297,6 +6340,92 @@ window.CAMPAIGN_DATA = {
     $("#video-next").disabled = state.videoPage >= pages;
   }
 
+  /* ---------- 创作者详情抽屉 ---------- */
+  function buildTrendSvg(daily) {
+    const series = (daily || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    if (!series.length) return '<div class="empty-sm">2026-12-04 10:00 开播后开始记录每日趋势</div>';
+    const W = 480, H = 180, pl = 40, pr = 12, pt = 18, pb = 26;
+    const maxV = Math.max(1, ...series.map((d) => d.views));
+    const slot = (W - pl - pr) / series.length;
+    const bw = Math.max(14, slot * 0.5);
+    let bars = "", tops = "", labels = "";
+    series.forEach((d, i) => {
+      const prev = series[i - 1];
+      const x = pl + slot * i + (slot - bw) / 2;
+      const h = (d.views / maxV) * (H - pt - pb);
+      const y = H - pb - h;
+      const pre = d.date < LAUNCH_DATE;
+      const dv = prev ? d.views - prev.views : null;
+      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${pre ? "#b9b2e6" : "#5547e7"}"/>`;
+      tops += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" fill="#19233b">${fmtNum(d.views)}</text>`;
+      if (dv !== null) tops += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 18).toFixed(1)}" text-anchor="middle" font-size="10" fill="${dv >= 0 ? "#147d74" : "#b3403f"}">${dv >= 0 ? "+" : ""}${fmtNum(dv)}</text>`;
+      if (h >= 18) tops += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y + 16).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff">${d.videos}条</text>`;
+      labels += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#657189">${d.date.slice(5)}</text>`;
+    });
+    const grid = `<line x1="${pl}" y1="${H - pb}" x2="${W - pr}" y2="${H - pb}" stroke="#e5e9f1"/>`;
+    return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img">${grid}${bars}${tops}${labels}</svg>
+      <div class="note" style="margin-top:6px">浅色柱为开播前预热期；柱上方数字为较前一日播放变化</div>`;
+  }
+
+  function renderDrawerAccounts(group) {
+    const chips = PLAT_ORDER.map((p) => {
+      const a = group.accounts[p];
+      if (!a) return "";
+      const handle = a.username || a.handle || "";
+      const link = a.profileUrl
+        ? `<a href="${esc(a.profileUrl)}" target="_blank" rel="noopener">@${esc(handle)}</a>`
+        : `<span class="meta">@${esc(handle)}</span>`;
+      const meta = [a.followers ? fmtNum(a.followers) + " 粉" : "", a.avgViews ? fmtNum(a.avgViews) + " 均播" : ""]
+        .filter(Boolean).join(" · ") || (a.unresolved ? "名单已列·未收录" : "");
+      return `<div class="account-chip"><div class="plat">${PLAT[p]}</div>${link}<div class="meta">${meta}</div></div>`;
+    }).join("");
+    return chips || '<div class="empty-sm">暂无账号</div>';
+  }
+
+  function renderDrawerLive(group) {
+    const ls = group.liveSessions || [];
+    if (!ls.length) return '<div class="empty-sm">暂无直播记录，开播后在此展示峰值 / 平均在线与时长</div>';
+    return ls.map((s) => `<div class="live-row">
+      <div class="row-top"><b>${PLAT[s.platform] || s.platform || "—"}</b><span class="sub">${esc(s.date || "")}</span></div>
+      <div class="kpis-mini">
+        <span class="mini">峰值在线<b>${fmtNum(s.peak)}</b></span>
+        <span class="mini">平均在线<b>${fmtNum(s.avg)}</b></span>
+        <span class="mini">时长<b>${s.durationMin != null ? s.durationMin + " 分钟" : "—"}</b></span>
+      </div>
+      ${s.note ? `<div class="meta">${esc(s.note)}</div>` : ""}
+    </div>`).join("");
+  }
+
+  function renderDrawerWorks(group) {
+    const ids = new Set(groupUids(group));
+    const list = (DATA.videos || []).filter((v) => ids.has(v.creatorUid))
+      .sort((a, b) => String(b.publishDate).localeCompare(String(a.publishDate)));
+    if (!list.length) return '<div class="empty-sm">窗口内暂无作品</div>';
+    const rows = list.map((v) => `<div class="work-row">
+      <div class="row-top"><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title || "(无标题)")}</a><span class="sub">${fmtNum(v.views)} 播放</span></div>
+      <div class="meta">${PLAT[v.platform]} · ${esc(v.publishDate)} · 点赞 ${fmtNum(v.likes)} · 评论 ${fmtNum(v.comments)} · 互动 ${pct(v.engagementRate)}</div>
+      <div class="meta">${(v.tags || []).map((t) => `#${esc(t)}`).join(" ")}</div>
+    </div>`).join("");
+    return `<div class="meta" style="margin-bottom:8px">共 ${list.length} 条近期投稿，按发布时间倒序</div>${rows}`;
+  }
+
+  function openDrawer(groupId) {
+    const group = GROUPS.find((g) => g.id === groupId);
+    if (!group) return;
+    $("#drawer-name").textContent = group.name || "—";
+    $("#drawer-meta").textContent = [group.country, group.language].filter(Boolean).join(" · ");
+    $("#drawer-accounts").innerHTML = renderDrawerAccounts(group);
+    $("#drawer-trend").innerHTML = buildTrendSvg(group.daily);
+    $("#drawer-live").innerHTML = renderDrawerLive(group);
+    $("#drawer-works").innerHTML = renderDrawerWorks(group);
+    $("#drawer").classList.add("open");
+    $("#drawer-overlay").classList.add("open");
+  }
+  function closeDrawer() {
+    $("#drawer").classList.remove("open");
+    $("#drawer-overlay").classList.remove("open");
+  }
+
   /* ---------- CSV export ---------- */
   function toCsv(rows, headers) {
     const escCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -2311,14 +6440,35 @@ window.CAMPAIGN_DATA = {
     URL.revokeObjectURL(a.href);
   }
 
+  /* ---------- controls ---------- */
+  function populateDateSelect() {
+    const d = $("#video-date");
+    const cur = d.value;
+    d.innerHTML = '<option value="all">全部日期</option>' + ALL_DATES.map((x) => `<option value="${x}">${x}</option>`).join("");
+    d.value = cur;
+  }
+  function populateCompareSelects() {
+    const opts = ALL_DATES.map((x) => `<option value="${x}">${x}</option>`).join("");
+    $("#cmp-a").innerHTML = opts;
+    $("#cmp-b").innerHTML = opts;
+  }
+  function syncControls() {
+    const d = $("#video-date"); if (d) d.value = state.date || "all";
+    const s = $("#video-sort"); if (s) s.value = state.sort;
+    const ca = $("#cmp-a"), cb = $("#cmp-b");
+    if (ca) ca.value = state.cmpA;
+    if (cb) cb.value = state.cmpB;
+  }
+
   /* ---------- master render ---------- */
   function render() {
     const s = summarize();
-    renderKpis(s); renderBreakdown(s); renderTrend(s);
-    const creators = filterCreators();
-    const videos = filterVideos(creators);
-    renderTop(creators);
-    renderCreators(creators);
+    renderKpis(s); renderBreakdown(s); renderTrend();
+    renderTop(filterGroups());
+    renderDaySummary(); renderCompare();
+    const groups = filterGroups();
+    const videos = filterVideos(groups);
+    renderCreators(groups);
     renderVideos(videos);
   }
 
@@ -2326,32 +6476,60 @@ window.CAMPAIGN_DATA = {
   $("#platform").addEventListener("change", (e) => { state.platform = e.target.value; state.creatorPage = 1; state.videoPage = 1; render(); });
   $("#status").addEventListener("change", (e) => { state.status = e.target.value; state.creatorPage = 1; state.videoPage = 1; render(); });
   $("#search").addEventListener("input", (e) => { state.q = e.target.value; state.creatorPage = 1; state.videoPage = 1; render(); });
-  $("#creator-prev").addEventListener("click", () => { state.creatorPage--; renderCreators(filterCreators()); });
-  $("#creator-next").addEventListener("click", () => { state.creatorPage++; renderCreators(filterCreators()); });
-  $("#video-prev").addEventListener("click", () => { state.videoPage--; renderVideos(filterVideos(filterCreators())); });
-  $("#video-next").addEventListener("click", () => { state.videoPage++; renderVideos(filterVideos(filterCreators())); });
+  $("#video-date").addEventListener("change", (e) => {
+    state.date = e.target.value === "all" ? "" : e.target.value;
+    state.creatorPage = 1; state.videoPage = 1; render();
+  });
+  $("#video-sort").addEventListener("change", (e) => { state.sort = e.target.value; state.videoPage = 1; render(); });
+  $("#cmp-a").addEventListener("change", (e) => { state.cmpA = e.target.value; renderCompare(); });
+  $("#cmp-b").addEventListener("change", (e) => { state.cmpB = e.target.value; renderCompare(); });
+
+  $("#creator-body").addEventListener("click", (e) => {
+    const row = e.target.closest(".creator-row");
+    if (row) openDrawer(row.dataset.id);
+  });
+  $("#top").addEventListener("click", (e) => {
+    const row = e.target.closest(".rank.clickable");
+    if (row) openDrawer(row.dataset.id);
+  });
+  $("#drawer-close").addEventListener("click", closeDrawer);
+  $("#drawer-overlay").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+  $("#creator-prev").addEventListener("click", () => { state.creatorPage--; renderCreators(filterGroups()); });
+  $("#creator-next").addEventListener("click", () => { state.creatorPage++; renderCreators(filterGroups()); });
+  $("#video-prev").addEventListener("click", () => { state.videoPage--; renderVideos(filterVideos(filterGroups())); });
+  $("#video-next").addEventListener("click", () => { state.videoPage++; renderVideos(filterVideos(filterGroups())); });
 
   $("#export-creators").addEventListener("click", () => {
-    const rows = filterCreators().map((x) => ({
-      platform: PLAT[x.platform] || x.platform, username: x.username, nickname: x.nickname,
-      country: x.country, language: x.language, followers: x.followers, avgViews: x.avgViews,
-      engagementRate: x.engagementRate, windowVideos: x.windowVideos, windowViews: x.windowViews,
-      windowLikes: x.windowLikes, windowComments: x.windowComments, windowShares: x.windowShares,
-      status: STATUS[x.status]?.label, tagCompliance: TAG[x.tagCompliance]?.label,
-      identityStatus: IDENT[x.identityStatus]?.label, profileUrl: x.profileUrl, note: x.note
-    }));
+    const rows = filterGroups().map((g) => {
+      const a = g.accounts;
+      const acc = (p) => ({ username: a[p]?.username || "", url: a[p]?.profileUrl || "" });
+      const tt = acc("tiktok"), ig = acc("instagram"), yt = acc("youtube"), tw = acc("twitch");
+      return {
+        creator: g.name, country: g.country, language: g.language,
+        tiktok: tt.username, tiktokUrl: tt.url,
+        instagram: ig.username, instagramUrl: ig.url,
+        youtube: yt.username, youtubeUrl: yt.url,
+        twitch: tw.username, twitchUrl: tw.url,
+        windowVideos: g.windowVideos, windowViews: g.windowViews,
+        status: STATUS[g.status]?.label, tagCompliance: TAG[g.tagCompliance]?.label,
+        identityStatus: IDENT[g.identityStatus]?.label, note: g.note
+      };
+    });
     download("creators.csv", toCsv(rows, [
-      { key: "platform", label: "平台" }, { key: "username", label: "账号" }, { key: "nickname", label: "昵称" },
-      { key: "country", label: "地区" }, { key: "language", label: "语言" }, { key: "followers", label: "粉丝" },
-      { key: "avgViews", label: "均播" }, { key: "engagementRate", label: "互动率%" }, { key: "windowVideos", label: "窗口视频数" },
-      { key: "windowViews", label: "窗口播放" }, { key: "windowLikes", label: "点赞" }, { key: "windowComments", label: "评论" },
-      { key: "windowShares", label: "分享" }, { key: "status", label: "参与状态" }, { key: "tagCompliance", label: "标签合规" },
-      { key: "identityStatus", label: "身份状态" }, { key: "profileUrl", label: "主页" }, { key: "note", label: "备注" }
+      { key: "creator", label: "创作者" }, { key: "country", label: "地区" }, { key: "language", label: "语言" },
+      { key: "tiktok", label: "TikTok账号" }, { key: "tiktokUrl", label: "TikTok链接" },
+      { key: "instagram", label: "Instagram账号" }, { key: "instagramUrl", label: "Instagram链接" },
+      { key: "youtube", label: "YouTube账号" }, { key: "youtubeUrl", label: "YouTube链接" },
+      { key: "twitch", label: "Twitch账号" }, { key: "twitchUrl", label: "Twitch链接" },
+      { key: "windowVideos", label: "窗口视频数" }, { key: "windowViews", label: "窗口播放" },
+      { key: "status", label: "参与状态" }, { key: "tagCompliance", label: "标签合规" },
+      { key: "identityStatus", label: "身份状态" }, { key: "note", label: "备注" }
     ]));
   });
 
   $("#export-videos").addEventListener("click", () => {
-    const rows = filterVideos(filterCreators()).map((v) => ({
+    const rows = filterVideos(filterGroups()).map((v) => ({
       platform: PLAT[v.platform] || v.platform, creator: v.creatorUsername, title: v.title,
       publishDate: v.publishDate, views: v.views, likes: v.likes, comments: v.comments, shares: v.shares,
       engagementRate: v.engagementRate, tags: (v.tags || []).join(" "), url: v.url
@@ -2364,10 +6542,13 @@ window.CAMPAIGN_DATA = {
     ]));
   });
 
+  populateDateSelect();
+  populateCompareSelects();
+  syncControls();
   renderHeader();
   render();
 })();
 
-  </script>
+</script>
 </body>
 </html>
