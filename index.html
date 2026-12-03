@@ -48,6 +48,13 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .status-row b{text-align:right;font-size:13px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 
+/* 12.1 至今累计总量条 */
+.cum-strip{display:flex;gap:18px;flex-wrap:wrap;background:var(--tint);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.cum-item{display:grid;gap:2px}
+.cum-item .label{font-size:12px;color:var(--muted)}
+.cum-item .value{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cum-line{margin-top:4px;font-size:11px;color:var(--muted);white-space:nowrap}
+
 /* trend bars */
 .bars{height:220px;display:flex;align-items:end;gap:12px;padding-top:28px;border-bottom:1px solid var(--line)}
 .bar-col{flex:1;min-width:24px;text-align:center;position:relative}
@@ -6139,8 +6146,8 @@ window.CAMPAIGN_DATA = {
     $("#kpis").innerHTML = `
       <div class="kpi"><div class="label">导入创作者</div><div class="value">${s.total}</div><div class="sub">账号 ${s.accountCount} 个</div></div>
       <div class="kpi"><div class="label">已参与创作者</div><div class="value">${s.active}</div><div class="sub">参与率 ${s.activeRate}%</div></div>
-      <div class="kpi"><div class="label">活动视频</div><div class="value">${s.videos}</div><div class="sub">窗口内已检索到</div></div>
-      <div class="kpi"><div class="label">窗口总播放</div><div class="value">${fmtNum(s.views)}</div><div class="sub">窗口视频累计</div></div>
+      <div class="kpi"><div class="label">活动视频</div><div class="value">${s.videos}</div><div class="sub">12.1 至今累计</div></div>
+      <div class="kpi"><div class="label">累计播放</div><div class="value">${fmtNum(s.views)}</div><div class="sub">12.1 至今累计</div></div>
       <div class="kpi"><div class="label">标签齐备创作者</div><div class="value">${fullTag}</div><div class="sub">占已参与 ${s.active ? (fullTag / s.active * 100).toFixed(0) : 0}%</div></div>`;
   }
 
@@ -6172,22 +6179,40 @@ window.CAMPAIGN_DATA = {
     const t = DATA.dailyTrend || [];
     if (!t.length) { $("#trend").innerHTML = '<div class="empty-sm">窗口内暂无每日趋势数据</div>'; return; }
     const max = Math.max(1, ...t.map((x) => x.views));
+
+    // 12.1 至今累计：按日期顺序滚动累加
+    let cumV = 0, cumN = 0;
+    const cumByDate = {};
+    t.forEach((x) => { cumV += Number(x.views) || 0; cumN += Number(x.videos) || 0; cumByDate[x.date] = { v: cumV, n: cumN }; });
+    const videoUids = new Set((DATA.videos || []).map((v) => v.creatorUid).filter(Boolean));
+    const totalCreators = GROUPS.filter((g) => groupUids(g).some((u) => videoUids.has(u))).length;
+
     const cols = t.map((x, i) => {
       const p = t[i - 1];
       const pre = x.date < LAUNCH_DATE;
       const active = state.date === x.date;
       const vDelta = p ? x.views - p.views : null;
       const nDelta = p ? x.videos - p.videos : null;
+      const cum = cumByDate[x.date];
       return `
         <div class="bar-col clickable${active ? " active" : ""}" data-date="${x.date}" title="点击查看 ${x.date} 当天明细">
           <b>${x.videos} 条</b>
           <div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 160)}px"></div>
           <small>${x.date.slice(5)}</small>
           <div class="delta-row">${p ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">首日</span>'}</div>
+          <div class="cum-line">累计 ${fmtNum(cum.v)} · ${cum.n} 条</div>
         </div>`;
     }).join("");
-    $("#trend").innerHTML = `<div class="bars">${cols}</div>
-      <div class="note">柱下为较前一日变化（绿涨 / 红跌）；浅色柱为开播前预热期；点击柱体下钻当天明细</div>`;
+
+    const strip = `
+      <div class="cum-strip">
+        <div class="cum-item"><span class="label">累计视频（12.1 至今）</span><span class="value">${cumN} 条</span></div>
+        <div class="cum-item"><span class="label">累计播放</span><span class="value">${fmtNum(cumV)}</span></div>
+        <div class="cum-item"><span class="label">累计参与达人</span><span class="value">${totalCreators} 位</span></div>
+      </div>`;
+
+    $("#trend").innerHTML = `${strip}<div class="bars">${cols}</div>
+      <div class="note">柱下为较前一日变化（绿涨 / 红跌）；浅色柱为开播前预热期；柱底为截至当天累计；点击柱体下钻当天明细</div>`;
     $("#trend").querySelectorAll(".bar-col").forEach((el) => el.addEventListener("click", () => {
       state.date = state.date === el.dataset.date ? "" : el.dataset.date;
       state.creatorPage = 1; state.videoPage = 1;
