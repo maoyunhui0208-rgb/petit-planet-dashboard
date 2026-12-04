@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>日报看板 · 2026-12-04 · 星布谷地</title>
+<style>
+
+:root{--ink:#19233b;--muted:#657189;--line:#e5e9f1;--bg:#f5f7fb;--accent:#5547e7;--tint:#f0edff;--nav:#17223b;--green:#147d74;--amber:#956116;--red:#b3403f;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.6}
+.topbar{background:var(--nav);color:#fff;padding:16px 24px}
+.topbar .inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:17px}
+.brand strong{font-size:16px;display:block}.brand small{opacity:.7;font-size:12px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{color:#fff;opacity:.85;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:13px}
+.topnav a.active{background:var(--accent);opacity:1}
+.topnav a:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 48px}
+.meta-line{font-size:13px;color:var(--muted);margin:18px 0 6px}.meta-line b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi .label{font-size:13px;color:var(--muted)}.kpi .value{font-size:clamp(20px,2vw,28px);font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+.panel h2{margin:0 0 5px;font-size:17px}.panel .note{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.legend-bar{display:flex;gap:16px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.legend{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.trend-svg{width:100%;height:auto}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{padding:12px 14px;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.title{display:block;max-width:300px;white-space:normal;line-height:1.5;color:var(--accent);text-decoration:none;font-size:14px}
+.sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-top:4px}
+.tag{display:inline-block;background:var(--tint);color:#453a88;border-radius:5px;padding:2px 7px;font-size:12px;margin:2px 4px 2px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.tag-full{background:#e6f4f2;color:var(--green)}.pill.tag-partial{background:#fdf3e3;color:var(--amber)}.pill.tag-none{background:#fbecec;color:var(--red)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div><strong>星布谷地 · 日报看板</strong><small>PETIT PLANET DAILY REPORT</small></div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html">参与核查看板</a>
+      <a href="daily-latest.html" class="active">日报看板</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="report-root">
+  <div class="meta-line">日报日期：<b>2026-12-04</b>　|　生成时间：<b>2026-12-04 09:52</b>　|　口径：每小时快照复盘全天累计与增量变化（社媒公开数据）</div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid2">
+    <div class="panel"><h2>累计播放趋势</h2><div class="note">各时点窗口内活动视频累计播放量</div><div id="chart-views"></div></div>
+    <div class="panel"><h2>累计视频 / 达人趋势</h2><div class="note">各时点累计视频数与参与达人数</div><div id="chart-vc"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>小时级对比表</h2>
+    <div class="note">逐轮快照的累计读数与本轮增量；播放增量为同一视频相对上一轮的播放变化合计</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>时点(北京)</th><th class="num">累计视频</th><th class="num">累计播放</th><th class="num">参与达人</th><th class="num">本轮新增</th><th class="num">播放增量</th><th>平台分布</th></tr></thead>
+        <tbody id="snap-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>单视频播放轨迹</h2>
+    <div class="note">每条视频在各时点的播放读数，可逐小时复盘增长；末列为首轮至日终增量</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>达人</th><th>视频</th><th id="trajectory-head"></th><th class="num">首→末增量</th><th>标签</th></tr></thead>
+        <tbody id="trajectory-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>新增视频台账</h2>
+    <div class="note">首轮快照之后新入库的活动视频，按首次观测时点排序</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>首次观测</th><th>达人</th><th>视频</th><th class="num">最新播放</th><th>必备标签</th></tr></thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+window.REPORT = {
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04 09:52",
+  "snapshots": [
+    {
+      "bjTime": "09:52",
+      "videoCount": 15,
+      "totalViews": 33753,
+      "creatorCount": 6,
+      "newCount": 15,
+      "viewsDeltaSum": 0,
+      "byPlatform": {
+        "tiktok": 13,
+        "youtube": 1,
+        "instagram": 1
+      }
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7715063496370801941",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สรุปเรทกาชา petit planet กดกี่ครั้งการันตี ได้ซ้ำทำยังไง #PetitPlanet #PetitPlanet1204 #mobilegame #cozygames ",
+      "publishDate": "2026-12-03 13:06:44+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "mobilegame",
+        "cozygames"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 392
+        }
+      ],
+      "lastViews": 392,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714992005864099092",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สินค้าประจำฤดูกาล เมฆาฟ้าใส และ ไร้ฝน เฟอร์ธีม ดาวต้นอ่อนลูก้า #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame ",
+      "publishDate": "2026-12-03 08:29:20+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 336
+        }
+      ],
+      "lastViews": 336,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714948988700560660",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "PVแฟชั่น สายกาชาห้ามพลาด กาแล็กซี่ตามฝัน vs ห้วงดาวตามฝัน 4 ธันวาพร้อมวันเปิดเกม #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame ",
+      "publishDate": "2026-12-03 05:42:26+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 610
+        }
+      ],
+      "lastViews": 610,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714796721942875406",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "WHO IS READY FOR PETIT PLANET Posting my clips from beta testing #cozygaming  #acnh  #petitplanet  #hoyo #cozygame ",
+      "publishDate": "2026-12-02 19:52:10+00:00",
+      "tags": [
+        "cozygaming",
+        "acnh",
+        "petitplanet",
+        "hoyo",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 1174
+        }
+      ],
+      "lastViews": 1174,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714663378895080725",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สปอยกาชา ที่พำนักทุ่งดอกไม้ 4 ธันวาคมนี้ #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame #lalinthealien ",
+      "publishDate": "2026-12-02 11:14:05+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame",
+        "lalinthealien"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 1291
+        }
+      ],
+      "lastViews": 1291,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714656061310946568",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Petit Planet | ส่องสินค้าประจำฤดูกาลแบบไวๆ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ ตอนเทสยังไม่มีตู้ชุดตัวละครผู้ชาย (ไร้ฝน) แต่ตอนเปิดจริงจะมีชุดผู้ชายเพิ่มเข้ามาด้วยค่ะ ดูจาก PV ใหม่ล่าสุดของออฟฟิเชียลได้เลย ⭐ เซ็ตเสื้อผ้า \"เมฆาฟ้าใส\" ⭐ เฟอร์นิเจอร์ธีม \"ดาวต้นอ่อนลูก้า\" รอดูของจริงตอนเกมอีกทีนะคะ #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 10:45:45+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 201
+        }
+      ],
+      "lastViews": 201,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642685276982536",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Petit Planet | ส่องของในตู้กาชา \"ที่พำนักทุ่งดอกไม้\" (Floradise) แบบไวๆ 🌸✨ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ *รายละเอียดอาจมีการเปลี่ยนแปลงตอนเซิร์ฟเปิดจริงนะคะ* #PetitPlanet #PetitPlanet1204 #Floradise #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:53:50+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "floradise",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 266
+        }
+      ],
+      "lastViews": 266,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642099748097287",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Countdown 2 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:51:34+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 99
+        }
+      ],
+      "lastViews": 99,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/daTKmOnc97g",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "A new cozy game is coming soon! All about the Petit Planet release 🌱",
+      "publishDate": "2026-12-02 00:00:00",
+      "tags": [
+        "petitplanet",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 2048
+        }
+      ],
+      "lastViews": 2048,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714448613753031950",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "IDC I LOVE PETIT PLANET 😛 . . . . . . . Key Words: #cozygaming  Cozy game gaming Cozy game recommendation girl gamer Petit Planet - Cozy Cosmos Trailer | Weave Your Dreams Beneath the Stars #PetitPlanet  Petit Planet Coziness Test acng #acnh #infinitynikki 『プチプラネット』居心地PV｜ここは、「夢」が見える星！  #プチプラネット ",
+      "publishDate": "2026-12-01 21:20:49+00:00",
+      "tags": [
+        "cozygaming",
+        "petitplanet",
+        "acnh",
+        "infinitynikki",
+        "プチプラネット"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 943
+        }
+      ],
+      "lastViews": 943,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714415787410214158",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "Petit Planet I such a good cozy game I'm tried if people hating on it.  . . . . . . . Key Words: #cozygaming  Cozy game gaming Cozy game recommendation girl gamer Petit Planet - Cozy Cosmos Trailer | Weave Your Dreams Beneath the Stars #PetitPlanet  Petit Planet Coziness Test acng #acnh #infinitynikki 『プチプラネット』居心地PV｜ここは、「夢」が見える星！  #プチプラネット ",
+      "publishDate": "2026-12-01 19:13:26+00:00",
+      "tags": [
+        "cozygaming",
+        "petitplanet",
+        "acnh",
+        "infinitynikki",
+        "プチプラネット"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 6904
+        }
+      ],
+      "lastViews": 6904,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714358164770163969",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Countdown 3 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-01 15:29:44+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 238
+        }
+      ],
+      "lastViews": 238,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714357551709572360",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "สีน้ำหยิบไกด์เก่าช่วงเทสรอบก่อนๆ มาให้ส่องระบบน่ารักๆ ภายในเกมเรียกน้ำย่อยกันก่อน แชร์ไปป้ายยาเพื่อนได้เลยค่ะ ส่วนไกด์ฉบับใหม่แบบอัปเดตล่าสุด ไว้มาทยอยลงแบบจัดเต็มวันที่ 4 ธันวาคมนี้นะคะ รอบนี้จะชวนช่อง ขอเล่นอีกตา มาช่วยกันลุยทำข้อมูลไกด์ด้วย  ฝากกดติดตามทั้ง Daily Cozy Seenam และ @ขอเล่นอีกตา  ด้วยนะคะ 💕 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam #HoYoverse",
+      "publishDate": "2026-12-01 15:27:21+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 9283
+        }
+      ],
+      "lastViews": 9283,
+      "delta": 0
+    },
+    {
+      "url": "https://www.instagram.com/p/DgYsi4-TG0E/",
+      "platform": "instagram",
+      "creator": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 08:30:06",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 1935
+        }
+      ],
+      "lastViews": 1935,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7714094628265348372",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 00:30:00+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "09:52",
+          "views": 8033
+        }
+      ],
+      "lastViews": 8033,
+      "delta": 0
+    }
+  ],
+  "newVideoCount": 0
+};
+</script>
+<script>
+// 日报看板渲染器：读取 window.REPORT，渲染全天小时级变化。纯原生 JS + 内联 SVG，无外部依赖。
+(function () {
+  const R = window.REPORT;
+  const root = document.getElementById('report-root');
+  if (!R || !root) return;
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  if (!R.snapshots.length) {
+    root.innerHTML = '<div class="empty">当天暂无快照记录。</div>';
+    return;
+  }
+
+  const snaps = R.snapshots;
+  const first = snaps[0];
+  const last = snaps[snaps.length - 1];
+
+  // ---- KPI ----
+  const kpis = [
+    { label: '快照轮次', value: snaps.length, sub: '每小时一轮' },
+    { label: '累计视频', value: fmt(last.videoCount), sub: '截至日终' },
+    { label: '累计播放', value: fmt(last.totalViews), sub: '截至日终' },
+    { label: '参与达人', value: fmt(last.creatorCount), sub: '截至日终' },
+    { label: '当日新增视频', value: fmt(R.newVideoCount), sub: '首轮之后入库' },
+    { label: '播放增量', value: '+' + fmt(last.totalViews - first.totalViews), sub: '首轮 → 日终' },
+    { label: '新增达人', value: '+' + Math.max(0, last.creatorCount - first.creatorCount), sub: '首轮 → 日终' },
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map((k) =>
+    `<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`
+  ).join('');
+
+  // ---- SVG 折线图 ----
+  function chart(seriesList, yMax, unit) {
+    const W = 900, H = 240, P = { l: 60, r: 20, t: 20, b: 30 };
+    const n = snaps.length;
+    const x = (i) => P.l + (W - P.l - P.r) * (n === 1 ? 0.5 : i / (n - 1));
+    const y = (v) => H - P.b - (H - P.t - P.b) * (v / Math.max(1, yMax));
+    let grid = '';
+    for (let g = 0; g <= 4; g++) {
+      const gy = P.t + (H - P.t - P.b) * g / 4;
+      const gv = Math.round(yMax * (1 - g / 4));
+      grid += `<line x1="${P.l}" y1="${gy}" x2="${W - P.r}" y2="${gy}" stroke="#e5e9f1" />`;
+      grid += `<text x="${P.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#657189">${fmt(gv)}</text>`;
+    }
+    const xl = snaps.map((s, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#657189">${esc(s.bjTime)}</text>`).join('');
+    const lines = seriesList.map((ser) => {
+      const pts = ser.values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      const dots = ser.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${ser.color}" />`).join('');
+      return `<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="2.5" />${dots}`;
+    }).join('');
+    const legend = seriesList.map((ser) => `<span class="legend"><i style="background:${ser.color}"></i>${ser.name}</span>`).join('');
+    return `<div class="legend-bar">${legend}</div><svg viewBox="0 0 ${W} ${H}" class="trend-svg">${grid}${lines}${xl}</svg>`;
+  }
+
+  const viewsMax = Math.max(1, ...snaps.map((s) => s.totalViews));
+  const vcMax = Math.max(1, ...snaps.map((s) => Math.max(s.videoCount, s.creatorCount)));
+  document.getElementById('chart-views').innerHTML = chart([{ name: '累计播放', color: '#5547e7', values: snaps.map((s) => s.totalViews) }], viewsMax);
+  document.getElementById('chart-vc').innerHTML = chart([
+    { name: '累计视频', color: '#147d74', values: snaps.map((s) => s.videoCount) },
+    { name: '参与达人', color: '#956116', values: snaps.map((s) => s.creatorCount) },
+  ], vcMax);
+
+  // ---- 小时对比表 ----
+  const platLabel = { tiktok: 'TT', youtube: 'YT', instagram: 'IG' };
+  document.getElementById('snap-table').innerHTML = snaps.map((s, i) => {
+    const plats = Object.entries(s.byPlatform || {}).map(([p, c]) => `${platLabel[p] || p} ${c}`).join(' · ');
+    return `<tr>
+      <td>${esc(s.bjTime)}</td>
+      <td class="num">${fmt(s.videoCount)}</td>
+      <td class="num">${fmt(s.totalViews)}</td>
+      <td class="num">${fmt(s.creatorCount)}</td>
+      <td class="num">${fmt(s.newCount)}</td>
+      <td class="num">${s.viewsDeltaSum >= 0 ? '+' : ''}${fmt(s.viewsDeltaSum)}</td>
+      <td>${esc(plats || '—')}</td>
+    </tr>`;
+  }).join('');
+
+  // ---- 单视频播放轨迹 ----
+  const videos = R.videos.slice().sort((a, b) => b.lastViews - a.lastViews);
+  const headCols = snaps.map((s) => `<th class="num">${esc(s.bjTime)}</th>`).join('');
+  const rows = videos.map((v) => {
+    const byT = {};
+    v.series.forEach((p) => { byT[p.t] = p.views; });
+    const cells = snaps.map((s) => `<td class="num">${byT[s.bjTime] != null ? fmt(byT[s.bjTime]) : '—'}</td>`).join('');
+    const tags = (v.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    const hit = v.hitA && v.hitB ? '<span class="pill tag-full">标签齐备</span>' : v.hitA || v.hitB ? '<span class="pill tag-partial">部分必备标签</span>' : '<span class="pill tag-none">无必备标签</span>';
+    return `<tr>
+      <td>${esc(v.creator)}<div class="sub">${platLabel[v.platform] || esc(v.platform)}</div></td>
+      <td><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title || v.url)}</a><div class="sub">发布 ${esc(v.publishDate || '—')}</div></td>
+      ${cells}
+      <td class="num">${v.delta >= 0 ? '+' : ''}${fmt(v.delta)}</td>
+      <td>${hit}<div class="tags">${tags}</div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('trajectory-head').innerHTML = headCols;
+  document.getElementById('trajectory-body').innerHTML = rows || '<tr><td colspan="20" class="empty">暂无视频</td></tr>';
+
+  // ---- 新增视频台账 ----
+  const ledger = R.videos.filter((v) => v.firstSeen).slice().sort((a, b) => String(a.firstSeen).localeCompare(String(b.firstSeen)));
+  document.getElementById('ledger-body').innerHTML = ledger.map((v) => {
+    const hit = v.hitA && v.hitB ? '齐备' : v.hitA || v.hitB ? '部分' : '无';
+    return `<tr>
+      <td>${esc(v.firstSeen)}</td>
+      <td>${esc(v.creator)}<div class="sub">${platLabel[v.platform] || esc(v.platform)}</div></td>
+      <td><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title || v.url)}</a></td>
+      <td class="num">${fmt(v.lastViews)}</td>
+      <td>${hit}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty">首轮快照后无新增视频</td></tr>';
+})();
+
+</script>
+</body>
+</html>
