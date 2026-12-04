@@ -15,6 +15,18 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px 48px}
 
+/* 左侧导航栏 */
+.layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:176px minmax(0,1fr)}
+.layout>.wrap{max-width:none;margin:0}
+.side-nav{padding:24px 12px;display:grid;gap:6px;align-content:start;position:sticky;top:0;height:fit-content}
+.side-item{display:block;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px}
+.side-item.active{background:var(--tint);color:var(--accent);font-weight:600}
+.side-item:hover{background:#eef1f7}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side-nav{position:static;grid-auto-flow:column;grid-template-columns:repeat(2,1fr)}
+}
+
 /* topbar */
 .topbar{background:var(--nav);color:#fff;padding:18px 24px}
 .topbar .inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -227,7 +239,12 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
     </div>
   </header>
 
-  <main class="wrap">
+  <div class="layout">
+    <nav class="side-nav">
+      <a class="side-item active" href="index.html">参与核查</a>
+      <a class="side-item" href="daily-latest.html">日报看板</a>
+    </nav>
+    <main class="wrap">
     <div class="meta-line" id="meta-line"></div>
     <div class="note-box" id="note-box"></div>
 
@@ -388,14 +405,15 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
         </div>
       </div>
     </aside>
-  </main>
+    </main>
+  </div>
 
   <script>
 window.CAMPAIGN_DATA = {
   "meta": {
     "campaignName": "星布谷地 · 活动参与核查看板",
     "campaignNameEn": "PETIT PLANET CAMPAIGN",
-    "generatedAt": "2026-12-04 09:28",
+    "generatedAt": "2026-12-04 09:52",
     "source": "社媒公开数据（TikTok / YouTube / Instagram）",
     "window": {
       "gte": "2026-12-01",
