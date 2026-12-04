@@ -59,13 +59,25 @@ tr:last-child td{border-bottom:none}
   </div>
 </header>
 <main class="wrap" id="report-root">
-  <div class="meta-line">日报日期：<b>2026-12-04</b>　|　生成时间：<b>2026-12-04 09:52</b>　|　口径：每小时快照复盘全天累计与增量变化（社媒公开数据）</div>
+  <div class="meta-line">日报日期：<b>2026-12-04</b>　|　生成时间：<b>2026-12-04 10:09</b>　|　口径：每小时快照复盘全天累计与增量变化（社媒公开数据）</div>
 
   <section class="kpis" id="kpis"></section>
 
   <section class="grid2">
     <div class="panel"><h2>累计播放趋势</h2><div class="note">各时点窗口内活动视频累计播放量</div><div id="chart-views"></div></div>
     <div class="panel"><h2>累计视频 / 达人趋势</h2><div class="note">各时点累计视频数与参与达人数</div><div id="chart-vc"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>直播在线复盘</h2>
+    <div class="note">各时点在播达人数与在线合计（最近一轮观测口径）；清单为该时点在播达人与在播游戏</div>
+    <div id="chart-live"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>时点(北京)</th><th class="num">在播达人</th><th class="num">在线合计</th><th>在播清单</th></tr></thead>
+        <tbody id="live-table"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="panel">
@@ -104,7 +116,7 @@ tr:last-child td{border-bottom:none}
 <script>
 window.REPORT = {
   "date": "2026-12-04",
-  "generatedAt": "2026-12-04 09:52",
+  "generatedAt": "2026-12-04 10:09",
   "snapshots": [
     {
       "bjTime": "09:52",
@@ -117,7 +129,75 @@ window.REPORT = {
         "tiktok": 13,
         "youtube": 1,
         "instagram": 1
-      }
+      },
+      "liveNow": 0,
+      "liveViewers": 0,
+      "liveList": []
+    },
+    {
+      "bjTime": "10:09",
+      "videoCount": 15,
+      "totalViews": 33753,
+      "creatorCount": 6,
+      "newCount": 0,
+      "viewsDeltaSum": 0,
+      "byPlatform": {
+        "tiktok": 13,
+        "youtube": 1,
+        "instagram": 1
+      },
+      "liveNow": 8,
+      "liveViewers": 401,
+      "liveList": [
+        {
+          "name": "Barbara Filled Out",
+          "viewers": 62,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "Fable SnowFable",
+          "viewers": 17,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "Beanhive Cafe",
+          "viewers": 8,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "pinkaeons",
+          "viewers": 48,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "Bunnies",
+          "viewers": 88,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "Otako",
+          "viewers": 76,
+          "game": "Petit Planet",
+          "time": "09:47"
+        },
+        {
+          "name": "Pan Kat",
+          "viewers": 97,
+          "game": "Yu-Gi-Oh! Master Duel",
+          "time": "09:47"
+        },
+        {
+          "name": "StarCrossedCh",
+          "viewers": 5,
+          "game": "Petit Planet",
+          "time": "09:47"
+        }
+      ]
     }
   ],
   "videos": [
@@ -139,6 +219,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 392
+        },
+        {
+          "t": "10:09",
           "views": 392
         }
       ],
@@ -164,6 +248,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 336
+        },
+        {
+          "t": "10:09",
+          "views": 336
         }
       ],
       "lastViews": 336,
@@ -187,6 +275,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 610
+        },
+        {
+          "t": "10:09",
           "views": 610
         }
       ],
@@ -213,6 +305,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 1174
+        },
+        {
+          "t": "10:09",
+          "views": 1174
         }
       ],
       "lastViews": 1174,
@@ -238,6 +334,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 1291
+        },
+        {
+          "t": "10:09",
+          "views": 1291
         }
       ],
       "lastViews": 1291,
@@ -260,6 +360,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 201
+        },
+        {
+          "t": "10:09",
           "views": 201
         }
       ],
@@ -285,6 +389,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 266
+        },
+        {
+          "t": "10:09",
+          "views": 266
         }
       ],
       "lastViews": 266,
@@ -308,6 +416,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 99
+        },
+        {
+          "t": "10:09",
+          "views": 99
         }
       ],
       "lastViews": 99,
@@ -329,6 +441,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 2048
+        },
+        {
+          "t": "10:09",
           "views": 2048
         }
       ],
@@ -355,6 +471,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 943
+        },
+        {
+          "t": "10:09",
+          "views": 943
         }
       ],
       "lastViews": 943,
@@ -380,6 +500,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 6904
+        },
+        {
+          "t": "10:09",
+          "views": 6904
         }
       ],
       "lastViews": 6904,
@@ -402,6 +526,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 238
+        },
+        {
+          "t": "10:09",
           "views": 238
         }
       ],
@@ -427,6 +555,10 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 9283
+        },
+        {
+          "t": "10:09",
+          "views": 9283
         }
       ],
       "lastViews": 9283,
@@ -448,6 +580,10 @@ window.REPORT = {
       "series": [
         {
           "t": "09:52",
+          "views": 1935
+        },
+        {
+          "t": "10:09",
           "views": 1935
         }
       ],
@@ -471,13 +607,71 @@ window.REPORT = {
         {
           "t": "09:52",
           "views": 8033
+        },
+        {
+          "t": "10:09",
+          "views": 8033
         }
       ],
       "lastViews": 8033,
       "delta": 0
     }
   ],
-  "newVideoCount": 0
+  "newVideoCount": 0,
+  "live": {
+    "nowCount": 8,
+    "viewers": 401,
+    "list": [
+      {
+        "name": "Barbara Filled Out",
+        "viewers": 62,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "Fable SnowFable",
+        "viewers": 17,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "Beanhive Cafe",
+        "viewers": 8,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "pinkaeons",
+        "viewers": 48,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "Bunnies",
+        "viewers": 88,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "Otako",
+        "viewers": 76,
+        "game": "Petit Planet",
+        "time": "09:47"
+      },
+      {
+        "name": "Pan Kat",
+        "viewers": 97,
+        "game": "Yu-Gi-Oh! Master Duel",
+        "time": "09:47"
+      },
+      {
+        "name": "StarCrossedCh",
+        "viewers": 5,
+        "game": "Petit Planet",
+        "time": "09:47"
+      }
+    ]
+  }
 };
 </script>
 <script>
@@ -507,6 +701,8 @@ window.REPORT = {
     { label: '当日新增视频', value: fmt(R.newVideoCount), sub: '首轮之后入库' },
     { label: '播放增量', value: '+' + fmt(last.totalViews - first.totalViews), sub: '首轮 → 日终' },
     { label: '新增达人', value: '+' + Math.max(0, last.creatorCount - first.creatorCount), sub: '首轮 → 日终' },
+    { label: '当前在播', value: fmt(last.liveNow || 0), sub: '最近一轮观测' },
+    { label: '在线合计', value: fmt(last.liveViewers || 0), sub: '在播达人口径' },
   ];
   document.getElementById('kpis').innerHTML = kpis.map((k) =>
     `<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`
@@ -542,6 +738,24 @@ window.REPORT = {
     { name: '累计视频', color: '#147d74', values: snaps.map((s) => s.videoCount) },
     { name: '参与达人', color: '#956116', values: snaps.map((s) => s.creatorCount) },
   ], vcMax);
+
+  // ---- 直播在线复盘 ----
+  const liveMax = Math.max(1, ...snaps.map((s) => Math.max(s.liveViewers || 0, s.liveNow || 0)));
+  const liveChartEl = document.getElementById('chart-live');
+  if (liveChartEl) liveChartEl.innerHTML = chart([
+    { name: '在线合计', color: '#147d74', values: snaps.map((s) => s.liveViewers || 0) },
+    { name: '在播达人', color: '#5547e7', values: snaps.map((s) => s.liveNow || 0) },
+  ], liveMax);
+  const liveTableEl = document.getElementById('live-table');
+  if (liveTableEl) liveTableEl.innerHTML = snaps.map((s) => {
+    const list = (s.liveList || []).map((x) => `${esc(x.name)} ${fmt(x.viewers)}`).join('、') || '—';
+    return `<tr>
+      <td>${esc(s.bjTime)}</td>
+      <td class="num">${fmt(s.liveNow || 0)}</td>
+      <td class="num">${fmt(s.liveViewers || 0)}</td>
+      <td>${list}</td>
+    </tr>`;
+  }).join('');
 
   // ---- 小时对比表 ----
   const platLabel = { tiktok: 'TT', youtube: 'YT', instagram: 'IG' };
