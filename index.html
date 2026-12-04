@@ -169,6 +169,18 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
 .work-row .meta{font-size:12px;color:var(--muted);margin-top:4px}
 .empty-sm{padding:18px;text-align:center;color:var(--muted);font-size:13px}
 
+/* 直播跟踪面板 */
+.live-kpis{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.live-kpi{background:var(--bg);border-radius:10px;padding:12px 16px;min-width:130px}
+.live-kpi .label{font-size:12px;color:var(--muted)}
+.live-kpi .value{font-size:20px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.live-kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.pill.live-on{background:#e6f4f2;color:var(--green)}
+.pill.live-off{background:#eef1f7;color:var(--muted)}
+.pill.live-pair{background:#f0edff;color:#453a88}
+.day-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.day-chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
 /* 趋势柱可点击 / 选中态 */
 .bar-col.clickable{cursor:pointer;border-radius:8px;padding:4px 2px;transition:background .15s}
 .bar-col.clickable:hover{background:var(--tint)}
@@ -284,6 +296,19 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
         <label>对比日 <select id="cmp-b"></select></label>
       </div>
       <div id="compare-body"></div>
+    </section>
+
+    <!-- 直播跟踪 -->
+    <section class="panel" id="live-panel" style="margin-top:20px">
+      <h2>直播跟踪 · 3 天名单</h2>
+      <div class="note">来自直播人员 3 天跟踪表；当前在播以最近一轮小时观测为准，在线 / 峰值 / 时长按核查记录回填</div>
+      <div class="live-kpis" id="live-summary"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>达人</th><th>Twitch 账号</th><th>配对社媒</th><th>语言</th><th>名单状态</th><th>在播状态</th><th class="num">在线 / 峰值</th><th class="num">时长</th><th>在播游戏</th><th>连续天数</th><th>备注</th></tr></thead>
+          <tbody id="live-body"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- 达人总览 -->
@@ -413,8 +438,8 @@ window.CAMPAIGN_DATA = {
   "meta": {
     "campaignName": "星布谷地 · 活动参与核查看板",
     "campaignNameEn": "PETIT PLANET CAMPAIGN",
-    "generatedAt": "2026-12-04 09:52",
-    "source": "社媒公开数据（TikTok / YouTube / Instagram）",
+    "generatedAt": "2026-12-04 10:09",
+    "source": "社媒公开数据（TikTok / YouTube / Instagram / Twitch）",
     "window": {
       "gte": "2026-12-01",
       "lte": "2026-12-04"
@@ -3119,7 +3144,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "07:02",
+          "end": "",
+          "durationMin": 164,
+          "peak": 62,
+          "avg": 62,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 62,
+          "avg": 62,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "barbscorner",
+        "twitch": "BarbsCorner",
+        "twitchUrl": "https://www.twitch.tv/BarbsCorner",
+        "youtubeLive": "@BarbsCorner",
+        "tiktokLive": "—",
+        "pairedSocial": "youtube:BarbsCorner",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "07:02",
+            "record": "在线 62 · 峰值 62 · 已播 2h44m · Petit Planet",
+            "online": 62,
+            "peak": 62,
+            "durationMin": 164,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3179,6 +3272,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Callalilyvan",
+        "twitch": "callalilyvan",
+        "twitchUrl": "https://www.twitch.tv/callalilyvan",
+        "youtubeLive": "@callalily_van",
+        "tiktokLive": "@callalilyvan",
+        "pairedSocial": "youtube:callalily_van / tiktok:callalilyvan",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3219,7 +3356,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "08:18",
+          "end": "",
+          "durationMin": 88,
+          "peak": 17,
+          "avg": 17,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 17,
+          "avg": 17,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "Fable - SnowFable",
+        "twitch": "snowfable_",
+        "twitchUrl": "https://www.twitch.tv/snowfable_",
+        "youtubeLive": "@SnowFable",
+        "tiktokLive": "—",
+        "pairedSocial": "youtube:SnowFable",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "08:18",
+            "record": "在线 17 · 峰值 17 · 已播 1h28m · Petit Planet",
+            "online": 17,
+            "peak": 17,
+            "durationMin": 88,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3255,6 +3460,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3313,7 +3519,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "08:42",
+          "end": "",
+          "durationMin": 64,
+          "peak": 10,
+          "avg": 8,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 8,
+          "avg": 8,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "Megimu",
+        "twitch": "beanhivecafe",
+        "twitchUrl": "https://www.twitch.tv/beanhivecafe",
+        "youtubeLive": "@BeanhiveCafe",
+        "tiktokLive": "@beanhivecafe",
+        "pairedSocial": "youtube:BeanhiveCafe / tiktok:beanhivecafe",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "08:42",
+            "record": "在线 8 · 峰值 10 · 已播 1h04m · Petit Planet",
+            "online": 8,
+            "peak": 10,
+            "durationMin": 64,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3349,6 +3623,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3390,6 +3665,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Raylazerkitty",
+        "twitch": "raylazerkitty",
+        "twitchUrl": "https://www.twitch.tv/raylazerkitty",
+        "youtubeLive": "@Raylazerkitty",
+        "tiktokLive": "—",
+        "pairedSocial": "youtube:Raylazerkitty",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3449,6 +3768,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "ayumi.lee",
+        "twitch": "ayumileevt",
+        "twitchUrl": "https://www.twitch.tv/ayumileevt",
+        "youtubeLive": "@AyumiLeeVT",
+        "tiktokLive": "@ayumileevt",
+        "pairedSocial": "youtube:AyumiLeeVT / tiktok:ayumileevt",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3508,6 +3871,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "fluffykawaiijo",
+        "twitch": "fluffisle",
+        "twitchUrl": "https://www.twitch.tv/fluffisle",
+        "youtubeLive": "@fluffisle",
+        "tiktokLive": "@fluffykawaiijo_",
+        "pairedSocial": "youtube:fluffisle / tiktok:fluffykawaiijo_",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3549,6 +3956,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "hannahpangea",
+        "twitch": "hannahpangea",
+        "twitchUrl": "https://www.twitch.tv/hannahpangea",
+        "youtubeLive": "@hannahpangea",
+        "tiktokLive": "—",
+        "pairedSocial": "youtube:hannahpangea",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3584,6 +4035,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3619,6 +4071,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3677,7 +4130,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "08:15",
+          "end": "",
+          "durationMin": 91,
+          "peak": 56,
+          "avg": 48,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 48,
+          "avg": 48,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "pinkaeons",
+        "twitch": "pinkaeons",
+        "twitchUrl": "https://www.twitch.tv/pinkaeons",
+        "youtubeLive": "@pinkaeons",
+        "tiktokLive": "@pinkaeons",
+        "pairedSocial": "youtube:pinkaeons / tiktok:pinkaeons",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "08:15",
+            "record": "在线 48 · 峰值 56 · 已播 1h31m · Petit Planet",
+            "online": 48,
+            "peak": 56,
+            "durationMin": 91,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3737,6 +4258,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "seraniia",
+        "twitch": "seraniia",
+        "twitchUrl": "https://www.twitch.tv/seraniia",
+        "youtubeLive": "@SeraNiiaVT",
+        "tiktokLive": "@seraniiavt",
+        "pairedSocial": "youtube:SeraNiiaVT / tiktok:seraniiavt",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3772,6 +4337,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3807,6 +4373,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3842,6 +4409,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3877,6 +4445,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3918,6 +4487,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "moonsugarcake",
+        "twitch": "moonsugarcake",
+        "twitchUrl": "https://www.twitch.tv/moonsugarcake",
+        "youtubeLive": "@MoonSugarCake",
+        "tiktokLive": "—",
+        "pairedSocial": "youtube:MoonSugarCake",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3953,6 +4566,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -3988,6 +4602,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4023,6 +4638,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4076,6 +4692,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4111,6 +4728,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4182,6 +4800,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4271,6 +4890,7 @@ window.CAMPAIGN_DATA = {
         }
       ],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频；窗口内有相关视频，但必备标签不齐"
     },
     {
@@ -4324,6 +4944,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4395,6 +5016,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4430,6 +5052,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4523,6 +5146,7 @@ window.CAMPAIGN_DATA = {
         }
       ],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频；窗口内有相关视频，但必备标签不齐"
     },
     {
@@ -4576,6 +5200,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4647,6 +5272,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4700,6 +5326,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4741,6 +5368,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "fourndy",
+        "twitch": "fourndy",
+        "twitchUrl": "https://twitch.tv/fourndy",
+        "youtubeLive": "—",
+        "tiktokLive": "@iamsillynd",
+        "pairedSocial": "tiktok:iamsillynd",
+        "language": "EN",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "窗口内未检索到活动视频",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": null,
+            "start": "",
+            "record": "Twitch 查无此账号(需核对登录名)",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "Twitch 查无此账号(需核对登录名)"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4776,6 +5447,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4811,6 +5483,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4864,6 +5537,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4899,6 +5573,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4934,6 +5609,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -4991,6 +5667,7 @@ window.CAMPAIGN_DATA = {
         }
       ],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内有相关视频，但必备标签不齐"
     },
     {
@@ -5026,6 +5703,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5061,6 +5739,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5096,6 +5775,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5131,6 +5811,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5166,6 +5847,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5225,6 +5907,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "",
+        "twitch": "imchanelokay",
+        "twitchUrl": "https://twitch.tv/imchanelokay",
+        "youtubeLive": "@imchanelokay",
+        "tiktokLive": "@imchanelokay",
+        "pairedSocial": "youtube:imchanelokay / tiktok:imchanelokay",
+        "language": "en",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "CC list 未匹配到（合同/EA 侧，未进 CBT3/4 追踪表）",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5260,6 +5986,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5295,6 +6022,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5330,6 +6058,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5377,6 +6106,7 @@ window.CAMPAIGN_DATA = {
         }
       ],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内有相关视频，但必备标签不齐"
     },
     {
@@ -5448,6 +6178,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5489,6 +6220,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "",
+        "twitch": "bruhofsteel",
+        "twitchUrl": "https://twitch.tv/bruhofsteel",
+        "youtubeLive": "—",
+        "tiktokLive": "@bruhofsteel",
+        "pairedSocial": "tiktok:bruhofsteel",
+        "language": "en",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "CC list 未匹配到（合同/EA 侧，未进 CBT3/4 追踪表）",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5530,6 +6305,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "",
+        "twitch": "sweetsncozy",
+        "twitchUrl": "https://twitch.tv/sweetsncozy",
+        "youtubeLive": "—",
+        "tiktokLive": "@sweetsncozy",
+        "pairedSocial": "tiktok:sweetsncozy",
+        "language": "en",
+        "trackerStatus": "已配对社媒",
+        "consecutiveDays": "0",
+        "note": "CC list 未匹配到（合同/EA 侧，未进 CBT3/4 追踪表）",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5565,6 +6384,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5622,6 +6442,7 @@ window.CAMPAIGN_DATA = {
         }
       ],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内有相关视频，但必备标签不齐"
     },
     {
@@ -5667,6 +6488,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -5690,6 +6512,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "AnnaKcau",
+        "twitch": "annakcau",
+        "twitchUrl": "https://twitch.tv/annakcau",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "PT",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5713,6 +6579,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "baguettechaussette",
+        "twitch": "baguettechaussette",
+        "twitchUrl": "https://twitch.tv/baguettechaussette",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "FR",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5735,7 +6645,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "08:16",
+          "end": "",
+          "durationMin": 90,
+          "peak": 97,
+          "avg": 88,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 88,
+          "avg": 88,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "Missus.Bunny",
+        "twitch": "bunnies",
+        "twitchUrl": "https://www.twitch.tv/bunnies",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "08:16",
+            "record": "在线 88 · 峰值 97 · 已播 1h30m · Petit Planet",
+            "online": 88,
+            "peak": 97,
+            "durationMin": 90,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5759,6 +6737,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Destiny Snow",
+        "twitch": "destinysnow_",
+        "twitchUrl": "https://www.twitch.tv/destinysnow_",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5782,6 +6804,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Katleenz",
+        "twitch": "Katleenz",
+        "twitchUrl": "https://www.twitch.tv/Katleenz",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "FR",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5805,6 +6871,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Meloka",
+        "twitch": "meloka",
+        "twitchUrl": "https://www.twitch.tv/meloka",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "FR",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5827,7 +6937,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "04:00",
+          "end": "",
+          "durationMin": 347,
+          "peak": 89,
+          "avg": 76,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 76,
+          "avg": 76,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "otako_vtuber",
+        "twitch": "otako",
+        "twitchUrl": "https://twitch.tv/otako",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "04:00",
+            "record": "在线 76 · 峰值 89 · 已播 5h47m · Petit Planet",
+            "online": 76,
+            "peak": 89,
+            "durationMin": 347,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5850,7 +7028,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:06",
+          "end": "",
+          "durationMin": 41,
+          "peak": 98,
+          "avg": 97,
+          "note": "Yu-Gi-Oh! Master Duel(非PP)",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 97,
+          "avg": 97,
+          "note": "Yu-Gi-Oh! Master Duel",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "panthekat",
+        "twitch": "panthekat",
+        "twitchUrl": "https://www.twitch.tv/panthekat",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "09:06",
+            "record": "在线 97 · 峰值 98 · 已播 41m · Yu-Gi-Oh! Master Duel(非PP)",
+            "online": 97,
+            "peak": 98,
+            "durationMin": 41,
+            "game": "Yu-Gi-Oh! Master Duel(非PP)"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5874,6 +7120,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "PerditaVulpecula",
+        "twitch": "perditavulpecula",
+        "twitchUrl": "https://www.twitch.tv/perditavulpecula",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5897,6 +7187,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "TheMamaPotat",
+        "twitch": "themamapotat",
+        "twitchUrl": "https://www.twitch.tv/themamapotat",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5920,6 +7254,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "Tinksy",
+        "twitch": "t1nksy",
+        "twitchUrl": "https://www.twitch.tv/t1nksy",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5943,6 +7321,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "zeraoradetwitch；@zeraoradetwitch",
+        "twitch": "zeraora",
+        "twitchUrl": "https://www.twitch.tv/zeraora",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "FR",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5966,6 +7388,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "",
+        "twitch": "butterflygarden_gaming",
+        "twitchUrl": "https://twitch.tv/butterflygarden_gaming",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "CC list 未匹配到（合同/EA 侧，未进 CBT3/4 追踪表）",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -5989,6 +7455,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "",
+        "twitch": "eggdropmoon",
+        "twitchUrl": "https://twitch.tv/eggdropmoon",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "CC list 未匹配到（合同/EA 侧，未进 CBT3/4 追踪表）",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6012,6 +7522,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "leeniehunnie",
+        "twitch": "leeniehunnie",
+        "twitchUrl": "https://www.twitch.tv/leeniehunnie",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6035,6 +7589,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "morifae",
+        "twitch": "morifae",
+        "twitchUrl": "https://twitch.tv/morifae",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6058,6 +7656,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "shalalaka",
+        "twitch": "shalalaka",
+        "twitchUrl": "https://www.twitch.tv/shalalaka",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "PT",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6081,6 +7723,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "margoggi",
+        "twitch": "margoggi",
+        "twitchUrl": "https://www.twitch.tv/margoggi",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "RU；ID",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6103,7 +7789,75 @@ window.CAMPAIGN_DATA = {
       "windowVideos": 0,
       "windowViews": 0,
       "daily": [],
-      "liveSessions": [],
+      "liveSessions": [
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "08:51",
+          "end": "",
+          "durationMin": 55,
+          "peak": 5,
+          "avg": 5,
+          "note": "Petit Planet",
+          "source": "tracker"
+        },
+        {
+          "date": "2026-12-04",
+          "platform": "twitch",
+          "start": "09:47",
+          "end": "",
+          "durationMin": null,
+          "peak": 5,
+          "avg": 5,
+          "note": "Petit Planet",
+          "source": "tracker",
+          "checkedAt": "2026-12-04 09:47"
+        }
+      ],
+      "liveRoster": {
+        "discord": "noblejazz",
+        "twitch": "starcrossedch",
+        "twitchUrl": "https://twitch.tv/starcrossedch",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": true,
+            "start": "08:51",
+            "record": "在线 5 · 峰值 5 · 已播 55m · Petit Planet",
+            "online": 5,
+            "peak": 5,
+            "durationMin": 55,
+            "game": "Petit Planet"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6127,6 +7881,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "stal",
+        "twitch": "stal",
+        "twitchUrl": "https://twitch.tv/stal",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6150,6 +7948,50 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": {
+        "discord": "yuuki；Yuuki",
+        "twitch": "yuukina",
+        "twitchUrl": "https://twitch.tv/yuukina",
+        "youtubeLive": "—",
+        "tiktokLive": "—",
+        "pairedSocial": "—",
+        "language": "EN",
+        "trackerStatus": "纯 Twitch（CV 无档案）",
+        "consecutiveDays": "0",
+        "note": "",
+        "days": [
+          {
+            "date": "2026-12-04",
+            "live": false,
+            "start": "",
+            "record": "本轮未见开播",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": "本轮未见开播"
+          },
+          {
+            "date": "2026-12-05",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          },
+          {
+            "date": "2026-12-06",
+            "live": null,
+            "start": "",
+            "record": "",
+            "online": null,
+            "peak": null,
+            "durationMin": null,
+            "game": ""
+          }
+        ]
+      },
       "note": ""
     },
     {
@@ -6185,6 +8027,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     },
     {
@@ -6220,6 +8063,7 @@ window.CAMPAIGN_DATA = {
       "windowViews": 0,
       "daily": [],
       "liveSessions": [],
+      "liveRoster": null,
       "note": "窗口内未检索到活动视频"
     }
   ]
@@ -6296,6 +8140,13 @@ window.CAMPAIGN_DATA = {
   };
   const pct = (n) => (n === null || n === undefined || n === "") ? "—" : Number(n).toFixed(1) + "%";
   const groupUids = (g) => Object.values(g.accounts || {}).map((a) => a.uid).filter(Boolean);
+  const latestSession = (g) => { const s = g.liveSessions || []; return s[s.length - 1] || null; };
+  const sessionDuration = (g) => { const s = g.liveSessions || []; for (let i = s.length - 1; i >= 0; i--) if (s[i].durationMin != null) return s[i].durationMin; return null; };
+  const fmtDuration = (min) => {
+    if (min == null || min === "") return "—";
+    const h = Math.floor(min / 60), m = min % 60;
+    return h ? `${h}h${m ? m + "m" : ""}` : `${m}m`;
+  };
   const dayOf = (v) => String(v.publishDate || "").slice(0, 10);
 
   const ALL_DATES = [...new Set([
@@ -6357,6 +8208,14 @@ window.CAMPAIGN_DATA = {
       views: sum("windowViews"),
       byStatus: ["compliant", "missing_tag", "no_video", "not_found"].map((k) => ({ key: k, count: GROUPS.filter((g) => g.status === k).length, meta: STATUS[k] }))
     };
+  }
+
+  function liveStats() {
+    const roster = GROUPS.filter((g) => g.liveRoster);
+    const now = roster.filter((g) => { const s = latestSession(g); return s && s.peak != null; });
+    const viewers = now.reduce((a, g) => a + (latestSession(g).peak || 0), 0);
+    const paired = roster.filter((g) => /已配对/.test(g.liveRoster.trackerStatus || "")).length;
+    return { rosterCount: roster.length, nowCount: now.length, viewers, paired, pureTwitch: roster.length - paired };
   }
 
   /* ---------- filters ---------- */
@@ -6433,6 +8292,54 @@ window.CAMPAIGN_DATA = {
         <span class="track"><i style="width:${(g.windowViews / max * 100).toFixed(1)}%"></i></span>
         <b>${fmtNum(g.windowViews)}</b>
       </div>`).join("");
+  }
+
+  /* ---------- render: live tracker ---------- */
+  function renderLive() {
+    const ls = liveStats();
+    const roster = GROUPS.filter((g) => g.liveRoster);
+    const kpis = [
+      { label: "直播名单", value: ls.rosterCount, sub: "3 天跟踪" },
+      { label: "当前在播", value: ls.nowCount, sub: "最近一轮观测" },
+      { label: "在线合计", value: fmtNum(ls.viewers), sub: "在播达人峰值口径" },
+      { label: "已配对社媒", value: ls.paired, sub: `纯 Twitch ${ls.pureTwitch} 位` },
+    ];
+    $("#live-summary").innerHTML = kpis.map((k) =>
+      `<div class="live-kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`
+    ).join("");
+
+    const sorted = [...roster].sort((a, b) => {
+      const sa = latestSession(a), sb = latestSession(b);
+      const ao = sa && sa.peak != null ? 1 : 0, bo = sb && sb.peak != null ? 1 : 0;
+      if (ao !== bo) return bo - ao;
+      return (sb?.peak ?? 0) - (sa?.peak ?? 0);
+    });
+    $("#live-body").innerHTML = sorted.map((g) => {
+      const r = g.liveRoster;
+      const s = latestSession(g);
+      const on = s && s.peak != null;
+      const dur = sessionDuration(g);
+      const paired = /已配对/.test(r.trackerStatus || "");
+      const statusPill = paired ? '<span class="pill live-pair">已配对社媒</span>' : '<span class="pill live-off">纯 Twitch</span>';
+      const livePill = on ? '<span class="pill live-on">在播</span>' : '<span class="pill live-off">未在播</span>';
+      const tw = r.twitchUrl
+        ? `<a class="title" href="${esc(r.twitchUrl)}" target="_blank" rel="noopener">@${esc(r.twitch || "")}</a>`
+        : `<span class="sub">${esc(r.twitch || "—")}</span>`;
+      const discord = r.discord ? `<span class="sub">Discord · ${esc(r.discord)}</span>` : "";
+      return `<tr class="creator-row" data-id="${esc(g.id)}" title="点击查看创作者详情">
+        <td><span class="title">${esc(g.name)}</span>${discord}</td>
+        <td>${tw}</td>
+        <td><span class="sub">${esc(r.pairedSocial || "—")}</span></td>
+        <td>${esc(r.language || g.language || "—")}</td>
+        <td>${statusPill}</td>
+        <td>${livePill}<span class="sub">${on ? `${esc(s.date || "")} ${esc(s.start || "")}` : "—"}</span></td>
+        <td class="num">${on ? `${fmtNum(s.avg ?? s.peak)} / ${fmtNum(s.peak)}` : "—"}</td>
+        <td class="num">${fmtDuration(dur)}</td>
+        <td><span class="sub">${esc(s?.note || "—")}</span></td>
+        <td>${esc(r.consecutiveDays || "—")}</td>
+        <td class="td-note"><span class="sub">${esc(r.note || "")}</span></td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="11" class="empty">暂无直播名单记录</td></tr>';
   }
 
   /* ---------- render: daily trend (clickable, delta vs previous day) ---------- */
@@ -6669,17 +8576,35 @@ window.CAMPAIGN_DATA = {
   }
 
   function renderDrawerLive(group) {
+    const r = group.liveRoster;
     const ls = group.liveSessions || [];
-    if (!ls.length) return '<div class="empty-sm">暂无直播记录，开播后在此展示峰值 / 平均在线与时长</div>';
-    return ls.map((s) => `<div class="live-row">
-      <div class="row-top"><b>${PLAT[s.platform] || s.platform || "—"}</b><span class="sub">${esc(s.date || "")}</span></div>
+    let html = "";
+    if (r) {
+      const meta = [
+        r.discord ? `Discord ${esc(r.discord)}` : "",
+        r.pairedSocial && r.pairedSocial !== "—" ? `配对社媒 ${esc(r.pairedSocial)}` : "",
+        r.trackerStatus ? esc(r.trackerStatus) : "",
+        r.consecutiveDays ? `连续开播 ${esc(r.consecutiveDays)} 天` : "",
+      ].filter(Boolean).map((x) => `<div class="meta">${x}</div>`).join("");
+      const days = (r.days || []).map((d) => {
+        const dot = d.live === true ? "#147d74" : d.live === false ? "#b3403f" : "#b9c0cf";
+        const label = d.live === true ? "在播" : d.live === false ? "未播" : "待核查";
+        const detail = d.record ? ` · ${esc(d.record)}` : "";
+        return `<span class="day-chip"><i style="background:${dot}"></i>${esc(d.date || "—")} ${label}${detail}</span>`;
+      }).join("");
+      html += `<div class="live-row">${meta}${days ? `<div class="account-chips" style="margin-top:8px">${days}</div>` : ""}</div>`;
+    }
+    if (!ls.length) return html + '<div class="empty-sm">暂无直播记录，开播后在此展示峰值 / 平均在线与时长</div>';
+    html += ls.map((s) => `<div class="live-row">
+      <div class="row-top"><b>${PLAT[s.platform] || s.platform || "—"}</b><span class="sub">${esc(s.date || "")}${s.start ? " · " + esc(s.start) : ""}</span></div>
       <div class="kpis-mini">
         <span class="mini">峰值在线<b>${fmtNum(s.peak)}</b></span>
         <span class="mini">平均在线<b>${fmtNum(s.avg)}</b></span>
-        <span class="mini">时长<b>${s.durationMin != null ? s.durationMin + " 分钟" : "—"}</b></span>
+        <span class="mini">时长<b>${s.durationMin != null ? fmtDuration(s.durationMin) : "—"}</b></span>
       </div>
       ${s.note ? `<div class="meta">${esc(s.note)}</div>` : ""}
     </div>`).join("");
+    return html;
   }
 
   function renderDrawerWorks(group) {
@@ -6751,6 +8676,7 @@ window.CAMPAIGN_DATA = {
     const s = summarize();
     renderKpis(s); renderBreakdown(s); renderTrend();
     renderTop(filterGroups());
+    renderLive();
     renderDaySummary(); renderCompare();
     const groups = filterGroups();
     const videos = filterVideos(groups);
@@ -6776,6 +8702,10 @@ window.CAMPAIGN_DATA = {
   });
   $("#top").addEventListener("click", (e) => {
     const row = e.target.closest(".rank.clickable");
+    if (row) openDrawer(row.dataset.id);
+  });
+  $("#live-body").addEventListener("click", (e) => {
+    const row = e.target.closest(".creator-row");
     if (row) openDrawer(row.dataset.id);
   });
   $("#drawer-close").addEventListener("click", closeDrawer);
