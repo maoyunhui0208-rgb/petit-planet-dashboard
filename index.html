@@ -68,11 +68,13 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .cum-line{margin-top:4px;font-size:11px;color:var(--muted);white-space:nowrap}
 
 /* trend bars */
-.bars{height:220px;display:flex;align-items:end;gap:12px;padding-top:28px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.bar-col{flex:1;min-width:24px;text-align:center;position:relative}
-.bar-col b{font-size:13px;display:block;line-height:22px}
-.bar{background:var(--accent);border-radius:5px 5px 0 0;min-width:10px;max-width:45px;margin:auto}
+.bars{height:236px;display:flex;align-items:stretch;gap:12px;padding-top:28px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.bar-col{flex:1;min-width:24px;text-align:center;position:relative;display:flex;flex-direction:column}
+.bar-col b{font-size:13px;display:block;line-height:22px;flex:none}
+.bar-zone{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.bar{background:var(--accent);border-radius:5px 5px 0 0;min-width:10px;max-width:45px}
 .bar-col small{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding-top:8px;color:var(--muted)}
+.bar-col .delta-row,.bar-col .cum-line{flex:none}
 #trend .note{margin-top:12px}
 
 /* rank list */
@@ -439,7 +441,7 @@ window.CAMPAIGN_DATA = {
   "meta": {
     "campaignName": "星布谷地 · 活动参与核查看板",
     "campaignNameEn": "PETIT PLANET CAMPAIGN",
-    "generatedAt": "2026-12-04 12:08",
+    "generatedAt": "2026-12-04 12:13",
     "source": "社媒公开数据（TikTok / YouTube / Instagram / Twitch）",
     "window": {
       "gte": "2026-12-01",
@@ -8690,7 +8692,7 @@ window.CAMPAIGN_DATA = {
       return `
         <div class="bar-col clickable${active ? " active" : ""}" data-date="${x.date}" title="点击查看 ${x.date} 当天明细">
           <b>${x.videos} 条</b>
-          <div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 160)}px"></div>
+          <div class="bar-zone"><div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 120)}px"></div></div>
           <small>${x.date.slice(5)}</small>
           <div class="delta-row">${p ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">首日</span>'}</div>
           <div class="cum-line">累计 ${fmtNum(cum.v)} · ${cum.n} 条</div>
