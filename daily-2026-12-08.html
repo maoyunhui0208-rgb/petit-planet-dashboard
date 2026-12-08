@@ -1,0 +1,5142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>日报看板 · 2026-12-08 · 星布谷地</title>
+<style>
+
+:root{--ink:#19233b;--muted:#657189;--line:#e5e9f1;--bg:#f5f7fb;--accent:#5547e7;--tint:#f0edff;--nav:#17223b;--green:#147d74;--amber:#956116;--red:#b3403f;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.6}
+.topbar{background:var(--nav);color:#fff;padding:16px 24px}
+.topbar .inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:17px}
+.brand strong{font-size:16px;display:block}.brand small{opacity:.7;font-size:12px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap}
+.topnav a{color:#fff;opacity:.85;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:13px}
+.topnav a.active{background:var(--accent);opacity:1}
+.topnav a:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 48px}
+.meta-line{font-size:13px;color:var(--muted);margin:18px 0 6px}.meta-line b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi .label{font-size:13px;color:var(--muted)}.kpi .value{font-size:clamp(20px,2vw,28px);font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+.panel h2{margin:0 0 5px;font-size:17px}.panel .note{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.legend-bar{display:flex;gap:16px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.legend{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.trend-svg{width:100%;height:auto}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{padding:12px 14px;text-align:left;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.title{display:block;max-width:300px;white-space:normal;line-height:1.5;color:var(--accent);text-decoration:none;font-size:14px}
+.sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-top:4px}
+.tag{display:inline-block;background:var(--tint);color:#453a88;border-radius:5px;padding:2px 7px;font-size:12px;margin:2px 4px 2px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pill.tag-full{background:#e6f4f2;color:var(--green)}.pill.tag-partial{background:#fdf3e3;color:var(--amber)}.pill.tag-none{background:#fbecec;color:var(--red)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.archive-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.archive-head h2{margin:0}
+#day-select{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink);min-width:180px}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
+.archive-card{border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink);display:block;transition:border-color .15s,background .15s}
+.archive-card:hover{border-color:var(--accent)}
+.archive-card.active{border-color:var(--accent);background:var(--tint)}
+.archive-card .d{font-weight:700;font-size:14px}
+.archive-card .m{font-size:12px;color:var(--muted);margin-top:4px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div><strong>星布谷地 · 日报看板</strong><small>PETIT PLANET DAILY REPORT</small></div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html">参与核查看板</a>
+      <a href="daily-latest.html" class="active">日报看板</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="meta-line">日报日期：<b>2026-12-08</b>　|　生成时间：<b>15:08</b>　|　口径：每小时快照复盘全天累计与增量变化（社媒公开数据）</div>
+
+  <section class="panel archive-panel">
+    <div class="archive-head">
+      <div>
+        <h2>历史日报</h2>
+        <div class="note">每轮快照按日期归档，可打开任一已记录日期复盘；未留存小时快照的日期暂无可复盘明细。</div>
+      </div>
+      <select id="day-select" aria-label="选择日报日期"></select>
+    </div>
+    <div class="archive-grid" id="archive-list"></div>
+  </section>
+
+  <div id="report-root">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid2">
+      <div class="panel"><h2>累计播放趋势</h2><div class="note">各时点窗口内活动视频累计播放量</div><div id="chart-views"></div></div>
+      <div class="panel"><h2>累计视频 / 达人趋势</h2><div class="note">各时点累计视频数与参与达人数</div><div id="chart-vc"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>直播在线复盘</h2>
+      <div class="note">各时点在播达人数与在线合计（最近一轮观测口径）；清单为该时点在播达人与在播游戏</div>
+      <div id="chart-live"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时点(北京)</th><th class="num">在播达人</th><th class="num">在线合计</th><th>在播清单</th></tr></thead>
+          <tbody id="live-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>小时级对比表</h2>
+      <div class="note">逐轮快照的累计读数与本轮增量；播放增量为同一视频相对上一轮的播放变化合计</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时点(北京)</th><th class="num">累计视频</th><th class="num">累计播放</th><th class="num">参与达人</th><th class="num">本轮新增</th><th class="num">播放增量</th><th>平台分布</th></tr></thead>
+          <tbody id="snap-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>单视频播放轨迹</h2>
+      <div class="note">每条视频在各时点的播放读数，可逐小时复盘增长；末列为首轮至日终增量</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>达人</th><th>视频</th><th id="trajectory-head"></th><th class="num">首→末增量</th><th>标签</th></tr></thead>
+          <tbody id="trajectory-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>新增视频台账</h2>
+      <div class="note">首轮快照之后新入库的活动视频，按首次观测时点排序</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>首次观测</th><th>达人</th><th>视频</th><th class="num">最新播放</th><th>必备标签</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+window.REPORT = {
+  "date": "2026-12-08",
+  "generatedAt": "15:08",
+  "snapshots": [
+    {
+      "bjTime": "15:08",
+      "videoCount": 179,
+      "totalViews": 1141965,
+      "creatorCount": 37,
+      "newCount": 179,
+      "viewsDeltaSum": 0,
+      "byPlatform": {
+        "youtube": 146,
+        "tiktok": 32,
+        "instagram": 1
+      },
+      "liveNow": 33,
+      "liveViewers": 2109,
+      "liveList": [
+        {
+          "name": "Barbara Filled Out",
+          "viewers": 27,
+          "game": "Infinity Nikki",
+          "time": "23:00"
+        },
+        {
+          "name": "Fable SnowFable",
+          "viewers": 23,
+          "game": "Just Chatting",
+          "time": "05:05"
+        },
+        {
+          "name": "Beanhive Cafe",
+          "viewers": 4,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "Raylazerkitty",
+          "viewers": 28,
+          "game": "Petit Planet",
+          "time": "04:07"
+        },
+        {
+          "name": "AyumiLeeVT",
+          "viewers": 82,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "Fluff'isle",
+          "viewers": 51,
+          "game": "Petit Planet",
+          "time": "23:03"
+        },
+        {
+          "name": "hannahpangea",
+          "viewers": 11,
+          "game": "Petit Planet",
+          "time": "06:01"
+        },
+        {
+          "name": "pinkaeons",
+          "viewers": 25,
+          "game": "Petit Planet",
+          "time": "10:05"
+        },
+        {
+          "name": "SeraNiia",
+          "viewers": 27,
+          "game": "Blue Prince",
+          "time": "12:00"
+        },
+        {
+          "name": "moonsugarcake",
+          "viewers": 114,
+          "game": "Infinity Nikki",
+          "time": "07:10"
+        },
+        {
+          "name": "fourndy",
+          "viewers": 11,
+          "game": "Petit Planet",
+          "time": "12:00"
+        },
+        {
+          "name": "ImChanelOkay",
+          "viewers": 10,
+          "game": "Petit Planet",
+          "time": "14:01"
+        },
+        {
+          "name": "BruhOfSteel",
+          "viewers": 8,
+          "game": "An Eggstremely Hard Game",
+          "time": "10:00"
+        },
+        {
+          "name": "AnnaKcau",
+          "viewers": 48,
+          "game": "Petit Planet",
+          "time": "09:01"
+        },
+        {
+          "name": "Baguette Chaussette",
+          "viewers": 77,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "Bunnies",
+          "viewers": 85,
+          "game": "Petit Planet",
+          "time": "17:02"
+        },
+        {
+          "name": "Destiny Snow",
+          "viewers": 73,
+          "game": "Petit Planet",
+          "time": "23:03"
+        },
+        {
+          "name": "Katleenz",
+          "viewers": 104,
+          "game": "Petit Planet",
+          "time": "18:04"
+        },
+        {
+          "name": "Meloka",
+          "viewers": 89,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "Otako",
+          "viewers": 85,
+          "game": "Petit Planet",
+          "time": "10:05"
+        },
+        {
+          "name": "Pan Kat",
+          "viewers": 118,
+          "game": "Yu-Gi-Oh! Master Duel",
+          "time": "15:01"
+        },
+        {
+          "name": "PerditaVulpecula",
+          "viewers": 7,
+          "game": "Special Events",
+          "time": "03:04"
+        },
+        {
+          "name": "TheMamaPotat",
+          "viewers": 87,
+          "game": "Phasmophobia",
+          "time": "17:01"
+        },
+        {
+          "name": "Tinksy",
+          "viewers": 86,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "Zeraora",
+          "viewers": 24,
+          "game": "Petit Planet",
+          "time": "19:04"
+        },
+        {
+          "name": "butterflygarden gaming",
+          "viewers": 9,
+          "game": "Petit Planet",
+          "time": "09:01"
+        },
+        {
+          "name": "leeniehunnie",
+          "viewers": 107,
+          "game": "Petit Planet",
+          "time": "23:00"
+        },
+        {
+          "name": "morifae",
+          "viewers": 79,
+          "game": "Petit Planet",
+          "time": "21:03"
+        },
+        {
+          "name": "shalalaka",
+          "viewers": 57,
+          "game": "Going My Way?",
+          "time": "09:11"
+        },
+        {
+          "name": "margoggi",
+          "viewers": 70,
+          "game": "Infinity Nikki",
+          "time": "21:03"
+        },
+        {
+          "name": "StarCrossedCh",
+          "viewers": 8,
+          "game": "The Legend of Zelda: Tears of the Kingdom",
+          "time": "15:01"
+        },
+        {
+          "name": "stal",
+          "viewers": 343,
+          "game": "Xenoblade Chronicles 3: Nintendo Switch 2 Edition",
+          "time": "23:00"
+        },
+        {
+          "name": "yuuki",
+          "viewers": 132,
+          "game": "Petit Planet",
+          "time": "15:03"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=Oa8mfKE_Tfw",
+      "platform": "youtube",
+      "creator": "PowderColour",
+      "title": "พาไปตกปลาที่ตลาดห้วงดารา #PetitPlanet #PetitPlanet1204 #PTPLCreationEventS",
+      "publishDate": "2026-12-08 06:30:39",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "ptplcreationevents",
+        "powdercolour"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 20
+        }
+      ],
+      "lastViews": 20,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_asn3fNHY-w",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "The BEST Way to Make MORE DOUGH in Petit Planet 💰 #PetitPlanet",
+      "publishDate": "2026-12-08 06:00:01",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 119
+        }
+      ],
+      "lastViews": 119,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Php7kF-jl1Q",
+      "platform": "youtube",
+      "creator": "SeraNiiaVT",
+      "title": "This is the COZIEST GAME of all time! | Petit Planet | Partnered Creator",
+      "publishDate": "2026-12-08 05:30:18",
+      "tags": [
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "sponsored"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 23
+        }
+      ],
+      "lastViews": 23,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=a3BcUg-XeGM",
+      "platform": "youtube",
+      "creator": "GagalPaham",
+      "title": "Live  : Day 5 Rumah Tetangga Dah Upgrade - Petit Planet",
+      "publishDate": "2026-12-08 04:27:10",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreator",
+        "hoyoverse",
+        "hoyocreators",
+        "hoyocreator"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 434
+        }
+      ],
+      "lastViews": 434,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9o_60P9IHOw",
+      "platform": "youtube",
+      "creator": "MoonSugarCake",
+      "title": "Nikki's Birthday & Petit Planet cozy sesh🔮 !discord [DROPS]",
+      "publishDate": "2026-12-08 00:33:30",
+      "tags": [
+        "infinitynikki",
+        "petitplanet",
+        "ptplcreationevents1",
+        "ad"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3050
+        }
+      ],
+      "lastViews": 3050,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WDr8SIDd-Tg",
+      "platform": "youtube",
+      "creator": "ajayyp",
+      "title": "Fall Asleep While I Explore In Petit Planet!",
+      "publishDate": "2026-12-07 21:35:16",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "relaxing"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 250
+        }
+      ],
+      "lastViews": 250,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yXKb5DItIQQ",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "[🔴Live] มีอะไรให้ทำเต็มเลย !🌱[Petit Planet]",
+      "publishDate": "2026-12-07 20:57:45",
+      "tags": [
+        "stagflationtv",
+        "gaming"
+      ],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1933
+        }
+      ],
+      "lastViews": 1933,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2QuH9khh7f8",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "Crystal Court quests in HKIA and then Petit Planet",
+      "publishDate": "2026-12-07 20:14:31",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 655
+        }
+      ],
+      "lastViews": 655,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eDd1CnvEi4k",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "💙 4 COSAS que debes hacer CADA DÍA en PETIT PLANET 🌱",
+      "publishDate": "2026-12-07 19:30:01",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetcc",
+        "gu"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1671
+        }
+      ],
+      "lastViews": 1671,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rPkncZo1vx0",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Upgrade Glenn & Omni Gallery in Petit Planet",
+      "publishDate": "2026-12-07 19:00:22",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1657
+        }
+      ],
+      "lastViews": 1657,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6NbdDbmOO3I",
+      "platform": "youtube",
+      "creator": "MoonSugarCake",
+      "title": "come chat & recharge energy with me | 3.0 & Petit Planet cozy sesh🔮 !discord [DROPS]",
+      "publishDate": "2026-12-07 18:59:14",
+      "tags": [
+        "infinitynikki",
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 0
+        }
+      ],
+      "lastViews": 0,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=lEmRoi8cCXA",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "Petit Planet OFFICIAL LAUNCH!!!! Day 5!! + Infinity Nikki",
+      "publishDate": "2026-12-07 18:46:15",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 47
+        }
+      ],
+      "lastViews": 47,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IWWEx_nb7Dw",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "New Petit Planet Redemption Codes !",
+      "publishDate": "2026-12-07 18:28:32",
+      "tags": [
+        "petitplanet",
+        "petitplanetredemptioncode",
+        "petitplanetcode"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 282
+        }
+      ],
+      "lastViews": 282,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kyXE7PDgIvE",
+      "platform": "youtube",
+      "creator": "Lirinnnnfc",
+      "title": "[🔴LIVE] Petit Planet : ระบบใหม่ๆอีกละ ยังไม่ได้ใช้หนี้เล้ยยยยยย!! วันที่ 4",
+      "publishDate": "2026-12-07 17:43:13",
+      "tags": [
+        "petitplanet",
+        "petitplanetth",
+        "petitplanetthailand",
+        "petitplanet1204",
+        "lirinnnnfc"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3392
+        }
+      ],
+      "lastViews": 3392,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=g-6LAPHACUY",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "👉 10 TAREAS DIARIAS en PETIT PLANET 🗓️ ✅",
+      "publishDate": "2026-12-07 17:03:39",
+      "tags": [
+        "petitplanet",
+        "tips",
+        "petitplanetcc",
+        "rutina",
+        "daily",
+        "task",
+        "tareas",
+        "gu",
+        "principiantes",
+        "guide"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1229
+        }
+      ],
+      "lastViews": 1229,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7Lc8ZD5snMY",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Unlock Planet Maker & Start Terraforming in Petit Planet",
+      "publishDate": "2026-12-07 17:00:31",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3398
+        }
+      ],
+      "lastViews": 3398,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=T9FKZWGQ2dM",
+      "platform": "youtube",
+      "creator": "ATKBonus",
+      "title": "petit planet❄️✨ don't start the winter event without doing this! ✧｡❆𓏲ּ₊",
+      "publishDate": "2026-12-07 16:56:53",
+      "tags": [
+        "petitplanetcc",
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 36171
+        }
+      ],
+      "lastViews": 36171,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rDTJO9j1600",
+      "platform": "youtube",
+      "creator": "MoonSugarCake",
+      "title": "PETIT PLANET IS HERE RAHH | The First Day Experience",
+      "publishDate": "2026-12-07 16:53:02",
+      "tags": [
+        "freeoutfits",
+        "petitplanet",
+        "ptplcreationevents1",
+        "ad"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1323
+        }
+      ],
+      "lastViews": 1323,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rESpbL6JGNQ",
+      "platform": "youtube",
+      "creator": "Lazy_Lisa",
+      "title": "Разбор системы гачи в Petit Planet #shorts",
+      "publishDate": "2026-12-07 16:00:07",
+      "tags": [
+        "petitplanet",
+        "gachagames"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 331
+        }
+      ],
+      "lastViews": 331,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=D8t43VpYQsw",
+      "platform": "youtube",
+      "creator": "ATKBonus",
+      "title": "keep in mind i'm an official content creator btw 😭#petitplanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-07 14:38:11",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 526
+        }
+      ],
+      "lastViews": 526,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=re8w4VBPjYQ",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "Как вырастить СКАЗОЧНЫЙ ПЛОД в Petit Planet? 🍓",
+      "publishDate": "2026-12-07 14:24:47",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 8699
+        }
+      ],
+      "lastViews": 8699,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3IOFHn-cZCo",
+      "platform": "youtube",
+      "creator": "veshurik",
+      "title": "🐾ВСТРЕЧАЕМ МОЕГО КРАША В PETIT PLANET [СТРИМ 12]",
+      "publishDate": "2026-12-07 12:37:33",
+      "tags": [
+        "petitplanet",
+        "msafiri"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 14
+        }
+      ],
+      "lastViews": 14,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7hcbe9d-sNY",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet วิธีรับตุ๊กตาบีโบ้สุดน่ารัก สำหรับมือใหม่",
+      "publishDate": "2026-12-07 12:32:37",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1595
+        }
+      ],
+      "lastViews": 1595,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Q4m8tca73_o",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "ปลดล็อคสัตว์เพิ่มเติม ด้วยมุมพักผ่อน ! #PetitPlanet #stagflationtv #PetitPlanet1204 #เกมใหม่",
+      "publishDate": "2026-12-07 11:53:47",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2726
+        }
+      ],
+      "lastViews": 2726,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Lt5Nftd0Jt8",
+      "platform": "youtube",
+      "creator": "veshurik",
+      "title": "🌟АСТРОВОЯЖИМ В ЗВЁЗДНОМ МОРЕ В PETIT PLANET [СТРИМ 13]",
+      "publishDate": "2026-12-07 11:21:58",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 0
+        }
+      ],
+      "lastViews": 0,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yw9SEcyKyYk",
+      "platform": "youtube",
+      "creator": "GamingMobileGM",
+      "title": "Petit Planet - Farming, Fishing & Crafting Gameplay (Android/iOS)",
+      "publishDate": "2026-12-07 09:26:48",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetgameplay",
+        "gamingmobile"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1420
+        }
+      ],
+      "lastViews": 1420,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gnCMI8AwLmk",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "หันบ้านผิดฝั่งหรอ มีวิธีแก้ ! #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1",
+      "publishDate": "2026-12-07 09:21:04",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4572
+        }
+      ],
+      "lastViews": 4572,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=H4dTgMdDyhc",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Aman Gak Sih Ngabisin Resource Iselt Starsea Voyage Di Petit Planet Indonesia #short",
+      "publishDate": "2026-12-07 08:00:25",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 9839
+        }
+      ],
+      "lastViews": 9839,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Nb7sv_ltvNQ",
+      "platform": "youtube",
+      "creator": "GagalPaham",
+      "title": "Live  : Day 4 Toko Glen Uda Buka - Petit Planet",
+      "publishDate": "2026-12-07 07:27:14",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreator",
+        "hoyoverse",
+        "hoyocreators",
+        "hoyocreator"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 962
+        }
+      ],
+      "lastViews": 962,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9rENdHBChao",
+      "platform": "youtube",
+      "creator": "ATKBonus",
+      "title": "Why does this fish look like her though?? 😭🩷 #zaralarsson #petiteplanet #shorts",
+      "publishDate": "2026-12-07 05:57:07",
+      "tags": [
+        "petiteplanet",
+        "ptplcreationevents1",
+        "zaralarson",
+        "atkbonus"
+      ],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1782
+        }
+      ],
+      "lastViews": 1782,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aL0AZG7Iuv4",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "ล่องเรือทะเลดาว ถอนต้นไม้ได้หรอ !! #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1",
+      "publishDate": "2026-12-07 03:26:40",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5438
+        }
+      ],
+      "lastViews": 5438,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kMj3g3Soi8M",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "Petit Planet Day 4!! + St Jude Charity Bombanana",
+      "publishDate": "2026-12-07 01:00:51",
+      "tags": [
+        "petitplanet",
+        "vtuber",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 91
+        }
+      ],
+      "lastViews": 91,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QS7tFwgXZYE",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Exploring the Omni Gallery in Petit Planet 🐠 Full Insectarium & Aquarium Walkthrough (No Commentary)",
+      "publishDate": "2026-12-07 00:36:40",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 329
+        }
+      ],
+      "lastViews": 329,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=etv7wirZQOo",
+      "platform": "youtube",
+      "creator": "BarbsCorner",
+      "title": "Petit Planet SUPRISE BONUS STREAM🌍 Opening Glenn's Shop, Winter Decorating & MORE!?👀",
+      "publishDate": "2026-12-06 23:21:18",
+      "tags": [
+        "petitplanet",
+        "petitplanetrelease",
+        "ptplcreationevents1",
+        "petitplanetbuilds",
+        "petitplanetcc",
+        "cozygames",
+        "vtuber",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3564
+        }
+      ],
+      "lastViews": 3564,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LUvD2CBqXEc",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "✅ GUÍA de GACHAS en PETIT PLANET 🌟 ¡Consigue tiradas GRATIS!",
+      "publishDate": "2026-12-06 22:12:11",
+      "tags": [
+        "petitplanet",
+        "tips",
+        "consejos",
+        "petitplanetcc",
+        "gacha",
+        "cozygames",
+        "juegoscozy",
+        "gu",
+        "guide",
+        "espa"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1497
+        }
+      ],
+      "lastViews": 1497,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QRmQg3EACrA",
+      "platform": "youtube",
+      "creator": "Lirinnnnfc",
+      "title": "Petit Planet | 10 สิ่งที่มือใหม่ต้องรู้! หาเงินโดไว อย่าพลาดตั้งแต่วันแรก Part 1",
+      "publishDate": "2026-12-06 21:30:16",
+      "tags": [
+        "petitplanet",
+        "petitplanetth",
+        "petitplanetthailand",
+        "petitplanetguide",
+        "lirinnnnfc"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 14640
+        }
+      ],
+      "lastViews": 14640,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZXxAU_9LO78",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "🌱 3 TRUCOS para GANAR ORO en PETIT PLANET 💰",
+      "publishDate": "2026-12-06 20:30:24",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "gu",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5031
+        }
+      ],
+      "lastViews": 5031,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DlW8X5-uSlA",
+      "platform": "youtube",
+      "creator": "itsrecelix",
+      "title": "3 Petit Planet Tips To Make Playing More Comfortable",
+      "publishDate": "2026-12-06 19:00:30",
+      "tags": [
+        "shorts",
+        "petitplanet",
+        "petitplanetcc",
+        "hoyocreators"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 966
+        }
+      ],
+      "lastViews": 966,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=W7iLYlM_df4",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "✅ 10 TIPS para HACERTE RICO en PETIT PLANET 💸 ¡Gana oro fácilmente!",
+      "publishDate": "2026-12-06 18:49:22",
+      "tags": [
+        "petitplanet",
+        "tips",
+        "consejos",
+        "petitplanetcc",
+        "principiante",
+        "cozygames",
+        "juegoscozy",
+        "gu",
+        "guide",
+        "espa",
+        "oro",
+        "gold",
+        "money"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 6025
+        }
+      ],
+      "lastViews": 6025,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=b4jLGH7flRY",
+      "platform": "youtube",
+      "creator": "yui_berezhnaya",
+      "title": "Хейтеры добрались и до Petit Planet #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 18:10:37",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5513
+        }
+      ],
+      "lastViews": 5513,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VtPyRqmX_qg",
+      "platform": "youtube",
+      "creator": "yui_berezhnaya",
+      "title": "Лепим снеговиков! | Petit Planet #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 18:00:33",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2262
+        }
+      ],
+      "lastViews": 2262,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hcJPO7kgCR4",
+      "platform": "youtube",
+      "creator": "yui_berezhnaya",
+      "title": "Как создать радугу | Petit Planet #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 17:00:32",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3710
+        }
+      ],
+      "lastViews": 3710,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=iAY-eBXvIfk",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet แจกสูตรเก็บตุ๊กตาบีโบ้ครบ 5 สี ALL 5 BIBO DOLLS GUIDE",
+      "publishDate": "2026-12-06 16:13:31",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2057
+        }
+      ],
+      "lastViews": 2057,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yB274HpF0oE",
+      "platform": "youtube",
+      "creator": "yui_berezhnaya",
+      "title": "Мой косплей в Petit Planet #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 16:00:08",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3099
+        }
+      ],
+      "lastViews": 3099,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JgChPdh1hI4",
+      "platform": "youtube",
+      "creator": "Lirinnnnfc",
+      "title": "[🔴LIVE] Petit Planet : เราเป็นคนมีค่า ค่าบ้านLv.3 ค่าชุด ค่าเฟอร์ฯ แหมมมม วันที่ 3",
+      "publishDate": "2026-12-06 15:38:25",
+      "tags": [
+        "petitplanet",
+        "petitplanetth",
+        "petitplanetthailand",
+        "petitplanet1204",
+        "lirinnnnfc"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3274
+        }
+      ],
+      "lastViews": 3274,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xvDNXey0muo",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "สปอยคอลแลป ใครมาเคาะประตู ! #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 14:17:03",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 7427
+        }
+      ],
+      "lastViews": 7427,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7SJQOR1NqWI",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Cara Cuan Dapetin Duit Maksimal Di Petit Planet Indonesia #short",
+      "publishDate": "2026-12-06 14:00:24",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5743
+        }
+      ],
+      "lastViews": 5743,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=NTaLHoLkc2Q",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet ปรับเวลาในเกมทำยังไง?",
+      "publishDate": "2026-12-06 11:50:26",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3858
+        }
+      ],
+      "lastViews": 3858,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6fCPchjHalU",
+      "platform": "youtube",
+      "creator": "PowderColour",
+      "title": "Petit Planet :: พิพิธภัณฑ์และตลาดสด เปิดให้บริการแล้ววันนี้ #PetitPlanet #PetitPlanet1204",
+      "publishDate": "2026-12-06 11:07:03",
+      "tags": [
+        "petitplanet",
+        "starseagnalarrival",
+        "ptplcreationevents1",
+        "petitplanet1204",
+        "petitplanetlaunch"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 355
+        }
+      ],
+      "lastViews": 355,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1-CLExQ96XQ",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "Get cute gifts with Petit Planet's redemption codes!",
+      "publishDate": "2026-12-06 11:00:31",
+      "tags": [
+        "petitplanet",
+        "petitplanetredemptioncode",
+        "petitplanetcode"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1082
+        }
+      ],
+      "lastViews": 1082,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fTWU-Otihuk",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Hexia or Taffeh? What's the Difference?  #petitplanet #cozygame #hoyoverse",
+      "publishDate": "2026-12-06 10:38:05",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3116
+        }
+      ],
+      "lastViews": 3116,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hXvLqIZPdo4",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Petit Planet 🌟 Chill Gameplay + Tips (First Hour Highlights) #PetitPlanet",
+      "publishDate": "2026-12-06 10:36:41",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1519
+        }
+      ],
+      "lastViews": 1519,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sCroG7XlgC8",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "แนะนำ ระบบการผสมดอกไม้ ! #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1 #เกมใหม่",
+      "publishDate": "2026-12-06 10:04:31",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 8942
+        }
+      ],
+      "lastViews": 8942,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=A81fbX11Wa8",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet ขุดต้นไม้ทั้งเกาะในทะเลดาว แล้วจะไม่งอกใหม่จริงไหม?",
+      "publishDate": "2026-12-06 08:42:25",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4208
+        }
+      ],
+      "lastViews": 4208,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VC37Cjmj160",
+      "platform": "youtube",
+      "creator": "GagalPaham",
+      "title": "Live  : Day 3 Apakah Masih Seru - Petit Planet",
+      "publishDate": "2026-12-06 08:17:09",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreator",
+        "hoyoverse",
+        "hoyocreators",
+        "hoyocreator"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 845
+        }
+      ],
+      "lastViews": 845,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7716097882138430740",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Mau Planet Kalian Turun Salju? #PetitPlanet #PTPLCreationEventS1 #Hoyo",
+      "publishDate": "2026-12-06 08:00:45+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyo"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 482
+        }
+      ],
+      "lastViews": 482,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1Kbi--UihEg",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet - Color Wheel Outfit Challenge!🪐",
+      "publishDate": "2026-12-06 06:24:42",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "colorwheelchallenge",
+        "outfitchallenge",
+        "cozygame",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1245
+        }
+      ],
+      "lastViews": 1245,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@itskyovt/video/7716024632565878034",
+      "platform": "tiktok",
+      "creator": "itskyovt",
+      "title": "Jadi kalian pilih planet yg mana nih? Aku sih Hexia ya 👀 Jangan lupa like dan follow buat dapaetin tips lainnya ya! #PetitPlanet #PetitPlanetCreations #PTPLCreationEventS1",
+      "publishDate": "2026-12-06 03:16:32+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 6812
+        }
+      ],
+      "lastViews": 6812,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kDgCp7bbmsI",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Find Rare Materials Fast in Petit Planet: Complete Guide",
+      "publishDate": "2026-12-06 00:00:02",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1914
+        }
+      ],
+      "lastViews": 1914,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8OMgIEIFKmg",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Get RADIANT Fish, Bugs & Sea Creatures in Petit Planet! (Full Guide)",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5943
+        }
+      ],
+      "lastViews": 5943,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZmOYp4JK2jg",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "ULTIMATE Petit Planet Farming Guide Normal, Plump, Strange & Dreamcrown Crops Explained",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5514
+        }
+      ],
+      "lastViews": 5514,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=C2kK21MoNVo",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "Petit Planet Just Announced 5+ HUGE Collabs… (Winx Club, Miraculous & More!)",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5027
+        }
+      ],
+      "lastViews": 5027,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/CyKenSvrnzE",
+      "platform": "youtube",
+      "creator": "thezoibean",
+      "title": "How to make EVERY Snowman in Petit Planet ⛄️ #petitplanet #cozygaming",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "petitplanet",
+        "cozygamingdid",
+        "cozygames",
+        "petitplanetgameplay",
+        "ptplcreationevents1",
+        "petitplanetbuilds"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2412
+        }
+      ],
+      "lastViews": 2412,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=51hotIzLQFo",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "Stop Guessing Flower Combos in Petit Planet! Full Hybrid Guide",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2349
+        }
+      ],
+      "lastViews": 2349,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=osAi8m0g3_I",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Level Up the Luca Arbor FAST (Petit Planet Guide)",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1730
+        }
+      ],
+      "lastViews": 1730,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZvwSGqDKicE",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Farm Archiboos FAST in Petit Planet (Guide)",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 958
+        }
+      ],
+      "lastViews": 958,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6-dPDvbpAKs",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "All Hexia Starsea Voyage Wandering Stars, Puzzles & Chests | Petit Planet Guide",
+      "publishDate": "2026-12-06 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 0
+        }
+      ],
+      "lastViews": 0,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9M1uE8o5mg0",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "Petit Planet Day 3!! + Vtuber Debut Watchalong!!! ♥ BlazeByte ♥",
+      "publishDate": "2026-12-05 23:37:08",
+      "tags": [
+        "petitplanet",
+        "vtuber",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 183
+        }
+      ],
+      "lastViews": 183,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=uEbWZNwCeT4",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Get Rare Hybrid Flowers FAST in Petit Planet",
+      "publishDate": "2026-12-05 23:00:14",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 11498
+        }
+      ],
+      "lastViews": 11498,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RWL_kQRwK80",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "Do this DAILY in Petit Planet to get the most of your days!",
+      "publishDate": "2026-12-05 23:00:02",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 810
+        }
+      ],
+      "lastViews": 810,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2L4b0u7BlRc",
+      "platform": "youtube",
+      "creator": "arcanehemlock",
+      "title": "do you wanna build a snowmaaaan? 👀⛄️❄️",
+      "publishDate": "2026-12-05 22:00:14",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "gamingmemes",
+        "cozygame",
+        "doyouwannabuildasnowman"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1246
+        }
+      ],
+      "lastViews": 1246,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rHLJY964rVc",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "How to Get a BIGGER House in Petit Planet Beginner Guide 🏠₊˚✧",
+      "publishDate": "2026-12-05 21:00:13",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2239
+        }
+      ],
+      "lastViews": 2239,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9r0XKntajdw",
+      "platform": "youtube",
+      "creator": "thenekomom",
+      "title": "【Petit Planet】WE ARE COZYMAXXING!! @thenekomom #petitplanet",
+      "publishDate": "2026-12-05 20:14:52",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 45
+        }
+      ],
+      "lastViews": 45,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pXF7DLyiJhQ",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "The FASTEST Ways to Farm Dough in Petit Planet",
+      "publishDate": "2026-12-05 19:00:11",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 11859
+        }
+      ],
+      "lastViews": 11859,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tSa-NWElYL8",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet ชุดนอนไดโนเสาร์ หาจากไหน? มีกี่สี?",
+      "publishDate": "2026-12-05 18:24:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1665
+        }
+      ],
+      "lastViews": 1665,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=G6PnrI3cwMs",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "👀 PETIT PLANET: 4 TRUCOS para PRINCIPIANTES 💗",
+      "publishDate": "2026-12-05 18:00:01",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetcc",
+        "tips",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3341
+        }
+      ],
+      "lastViews": 3341,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZMhD_yaG33w",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "Day 2 of Petit Planet then Crystal Court HKIA DLC",
+      "publishDate": "2026-12-05 17:10:54",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1730
+        }
+      ],
+      "lastViews": 1730,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=YLUlBcBGGiY",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "✅ 20 TIPS para PRINCIPIANTES en PETIT PLANET 🌱",
+      "publishDate": "2026-12-05 17:00:33",
+      "tags": [
+        "petitplanet",
+        "tips",
+        "consejos",
+        "petitplanetcc",
+        "principiante",
+        "cozygames",
+        "juegoscozy",
+        "gu",
+        "guide",
+        "espa"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 11724
+        }
+      ],
+      "lastViews": 11724,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QBriwGLv6n4",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "20 ВЕЩЕЙ, которые я бы хотела знать НА СТАРТЕ в Petit Planet!",
+      "publishDate": "2026-12-05 15:58:53",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 38864
+        }
+      ],
+      "lastViews": 38864,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=j-AGLCqOfR4",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "AI preferences in Petit Planet!!!",
+      "publishDate": "2026-12-05 15:37:20",
+      "tags": [
+        "vtuber",
+        "petitplanet",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 7341
+        }
+      ],
+      "lastViews": 7341,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bCgPlSlDyf4",
+      "platform": "youtube",
+      "creator": "BarbsCorner",
+      "title": "🌙 Petit Planet RELEASE WEEK! All-Night Exploring HoYoverse's New Cozy Game + OVER 100 Pulls",
+      "publishDate": "2026-12-05 14:52:10",
+      "tags": [
+        "petitplanet",
+        "petitplanetrelease",
+        "petitplanetcc",
+        "petitplanetlive",
+        "cozygames",
+        "vtuber",
+        "hoyoverse",
+        "ptplcreationevents1",
+        "petitplanet1204"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 7779
+        }
+      ],
+      "lastViews": 7779,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4KULXKVBEtc",
+      "platform": "youtube",
+      "creator": "Lirinnnnfc",
+      "title": "[🔴LIVE] Petit Planet : วันที่ 2 รอพิพิธภัณฑ์ แต่งเกาะ และออกไปรับเพื่อนบ้านขนฟู",
+      "publishDate": "2026-12-05 14:15:44",
+      "tags": [
+        "petitplanet",
+        "petitplanetth",
+        "petitplanetthailand",
+        "petitplanet1204",
+        "lirinnnnfc"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3717
+        }
+      ],
+      "lastViews": 3717,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZiboXwC-_gg",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Item \"Receh\" yang Bikin Nyesel Kalau Dijual di Petit Planet Indonesia #short",
+      "publishDate": "2026-12-05 14:00:21",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 10994
+        }
+      ],
+      "lastViews": 10994,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tHooJFBHGWU",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "แจกโค้ด Petit Planet  อัปเดตล่าสุด",
+      "publishDate": "2026-12-05 13:08:27",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1330
+        }
+      ],
+      "lastViews": 1330,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Yg-DU4cXU2o",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "จับกุ้งมังกร ทำยังไง !!! #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1 #เกมใหม่",
+      "publishDate": "2026-12-05 12:21:53",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 6456
+        }
+      ],
+      "lastViews": 6456,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jcCS2_QGGqk",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "Где искать НУЖНОГО соседа? | Petit Planet",
+      "publishDate": "2026-12-05 09:23:00",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 14943
+        }
+      ],
+      "lastViews": 14943,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7715730782685269268",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Cara Pindah Posisi Rumah di Petit Planet Pake Fitur Planet Maker #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-05 08:16:12+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 24400
+        }
+      ],
+      "lastViews": 24400,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715730382959758598",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Did you know every creature in Petit Planet is REAL?! #PetitPlanet #PTPLCreationEventS1 #Hoyo",
+      "publishDate": "2026-12-05 08:14:37+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyo"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 691
+        }
+      ],
+      "lastViews": 691,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jYMp7N_gTOs",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "SALAH Taro Rumah Di Petit Planet? TONTON Video Ini",
+      "publishDate": "2026-12-05 08:00:17",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 9583
+        }
+      ],
+      "lastViews": 9583,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ziLQ36dB2eE",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "1 วัน ต้องทำอะไรบ้าง ? #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1 #เกมใหม่",
+      "publishDate": "2026-12-05 07:58:23",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4032
+        }
+      ],
+      "lastViews": 4032,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fJtmp1lJyWY",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "Petit Planet OFFICIAL LAUNCH!!!! Day 2! + Infinity Nikki",
+      "publishDate": "2026-12-05 07:47:13",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 62
+        }
+      ],
+      "lastViews": 62,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=u2oFlsDF_1U",
+      "platform": "youtube",
+      "creator": "arcanehemlock",
+      "title": "hexia or taffeh, which will you choose? 👀",
+      "publishDate": "2026-12-05 06:45:29",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetguide",
+        "cozygame",
+        "newgame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3673
+        }
+      ],
+      "lastViews": 3673,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=N0XCqup4wL4",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Luca Arbor Guide: Why You Should Prioritize It 🌱 #PetitPlanet",
+      "publishDate": "2026-12-05 06:00:01",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 10840
+        }
+      ],
+      "lastViews": 10840,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_T5PZo7EWBE",
+      "platform": "youtube",
+      "creator": "Justinated",
+      "title": "🔴 Petit Planet วันที่ 2 พาสอนเล่นระบบสำรวจดาวไปด้วยกัน!",
+      "publishDate": "2026-12-05 05:58:16",
+      "tags": [
+        "justinated",
+        "hoyocreators",
+        "petitplanet",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 10695
+        }
+      ],
+      "lastViews": 10695,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tHlWGWUCfkU",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet 🪐 5 ข้อต้องรู้ก่อนท่องทะเลดาว มือใหม่ห้ามพลาด",
+      "publishDate": "2026-12-05 04:55:06",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3446
+        }
+      ],
+      "lastViews": 3446,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IENrSK-ls_w",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "เลือกดาวสีเขียว อยากได้ของดาวเหลือง ทำไง? #PetitPlanet #PetitPlanet1204 #PTPLCreationEventS1",
+      "publishDate": "2026-12-05 04:29:43",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4509
+        }
+      ],
+      "lastViews": 4509,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/_TJ5uXIjEOo",
+      "platform": "youtube",
+      "creator": "thezoibean",
+      "title": "Petit Planet terraforming is NEXT LEVEL (Starter House Hack!) 🏡 #petitplanet #cozygames",
+      "publishDate": "2026-12-05 00:00:00",
+      "tags": [
+        "petitplanet",
+        "cozygamesthis",
+        "petitplanet1204",
+        "cozygames",
+        "petitplanetgameplay",
+        "cozygaming",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 15255
+        }
+      ],
+      "lastViews": 15255,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ttR8vAGsQ5Y",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "The 51 BIGGEST Petit Planet Mistakes (And How to Fix Them)",
+      "publishDate": "2026-12-05 00:00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetguide",
+        "cozygames",
+        "cozygaming",
+        "beginnerguide",
+        "petitplanetcc",
+        "planettenderlife",
+        "finalbetatest",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 7715
+        }
+      ],
+      "lastViews": 7715,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=luEovTaiA_o",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "Don't Miss These 11 FREE Petit Planet Launch Codes! (Limited-Time Collab Rewards)",
+      "publishDate": "2026-12-05 00:00:00",
+      "tags": [
+        "planettenderlife",
+        "petitplanet",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments",
+        "ptplcreationsevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1003
+        }
+      ],
+      "lastViews": 1003,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UPVZrwdK1DI",
+      "platform": "youtube",
+      "creator": "ajayyp",
+      "title": "Fall Asleep While I Play Petit Planet! | Relaxing Longplay ASMR",
+      "publishDate": "2026-12-05 00:00:00",
+      "tags": [
+        "petitplanet",
+        "relaxing",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 116
+        }
+      ],
+      "lastViews": 116,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LwtyzgPI5Fg",
+      "platform": "youtube",
+      "creator": "MoonSugarCake",
+      "title": "PETIT PLANET IS HERE RAHHH🔮 !discord [DROPS]",
+      "publishDate": "2026-12-04 23:00:33",
+      "tags": [
+        "petitplanet",
+        "infinitynikki",
+        "exploring",
+        "ad"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3875
+        }
+      ],
+      "lastViews": 3875,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zx35wduorIQ",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "PETIT PLANET is finally here and free for everyone! JOIN ME!",
+      "publishDate": "2026-12-04 20:22:57",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1592
+        }
+      ],
+      "lastViews": 1592,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8NznPjy75uk",
+      "platform": "youtube",
+      "creator": "SnowFable",
+      "title": "Petit Planet OFFICIAL LAUNCH!!!!",
+      "publishDate": "2026-12-04 19:20:34",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "cozygaming"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 133
+        }
+      ],
+      "lastViews": 133,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-e0oN-yVhUU",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "PETIT PLANET YA ESTÁ AQUÍ Y ES GRATIS! 🥹",
+      "publishDate": "2026-12-04 18:30:03",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "hoyoverse",
+        "juegoscozy",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2723
+        }
+      ],
+      "lastViews": 2723,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=62P-SiqlX8M",
+      "platform": "youtube",
+      "creator": "G4T0_4",
+      "title": "¡PETIT PLANET YA ESTÁ AQUÍ! 🥹 ¿MERECE LA PENA? + CÓMO DESCARGARLO ✅",
+      "publishDate": "2026-12-04 17:00:01",
+      "tags": [
+        "petitplanet",
+        "petitplanetupdate",
+        "petitplanetcc",
+        "hoyoverse",
+        "juegoscozy",
+        "cozygames",
+        "espa",
+        "download",
+        "descargar",
+        "gu",
+        "guide",
+        "review"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4367
+        }
+      ],
+      "lastViews": 4367,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SqBMwA4xugY",
+      "platform": "youtube",
+      "creator": "Lirinnnnfc",
+      "title": "[🔴LIVE] Petit Planet : ออกเดินทางแบบของจริง จากใจผู้เล่นเบต้าเทสเตอร์อีกครั้ง",
+      "publishDate": "2026-12-04 16:26:50",
+      "tags": [
+        "petitplanet",
+        "petitplanetth",
+        "petitplanetthailand",
+        "petitplanet1204",
+        "lirinnnnfc"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4246
+        }
+      ],
+      "lastViews": 4246,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=231j9HaF9-4",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet สอนทำเควส \"ดาวชวนชิม\"",
+      "publishDate": "2026-12-04 16:24:08",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1477
+        }
+      ],
+      "lastViews": 1477,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=V89cPvoKH7w",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Tips for Beginners in #PetitPlanet",
+      "publishDate": "2026-12-04 15:45:37",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3873
+        }
+      ],
+      "lastViews": 3873,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@fluffykawaiijo_/video/7715463904490507559",
+      "platform": "tiktok",
+      "creator": "fluffykawaiijo_",
+      "title": "Meet Heyu from Petit Planet #Heyu #PetitPlanet #PetitPlanetMoments   Learn everything there is to know about Heyu from Petit Planet !",
+      "publishDate": "2026-12-04 15:00:07+00:00",
+      "tags": [
+        "heyu",
+        "petitplanet",
+        "petitplanetmoments"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 575
+        }
+      ],
+      "lastViews": 575,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@cutebyxd/video/7715451231782685970",
+      "platform": "tiktok",
+      "creator": "cutebyxd",
+      "title": "The NPC animations in Petit Planet are so funny! 😭 #PetitPlanet #PTPLCreationEventS1 #PetitPlanetGameplay #PetitPlanetGame ",
+      "publishDate": "2026-12-04 14:11:27+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetgameplay",
+        "petitplanetgame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2113
+        }
+      ],
+      "lastViews": 2113,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=O3QZHoJEN5A",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet วางบ้านผิด หันบ้านผิดด้าน ทำยังไงดี?",
+      "publishDate": "2026-12-04 13:54:12",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5826
+        }
+      ],
+      "lastViews": 5826,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=oMiNlm54Ilc",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Tips Pemula Petit Planet Indonesia — Jangan Jual Item Ini!",
+      "publishDate": "2026-12-04 13:32:42",
+      "tags": [
+        "petitplanet",
+        "petitplanetindonesia",
+        "hoyoverse",
+        "petitplanetguide",
+        "cozygames",
+        "gameterbaru2026",
+        "gamemobile",
+        "gamepc",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 22751
+        }
+      ],
+      "lastViews": 22751,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=idhrSYefu1Y",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "Complete Beginner Guide: Everything to do on Day 1 In Petit Planet",
+      "publishDate": "2026-12-04 13:32:02",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3920
+        }
+      ],
+      "lastViews": 3920,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hFT1GLXUAq0",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Hexia or Taffeh? What's the Difference?  #petitplanet #cozygame #hoyoverse",
+      "publishDate": "2026-12-04 12:43:07",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5077
+        }
+      ],
+      "lastViews": 5077,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7715423551678942485",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Redeem Code Petit Planet #PetitPlanet #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 12:23:56+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 29600
+        }
+      ],
+      "lastViews": 29600,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715396210705698068",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Mencoba Menangkap Tetanggaku #PetitPlanet #PTPLCreationEventS1 #Hoyo",
+      "publishDate": "2026-12-04 10:37:51+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyo"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 728
+        }
+      ],
+      "lastViews": 728,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=okepATkYK-E",
+      "platform": "youtube",
+      "creator": "fluffisle",
+      "title": "FIRST EVENT in Petit Planet: Season of Snowfall",
+      "publishDate": "2026-12-04 10:20:02",
+      "tags": [],
+      "hitA": false,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 0
+        }
+      ],
+      "lastViews": 0,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Q6qepVSduok",
+      "platform": "youtube",
+      "creator": "PowderColour",
+      "title": "Petit Planet :: เปิดให้เล่นอย่างเป็นทางการวันแรก !! #PetitPlanet #PetitPlanet1204",
+      "publishDate": "2026-12-04 10:08:38",
+      "tags": [
+        "petitplanet",
+        "starseagnalarrival",
+        "ptplcreationevents1",
+        "petitplanet1204",
+        "petitplanetlaunch"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 380
+        }
+      ],
+      "lastViews": 380,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=C7Ll-7n1-A4",
+      "platform": "youtube",
+      "creator": "veshurik",
+      "title": "🌏РЕЛИЗ PETIT PLANET - СМОТРИМ ИГРУ! [СТРИМ 11]",
+      "publishDate": "2026-12-04 09:18:12",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 95
+        }
+      ],
+      "lastViews": 95,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aazLJznCxI8",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "FAKTANYA Gak Usah Takut Salah Pilih Galaxy Di Petit Planet Indonesia",
+      "publishDate": "2026-12-04 09:01:47",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5484
+        }
+      ],
+      "lastViews": 5484,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715366621866495253",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Who's Your Favorite Neighbor? #PetitPlanet #PTPLCreationEventS1 #Hoyo",
+      "publishDate": "2026-12-04 08:43:03+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyo"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3474
+        }
+      ],
+      "lastViews": 3474,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=llAQvzRmOQs",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet 8 สิ่งที่มือใหม่ต้องรู้! ข้อควรรู้ก่อนเล่น",
+      "publishDate": "2026-12-04 07:21:46",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "hoyoverse",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 7233
+        }
+      ],
+      "lastViews": 7233,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HPKMDgbpFCs",
+      "platform": "youtube",
+      "creator": "Justinated",
+      "title": "🔴 Petit Planet เปิดแล้ววันนี้! พาทัวร์แนะนำเกมไปด้วยกัน มือใหม่ต้องเล่นยังไงบ้าง?",
+      "publishDate": "2026-12-04 07:18:00",
+      "tags": [
+        "justinated",
+        "hoyocreators",
+        "petitplanet",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 19826
+        }
+      ],
+      "lastViews": 19826,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ob-5j0Ar6fk",
+      "platform": "youtube",
+      "creator": "BarbsCorner",
+      "title": "Petit Planet Waiting Room 🌍 RELEASE DAY is HERE! First Look & Gameplay 👀",
+      "publishDate": "2026-12-04 07:13:50",
+      "tags": [
+        "petitplanet",
+        "petitplanetrelease",
+        "ptplcreationevents1",
+        "petitplanetcc",
+        "cozygames",
+        "vtuber",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 9973
+        }
+      ],
+      "lastViews": 9973,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715341315893988628",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Nyoba Nangis ke NPC Petit Planet #PetitPlanet #Hoyo #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 07:04:55+00:00",
+      "tags": [
+        "petitplanet",
+        "hoyo",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1391
+        }
+      ],
+      "lastViews": 1391,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=m6IFy9iyBtA",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "วันแรกก็ตันแล้ว ทำอะไรต่อดี? #PetitPlanet #stagflationtv #PetitPlanet1204 #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 06:24:32",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 12500
+        }
+      ],
+      "lastViews": 12500,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UEMcYu2Dow8",
+      "platform": "youtube",
+      "creator": "ripryofficial",
+      "title": "[PTP] เนื้อเรื่องวันแรกต่อ - Story | Petit Planet Part.30.5",
+      "publishDate": "2026-12-04 06:19:00",
+      "tags": [
+        "hoyocreators",
+        "petitplanet",
+        "petitplanet1204",
+        "ripry",
+        "leothemushrooms",
+        "petitplanetmoments",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3552
+        }
+      ],
+      "lastViews": 3552,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715324762658065685",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Which Outfit Is Your Favorite? #PetitPlanet #PetitPlanetCC #Hoyo #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 06:00:37+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "hoyo",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 27600
+        }
+      ],
+      "lastViews": 27600,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DZNPF9c_rhk",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Petit Planet Beginner's Guide: Daily Tasks, Early Game Tips & More ✨ #PetitPlanet",
+      "publishDate": "2026-12-04 06:00:12",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "petitplanetguide",
+        "beginnersguide",
+        "cozygames",
+        "hoyoverse",
+        "petitplanettips"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 54612
+        }
+      ],
+      "lastViews": 54612,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@scardiaagni/video/7715322672246295829",
+      "platform": "tiktok",
+      "creator": "scardiaagni",
+      "title": "hari ini udah rilis loh yak 🙀 #PetitPlanet #PTPLCreationEventS1 #gamebaru #cozygame ",
+      "publishDate": "2026-12-04 05:52:33+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "gamebaru",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 19800
+        }
+      ],
+      "lastViews": 19800,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@cutebyxd/video/7715315946507848978",
+      "platform": "tiktok",
+      "creator": "cutebyxd",
+      "title": "Petit Planet is finally here 🥹💗 #PetitPlanet #PTPLCreationEventS1 #PetitPlanetBuilds ",
+      "publishDate": "2026-12-04 05:26:27+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetbuilds"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 12300
+        }
+      ],
+      "lastViews": 12300,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gv896nrL9jE",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "6 вещей, которые стоит делать КАЖДЫЙ ДЕНЬ в Petit Planet 🌸",
+      "publishDate": "2026-12-04 05:00:37",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 12010
+        }
+      ],
+      "lastViews": 12010,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=e8BoPy73l7Y",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet แจกโค้ด พร้อมสอนวิธีใส่โค้ด",
+      "publishDate": "2026-12-04 04:49:45",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1468
+        }
+      ],
+      "lastViews": 1468,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QpKU5aIgnps",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Bedanya Kalau Pilih Hexia dan Taffeh #PetitPlanet #Hoyoverse #short",
+      "publishDate": "2026-12-04 04:48:30",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 8760
+        }
+      ],
+      "lastViews": 8760,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3F25jTqa5Yc",
+      "platform": "youtube",
+      "creator": "GagalPaham",
+      "title": "Live  : Akhirnya Rilis Yuk Cobain - Petit Planet",
+      "publishDate": "2026-12-04 04:35:12",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreator",
+        "hoyoverse",
+        "hoyocreators",
+        "hoyocreator"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1222
+        }
+      ],
+      "lastViews": 1222,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rfyDjJkRlcI",
+      "platform": "youtube",
+      "creator": "ripryofficial",
+      "title": "[PTP] เกมเปิดแล้ว! เริ่มต้นหล่อเลี้ยงดาว & ลุยเนื้อเรื่องวันแรก - Story | Petit Planet Part.30",
+      "publishDate": "2026-12-04 04:13:47",
+      "tags": [
+        "hoyocreators",
+        "petitplanet",
+        "petitplanet1204",
+        "ripry",
+        "leothemushrooms",
+        "petitplanetmoments",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4319
+        }
+      ],
+      "lastViews": 4319,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=j8QyQALPjKQ",
+      "platform": "youtube",
+      "creator": "GamingMobileGM",
+      "title": "Petit Planet (HoYoverse) - Global Release Gameplay (Android/iOS)",
+      "publishDate": "2026-12-04 03:05:07",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetgameplay",
+        "gamingmobile"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 15463
+        }
+      ],
+      "lastViews": 15463,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6bg-8pBeCZU",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "КАКУЮ ПЛАНЕТУ ВЫБРАТЬ НА СТАРТЕ? 🌍 Хэся или Тафис | Petit Planet",
+      "publishDate": "2026-12-04 03:00:32",
+      "tags": [
+        "petitplanet"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 18966
+        }
+      ],
+      "lastViews": 18966,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=I_pFDX5pDYg",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "JANGAN ASAL PILIH! Perbedaan Galaxy Hexia vs Taffeh di Petit Planet (Newbie Wajib Tau)",
+      "publishDate": "2026-12-04 02:13:42",
+      "tags": [
+        "petitplanet",
+        "petitplanetindonesia",
+        "hoyoverse",
+        "petitplanetguide",
+        "cozygames",
+        "gameterbaru2026",
+        "gamemobile",
+        "gamepc",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 26663
+        }
+      ],
+      "lastViews": 26663,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@gindgaming/video/7715263604689472788",
+      "platform": "tiktok",
+      "creator": "gindgaming",
+      "title": "Gak Perlu Pusing, Langsung Jelajahi dulu Starsea! #PetitPlanet#PetitPlanetCC#Hoyo #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 02:03:21+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcc",
+        "hoyo",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 9242
+        }
+      ],
+      "lastViews": 9242,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=W4sDSp0fNvA",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet มือใหม่เลือกดาวไหนดี?",
+      "publishDate": "2026-12-04 02:01:48",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2402
+        }
+      ],
+      "lastViews": 2402,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@cutebyxd/video/7715261004426366216",
+      "platform": "tiktok",
+      "creator": "cutebyxd",
+      "title": "Petit Planet is out now! Come play with me, guys! 😭💗 #PetitPlanet #PTPLCreationEventS1 #PetitPlanetBuilds",
+      "publishDate": "2026-12-04 01:53:21+00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "petitplanetbuilds"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 5542
+        }
+      ],
+      "lastViews": 5542,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7715242117638982933",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Event Web Petit Planet #PetitPlanet #PetitPlanetCreations #PTPLCreationEventS1",
+      "publishDate": "2026-12-04 00:39:57+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations",
+        "ptplcreationevents1"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 20600
+        }
+      ],
+      "lastViews": 20600,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=5dyV5esWymE",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "สปอยตู้ใหม่ Seasonal Picks ตู้เล็ก ธีมสายรุ้ง และ ฝน #PetitPlanet #stagflationtv #PetitPlanet1204",
+      "publishDate": "2026-12-04 00:21:13",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4353
+        }
+      ],
+      "lastViews": 4353,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=mr465mhOkpE",
+      "platform": "youtube",
+      "creator": "thezoibean",
+      "title": "Just Started Petit Planet? Build THIS With Your Starter Houses!",
+      "publishDate": "2026-12-04 00:00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "petitplanetlaunch",
+        "ptplcreationevents1",
+        "ad"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 28303
+        }
+      ],
+      "lastViews": 28303,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/nXjy0V5pcI4",
+      "platform": "youtube",
+      "creator": "PlanetMooooonstar",
+      "title": "Claim These Free Petit Planet Codes Before They Expire!",
+      "publishDate": "2026-12-04 00:00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcodes",
+        "hoyoverse",
+        "gamingshorts",
+        "freerewards",
+        "redeemcodes",
+        "giftcodes",
+        "cozygames",
+        "mobilegaming",
+        "planettenderlife",
+        "finalbetatest",
+        "petitplanetcc",
+        "petitplanetmoments"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 10562
+        }
+      ],
+      "lastViews": 10562,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZCf4cFPNOT0",
+      "platform": "youtube",
+      "creator": "MoonSugarCake",
+      "title": "Petit Planet x Infinity Nikki [01] 🌸 Gacha & Banners Comparison",
+      "publishDate": "2026-12-04 00:00:00",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "comparison",
+        "ad"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 6637
+        }
+      ],
+      "lastViews": 6637,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/HICTmN2zOqY",
+      "platform": "youtube",
+      "creator": "itsrecelix",
+      "title": "Petit Planet Currencies Explained With Genshin Impact",
+      "publishDate": "2026-12-04 00:00:00",
+      "tags": [
+        "shorts",
+        "petitplanet",
+        "petitplanetcc",
+        "hoyocreators"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 681
+        }
+      ],
+      "lastViews": 681,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tROCbR7DDxg",
+      "platform": "youtube",
+      "creator": "arcanehemlock",
+      "title": "4 things to know before you start Petit Planet! 🫶",
+      "publishDate": "2026-12-03 23:40:14",
+      "tags": [
+        "petitplanet",
+        "ptplcreationevents1",
+        "newgame",
+        "cozygaming",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1864
+        }
+      ],
+      "lastViews": 1864,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JKLHIzhlZ_U",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Bought THIS for Petit Planet #petitplanet #hoyoverse #cozygame",
+      "publishDate": "2026-12-03 19:39:20",
+      "tags": [
+        "petitplanet",
+        "cozygame",
+        "cozygamer",
+        "cozygaming",
+        "lenovolegion"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3507
+        }
+      ],
+      "lastViews": 3507,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hcDlkXbYd2g",
+      "platform": "youtube",
+      "creator": "ripryofficial",
+      "title": "[PTP] รู้ข้อมูลก่อนเกมเปิด เล่นสบาย สไตล์เปตี๊ดดดด - Pre-Launch | Petit Planet Part.29",
+      "publishDate": "2026-12-03 17:02:07",
+      "tags": [
+        "hoyocreators",
+        "petitplanet",
+        "petitplanet1204",
+        "ripry",
+        "leothemushrooms",
+        "petitplanetmoments",
+        "petitplanetcc"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 4943
+        }
+      ],
+      "lastViews": 4943,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ygfC9KOUD4o",
+      "platform": "youtube",
+      "creator": "STAGFLATIONTH",
+      "title": "สปอยตู้ใหม่ Starsea Call ตู้แรกของเกม ! #PetitPlanet #stagflationtv #PetitPlanet1204 #เกมใหม่",
+      "publishDate": "2026-12-03 15:39:40",
+      "tags": [
+        "petitplanet",
+        "stagflationtv",
+        "petitplanet1204"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 3756
+        }
+      ],
+      "lastViews": 3756,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7715065970049731846",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Server dan Pilihan Planet di Petit Planet #PetitPlanet #PetitPlanetCreations ",
+      "publishDate": "2026-12-03 13:16:22+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 21700
+        }
+      ],
+      "lastViews": 21700,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7715063496370801941",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สรุปเรทกาชา petit planet กดกี่ครั้งการันตี ได้ซ้ำทำยังไง #PetitPlanet #PetitPlanet1204 #mobilegame #cozygames ",
+      "publishDate": "2026-12-03 13:06:44+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "mobilegame",
+        "cozygames"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 392
+        }
+      ],
+      "lastViews": 392,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RTKzAbL60YE",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Info Spek HP & PC Petit Planet #PetitPlanet #Hoyoverse #short",
+      "publishDate": "2026-12-03 11:58:59",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1887
+        }
+      ],
+      "lastViews": 1887,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=E5cFUmexRKY",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "Jadwal Rilis Petit Planet #PetitPlanet #Hoyoverse #short",
+      "publishDate": "2026-12-03 08:43:31",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1355
+        }
+      ],
+      "lastViews": 1355,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714992005864099092",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สินค้าประจำฤดูกาล เมฆาฟ้าใส และ ไร้ฝน เฟอร์ธีม ดาวต้นอ่อนลูก้า #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame ",
+      "publishDate": "2026-12-03 08:29:20+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 336
+        }
+      ],
+      "lastViews": 336,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RK7WKKwTKBE",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "Hexia or Taffeh? WATCH This BEFORE You Choose! 🪐 #PetitPlanet",
+      "publishDate": "2026-12-03 06:00:36",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 83684
+        }
+      ],
+      "lastViews": 83684,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714948988700560660",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "PVแฟชั่น สายกาชาห้ามพลาด กาแล็กซี่ตามฝัน vs ห้วงดาวตามฝัน 4 ธันวาพร้อมวันเปิดเกม #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame ",
+      "publishDate": "2026-12-03 05:42:26+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 610
+        }
+      ],
+      "lastViews": 610,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DAjIqU6R0VU",
+      "platform": "youtube",
+      "creator": "siciko",
+      "title": "JANGAN ASAL MAIN! 13 Hal Wajib Tahu Sebelum Rilis Petit Planet (Spek, Gacha & Redeem Code)",
+      "publishDate": "2026-12-03 04:51:42",
+      "tags": [
+        "petitplanet",
+        "hoyoverse",
+        "petitplanetcbt",
+        "gameplayindonesia",
+        "gameterbaru2026",
+        "gamepc",
+        "gamemobile"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 21678
+        }
+      ],
+      "lastViews": 21678,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7714929677214829830",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Banner Gacha Floradise Petit Planet #PetitPlanet #PetitPlanetCreations ",
+      "publishDate": "2026-12-03 04:27:31+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 18200
+        }
+      ],
+      "lastViews": 18200,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/nXTeJwOesBQ",
+      "platform": "youtube",
+      "creator": "itsrecelix",
+      "title": "Petit Planet Launch Rewards And Redeem Codes",
+      "publishDate": "2026-12-03 00:00:00",
+      "tags": [
+        "shorts",
+        "petitplanet",
+        "petitplanetcc",
+        "hoyocreators"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2702
+        }
+      ],
+      "lastViews": 2702,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/deqzb3pEU8Y",
+      "platform": "youtube",
+      "creator": "itsrecelix",
+      "title": "Don't Sell This In Petit Planet",
+      "publishDate": "2026-12-03 00:00:00",
+      "tags": [
+        "shorts",
+        "petitplanet",
+        "petitplanetcc",
+        "hoyocreators"
+      ],
+      "hitA": true,
+      "hitB": true,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1127
+        }
+      ],
+      "lastViews": 1127,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714796721942875406",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "WHO IS READY FOR PETIT PLANET Posting my clips from beta testing #cozygaming  #acnh  #petitplanet  #hoyo #cozygame ",
+      "publishDate": "2026-12-02 19:52:10+00:00",
+      "tags": [
+        "cozygaming",
+        "acnh",
+        "petitplanet",
+        "hoyo",
+        "cozygame"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1174
+        }
+      ],
+      "lastViews": 1174,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@fluffykawaiijo_/video/7714721708233526561",
+      "platform": "tiktok",
+      "creator": "fluffykawaiijo_",
+      "title": "Meet Glenn from Petit Planet #Glenn #PetitPlanet #PetitPlanetMoments   Learn everything there is to know about Glenn from Petit Planet !   Add me on the EU Petit Planet server: 7001353",
+      "publishDate": "2026-12-02 15:00:08+00:00",
+      "tags": [
+        "glenn",
+        "petitplanet",
+        "petitplanetmoments"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 714
+        }
+      ],
+      "lastViews": 714,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@lalinthealien/video/7714663378895080725",
+      "platform": "tiktok",
+      "creator": "lalinthealien",
+      "title": "สปอยกาชา ที่พำนักทุ่งดอกไม้ 4 ธันวาคมนี้ #PetitPlanet #PetitPlanet1204 #cozygames #mobilegame #lalinthealien ",
+      "publishDate": "2026-12-02 11:14:05+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "cozygames",
+        "mobilegame",
+        "lalinthealien"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1291
+        }
+      ],
+      "lastViews": 1291,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7r8uyQ8ECQg",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet | ส่องสินค้าประจำฤดูกาลแบบไวๆ",
+      "publishDate": "2026-12-02 10:45:57",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 232
+        }
+      ],
+      "lastViews": 232,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714656061310946568",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Petit Planet | ส่องสินค้าประจำฤดูกาลแบบไวๆ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ ตอนเทสยังไม่มีตู้ชุดตัวละครผู้ชาย (ไร้ฝน) แต่ตอนเปิดจริงจะมีชุดผู้ชายเพิ่มเข้ามาด้วยค่ะ ดูจาก PV ใหม่ล่าสุดของออฟฟิเชียลได้เลย ⭐ เซ็ตเสื้อผ้า \"เมฆาฟ้าใส\" ⭐ เฟอร์นิเจอร์ธีม \"ดาวต้นอ่อนลูก้า\" รอดูของจริงตอนเกมอีกทีนะคะ #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 10:45:45+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 201
+        }
+      ],
+      "lastViews": 201,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642685276982536",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Petit Planet | ส่องของในตู้กาชา \"ที่พำนักทุ่งดอกไม้\" (Floradise) แบบไวๆ 🌸✨ คลิปนี้สีน้ำอัดไว้ตอนเซิร์ฟเทสรอบก่อนนะคะ *รายละเอียดอาจมีการเปลี่ยนแปลงตอนเซิร์ฟเปิดจริงนะคะ* #PetitPlanet #PetitPlanet1204 #Floradise #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:53:50+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "floradise",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 266
+        }
+      ],
+      "lastViews": 266,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8H2WM1F1LqU",
+      "platform": "youtube",
+      "creator": "DailyCozySeenam",
+      "title": "Petit Planet | ส่องของในตู้กาชา \"ที่พำนักทุ่งดอกไม้\" (Floradise) แบบไวๆ",
+      "publishDate": "2026-12-02 09:53:43",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "floradise",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 386
+        }
+      ],
+      "lastViews": 386,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714642099748097287",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Countdown 2 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-02 09:51:34+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 99
+        }
+      ],
+      "lastViews": 99,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=h699r_B_ZJY",
+      "platform": "youtube",
+      "creator": "petit.melomue",
+      "title": "5 TIPS to Know BEFORE Petit Planet Launches 🪐 #PetitPlanet",
+      "publishDate": "2026-12-02 04:00:31",
+      "tags": [
+        "petitplanet",
+        "petitplanetgameplay",
+        "cozygames",
+        "petitplanetstardrifttest",
+        "petitplanetcreations",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 23340
+        }
+      ],
+      "lastViews": 23340,
+      "delta": 0
+    },
+    {
+      "url": "https://www.youtube.com/shorts/daTKmOnc97g",
+      "platform": "youtube",
+      "creator": "blinchikkks",
+      "title": "A new cozy game is coming soon! All about the Petit Planet release 🌱",
+      "publishDate": "2026-12-02 00:00:00",
+      "tags": [
+        "petitplanet",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 2048
+        }
+      ],
+      "lastViews": 2048,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714448613753031950",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "IDC I LOVE PETIT PLANET 😛 . . . . . . . Key Words: #cozygaming  Cozy game gaming Cozy game recommendation girl gamer Petit Planet - Cozy Cosmos Trailer | Weave Your Dreams Beneath the Stars #PetitPlanet  Petit Planet Coziness Test acng #acnh #infinitynikki 『プチプラネット』居心地PV｜ここは、「夢」が見える星！  #プチプラネット ",
+      "publishDate": "2026-12-01 21:20:49+00:00",
+      "tags": [
+        "cozygaming",
+        "petitplanet",
+        "acnh",
+        "infinitynikki",
+        "プチプラネット"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 943
+        }
+      ],
+      "lastViews": 943,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@hobikage_games/video/7714415787410214158",
+      "platform": "tiktok",
+      "creator": "hobikage_games",
+      "title": "Petit Planet I such a good cozy game I'm tried if people hating on it.  . . . . . . . Key Words: #cozygaming  Cozy game gaming Cozy game recommendation girl gamer Petit Planet - Cozy Cosmos Trailer | Weave Your Dreams Beneath the Stars #PetitPlanet  Petit Planet Coziness Test acng #acnh #infinitynikki 『プチプラネット』居心地PV｜ここは、「夢」が見える星！  #プチプラネット ",
+      "publishDate": "2026-12-01 19:13:26+00:00",
+      "tags": [
+        "cozygaming",
+        "petitplanet",
+        "acnh",
+        "infinitynikki",
+        "プチプラネット"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 6904
+        }
+      ],
+      "lastViews": 6904,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714358164770163969",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "Countdown 3 days to Petit Planet 🪐 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam",
+      "publishDate": "2026-12-01 15:29:44+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 238
+        }
+      ],
+      "lastViews": 238,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@dailycozyseenam/video/7714357551709572360",
+      "platform": "tiktok",
+      "creator": "dailycozyseenam",
+      "title": "สีน้ำหยิบไกด์เก่าช่วงเทสรอบก่อนๆ มาให้ส่องระบบน่ารักๆ ภายในเกมเรียกน้ำย่อยกันก่อน แชร์ไปป้ายยาเพื่อนได้เลยค่ะ ส่วนไกด์ฉบับใหม่แบบอัปเดตล่าสุด ไว้มาทยอยลงแบบจัดเต็มวันที่ 4 ธันวาคมนี้นะคะ รอบนี้จะชวนช่อง ขอเล่นอีกตา มาช่วยกันลุยทำข้อมูลไกด์ด้วย  ฝากกดติดตามทั้ง Daily Cozy Seenam และ @ขอเล่นอีกตา  ด้วยนะคะ 💕 #PetitPlanet #PetitPlanet1204 #DailyCozySeenam #HoYoverse",
+      "publishDate": "2026-12-01 15:27:21+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanet1204",
+        "dailycozyseenam",
+        "hoyoverse"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 9283
+        }
+      ],
+      "lastViews": 9283,
+      "delta": 0
+    },
+    {
+      "url": "https://www.instagram.com/p/DgYsi4-TG0E/",
+      "platform": "instagram",
+      "creator": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 08:30:06",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 1935
+        }
+      ],
+      "lastViews": 1935,
+      "delta": 0
+    },
+    {
+      "url": "https://www.tiktok.com/@luciamiauvy/video/7714094628265348372",
+      "platform": "tiktok",
+      "creator": "luciamiauvy",
+      "title": "Petit Planet Rilis Tanggal 4 Desember! Pre download sekarang! #PetitPlanet #PetitPlanetCreations",
+      "publishDate": "2026-12-01 00:30:00+00:00",
+      "tags": [
+        "petitplanet",
+        "petitplanetcreations"
+      ],
+      "hitA": true,
+      "hitB": false,
+      "firstSeen": null,
+      "series": [
+        {
+          "t": "15:08",
+          "views": 26000
+        }
+      ],
+      "lastViews": 26000,
+      "delta": 0
+    }
+  ],
+  "newVideoCount": 0,
+  "live": {
+    "nowCount": 33,
+    "viewers": 2109,
+    "list": [
+      {
+        "name": "Barbara Filled Out",
+        "viewers": 27,
+        "game": "Infinity Nikki",
+        "time": "23:00"
+      },
+      {
+        "name": "Fable SnowFable",
+        "viewers": 23,
+        "game": "Just Chatting",
+        "time": "05:05"
+      },
+      {
+        "name": "Beanhive Cafe",
+        "viewers": 4,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "Raylazerkitty",
+        "viewers": 28,
+        "game": "Petit Planet",
+        "time": "04:07"
+      },
+      {
+        "name": "AyumiLeeVT",
+        "viewers": 82,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "Fluff'isle",
+        "viewers": 51,
+        "game": "Petit Planet",
+        "time": "23:03"
+      },
+      {
+        "name": "hannahpangea",
+        "viewers": 11,
+        "game": "Petit Planet",
+        "time": "06:01"
+      },
+      {
+        "name": "pinkaeons",
+        "viewers": 25,
+        "game": "Petit Planet",
+        "time": "10:05"
+      },
+      {
+        "name": "SeraNiia",
+        "viewers": 27,
+        "game": "Blue Prince",
+        "time": "12:00"
+      },
+      {
+        "name": "moonsugarcake",
+        "viewers": 114,
+        "game": "Infinity Nikki",
+        "time": "07:10"
+      },
+      {
+        "name": "fourndy",
+        "viewers": 11,
+        "game": "Petit Planet",
+        "time": "12:00"
+      },
+      {
+        "name": "ImChanelOkay",
+        "viewers": 10,
+        "game": "Petit Planet",
+        "time": "14:01"
+      },
+      {
+        "name": "BruhOfSteel",
+        "viewers": 8,
+        "game": "An Eggstremely Hard Game",
+        "time": "10:00"
+      },
+      {
+        "name": "AnnaKcau",
+        "viewers": 48,
+        "game": "Petit Planet",
+        "time": "09:01"
+      },
+      {
+        "name": "Baguette Chaussette",
+        "viewers": 77,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "Bunnies",
+        "viewers": 85,
+        "game": "Petit Planet",
+        "time": "17:02"
+      },
+      {
+        "name": "Destiny Snow",
+        "viewers": 73,
+        "game": "Petit Planet",
+        "time": "23:03"
+      },
+      {
+        "name": "Katleenz",
+        "viewers": 104,
+        "game": "Petit Planet",
+        "time": "18:04"
+      },
+      {
+        "name": "Meloka",
+        "viewers": 89,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "Otako",
+        "viewers": 85,
+        "game": "Petit Planet",
+        "time": "10:05"
+      },
+      {
+        "name": "Pan Kat",
+        "viewers": 118,
+        "game": "Yu-Gi-Oh! Master Duel",
+        "time": "15:01"
+      },
+      {
+        "name": "PerditaVulpecula",
+        "viewers": 7,
+        "game": "Special Events",
+        "time": "03:04"
+      },
+      {
+        "name": "TheMamaPotat",
+        "viewers": 87,
+        "game": "Phasmophobia",
+        "time": "17:01"
+      },
+      {
+        "name": "Tinksy",
+        "viewers": 86,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "Zeraora",
+        "viewers": 24,
+        "game": "Petit Planet",
+        "time": "19:04"
+      },
+      {
+        "name": "butterflygarden gaming",
+        "viewers": 9,
+        "game": "Petit Planet",
+        "time": "09:01"
+      },
+      {
+        "name": "leeniehunnie",
+        "viewers": 107,
+        "game": "Petit Planet",
+        "time": "23:00"
+      },
+      {
+        "name": "morifae",
+        "viewers": 79,
+        "game": "Petit Planet",
+        "time": "21:03"
+      },
+      {
+        "name": "shalalaka",
+        "viewers": 57,
+        "game": "Going My Way?",
+        "time": "09:11"
+      },
+      {
+        "name": "margoggi",
+        "viewers": 70,
+        "game": "Infinity Nikki",
+        "time": "21:03"
+      },
+      {
+        "name": "StarCrossedCh",
+        "viewers": 8,
+        "game": "The Legend of Zelda: Tears of the Kingdom",
+        "time": "15:01"
+      },
+      {
+        "name": "stal",
+        "viewers": 343,
+        "game": "Xenoblade Chronicles 3: Nintendo Switch 2 Edition",
+        "time": "23:00"
+      },
+      {
+        "name": "yuuki",
+        "viewers": 132,
+        "game": "Petit Planet",
+        "time": "15:03"
+      }
+    ]
+  },
+  "archive": [
+    {
+      "date": "2026-12-08",
+      "file": "daily-2026-12-08.html",
+      "snapshots": 1,
+      "videoCount": 179,
+      "totalViews": 1141965,
+      "creatorCount": 37,
+      "newVideoCount": 0
+    },
+    {
+      "date": "2026-12-07",
+      "file": "daily-2026-12-07.html",
+      "snapshots": 11,
+      "videoCount": 158,
+      "totalViews": 803034,
+      "creatorCount": 33,
+      "newVideoCount": 27
+    },
+    {
+      "date": "2026-12-06",
+      "file": "daily-2026-12-06.html",
+      "snapshots": 9,
+      "videoCount": 124,
+      "totalViews": 617409,
+      "creatorCount": 30,
+      "newVideoCount": 36
+    },
+    {
+      "date": "2026-12-05",
+      "file": "daily-2026-12-05.html",
+      "snapshots": 17,
+      "videoCount": 89,
+      "totalViews": 426633,
+      "creatorCount": 27,
+      "newVideoCount": 14
+    },
+    {
+      "date": "2026-12-04",
+      "file": "daily-2026-12-04.html",
+      "snapshots": 15,
+      "videoCount": 56,
+      "totalViews": 166186,
+      "creatorCount": 22,
+      "newVideoCount": 41
+    }
+  ]
+};
+</script>
+<script>
+// 日报看板渲染器：读取 window.REPORT，渲染全天小时级变化。纯原生 JS + 内联 SVG，无外部依赖。
+(function () {
+  const R = window.REPORT;
+  const root = document.getElementById('report-root');
+  if (!R || !root) return;
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---- 历史日报归档导航（无快照时也保留跨日入口）----
+  const arch = R.archive || [];
+  const sel = document.getElementById('day-select');
+  if (sel) {
+    sel.innerHTML = arch.map((a) => `<option value="${esc(a.file)}" ${a.date === R.date ? 'selected' : ''}>${esc(a.date)}（${a.snapshots} 轮）</option>`).join('');
+    sel.addEventListener('change', () => { if (sel.value) window.location.href = sel.value; });
+  }
+  const archList = document.getElementById('archive-list');
+  if (archList) {
+    archList.innerHTML = arch.map((a) => `
+      <a class="archive-card ${a.date === R.date ? 'active' : ''}" href="${esc(a.file)}">
+        <div class="d">${esc(a.date)}${a.date === R.date ? ' · 本期' : ''}</div>
+        <div class="m">${a.snapshots} 轮 · 视频 ${fmt(a.videoCount)} · 播放 ${fmt(a.totalViews)}</div>
+      </a>`).join('') || '<div class="empty">暂无历史日报记录</div>';
+  }
+
+  if (!R.snapshots.length) {
+    root.innerHTML = '<div class="empty">当天暂无快照记录。</div>';
+    return;
+  }
+
+  const snaps = R.snapshots;
+  const first = snaps[0];
+  const last = snaps[snaps.length - 1];
+
+  // ---- KPI ----
+  const kpis = [
+    { label: '快照轮次', value: snaps.length, sub: '每小时一轮' },
+    { label: '累计视频', value: fmt(last.videoCount), sub: '截至日终' },
+    { label: '累计播放', value: fmt(last.totalViews), sub: '截至日终' },
+    { label: '参与达人', value: fmt(last.creatorCount), sub: '截至日终' },
+    { label: '当日新增视频', value: fmt(R.newVideoCount), sub: '首轮之后入库' },
+    { label: '播放增量', value: '+' + fmt(last.totalViews - first.totalViews), sub: '首轮 → 日终' },
+    { label: '新增达人', value: '+' + Math.max(0, last.creatorCount - first.creatorCount), sub: '首轮 → 日终' },
+    { label: '当前在播', value: fmt(last.liveNow || 0), sub: '最近一轮观测' },
+    { label: '在线合计', value: fmt(last.liveViewers || 0), sub: '在播达人口径' },
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map((k) =>
+    `<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`
+  ).join('');
+
+  // ---- SVG 折线图 ----
+  function chart(seriesList, yMax, unit) {
+    const W = 900, H = 240, P = { l: 60, r: 20, t: 20, b: 30 };
+    const n = snaps.length;
+    const x = (i) => P.l + (W - P.l - P.r) * (n === 1 ? 0.5 : i / (n - 1));
+    const y = (v) => H - P.b - (H - P.t - P.b) * (v / Math.max(1, yMax));
+    let grid = '';
+    for (let g = 0; g <= 4; g++) {
+      const gy = P.t + (H - P.t - P.b) * g / 4;
+      const gv = Math.round(yMax * (1 - g / 4));
+      grid += `<line x1="${P.l}" y1="${gy}" x2="${W - P.r}" y2="${gy}" stroke="#e5e9f1" />`;
+      grid += `<text x="${P.l - 8}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#657189">${fmt(gv)}</text>`;
+    }
+    const xl = snaps.map((s, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#657189">${esc(s.bjTime)}</text>`).join('');
+    const lines = seriesList.map((ser) => {
+      const pts = ser.values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      const dots = ser.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${ser.color}" />`).join('');
+      return `<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="2.5" />${dots}`;
+    }).join('');
+    const legend = seriesList.map((ser) => `<span class="legend"><i style="background:${ser.color}"></i>${ser.name}</span>`).join('');
+    return `<div class="legend-bar">${legend}</div><svg viewBox="0 0 ${W} ${H}" class="trend-svg">${grid}${lines}${xl}</svg>`;
+  }
+
+  const viewsMax = Math.max(1, ...snaps.map((s) => s.totalViews));
+  const vcMax = Math.max(1, ...snaps.map((s) => Math.max(s.videoCount, s.creatorCount)));
+  document.getElementById('chart-views').innerHTML = chart([{ name: '累计播放', color: '#5547e7', values: snaps.map((s) => s.totalViews) }], viewsMax);
+  document.getElementById('chart-vc').innerHTML = chart([
+    { name: '累计视频', color: '#147d74', values: snaps.map((s) => s.videoCount) },
+    { name: '参与达人', color: '#956116', values: snaps.map((s) => s.creatorCount) },
+  ], vcMax);
+
+  // ---- 直播在线复盘 ----
+  const liveMax = Math.max(1, ...snaps.map((s) => Math.max(s.liveViewers || 0, s.liveNow || 0)));
+  const liveChartEl = document.getElementById('chart-live');
+  if (liveChartEl) liveChartEl.innerHTML = chart([
+    { name: '在线合计', color: '#147d74', values: snaps.map((s) => s.liveViewers || 0) },
+    { name: '在播达人', color: '#5547e7', values: snaps.map((s) => s.liveNow || 0) },
+  ], liveMax);
+  const liveTableEl = document.getElementById('live-table');
+  if (liveTableEl) liveTableEl.innerHTML = snaps.map((s) => {
+    const list = (s.liveList || []).map((x) => `${esc(x.name)} ${fmt(x.viewers)}`).join('、') || '—';
+    return `<tr>
+      <td>${esc(s.bjTime)}</td>
+      <td class="num">${fmt(s.liveNow || 0)}</td>
+      <td class="num">${fmt(s.liveViewers || 0)}</td>
+      <td>${list}</td>
+    </tr>`;
+  }).join('');
+
+  // ---- 小时对比表 ----
+  const platLabel = { tiktok: 'TT', youtube: 'YT', instagram: 'IG' };
+  document.getElementById('snap-table').innerHTML = snaps.map((s, i) => {
+    const plats = Object.entries(s.byPlatform || {}).map(([p, c]) => `${platLabel[p] || p} ${c}`).join(' · ');
+    return `<tr>
+      <td>${esc(s.bjTime)}</td>
+      <td class="num">${fmt(s.videoCount)}</td>
+      <td class="num">${fmt(s.totalViews)}</td>
+      <td class="num">${fmt(s.creatorCount)}</td>
+      <td class="num">${fmt(s.newCount)}</td>
+      <td class="num">${s.viewsDeltaSum >= 0 ? '+' : ''}${fmt(s.viewsDeltaSum)}</td>
+      <td>${esc(plats || '—')}</td>
+    </tr>`;
+  }).join('');
+
+  // ---- 单视频播放轨迹 ----
+  const videos = R.videos.slice().sort((a, b) => b.lastViews - a.lastViews);
+  const headCols = snaps.map((s) => `<th class="num">${esc(s.bjTime)}</th>`).join('');
+  const rows = videos.map((v) => {
+    const byT = {};
+    v.series.forEach((p) => { byT[p.t] = p.views; });
+    const cells = snaps.map((s) => `<td class="num">${byT[s.bjTime] != null ? fmt(byT[s.bjTime]) : '—'}</td>`).join('');
+    const tags = (v.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    const hit = v.hitA && v.hitB ? '<span class="pill tag-full">标签齐备</span>' : v.hitA || v.hitB ? '<span class="pill tag-partial">部分必备标签</span>' : '<span class="pill tag-none">无必备标签</span>';
+    return `<tr>
+      <td>${esc(v.creator)}<div class="sub">${platLabel[v.platform] || esc(v.platform)}</div></td>
+      <td><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title || v.url)}</a><div class="sub">发布 ${esc(v.publishDate || '—')}</div></td>
+      ${cells}
+      <td class="num">${v.delta >= 0 ? '+' : ''}${fmt(v.delta)}</td>
+      <td>${hit}<div class="tags">${tags}</div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('trajectory-head').innerHTML = headCols;
+  document.getElementById('trajectory-body').innerHTML = rows || '<tr><td colspan="20" class="empty">暂无视频</td></tr>';
+
+  // ---- 新增视频台账 ----
+  const ledger = R.videos.filter((v) => v.firstSeen).slice().sort((a, b) => String(a.firstSeen).localeCompare(String(b.firstSeen)));
+  document.getElementById('ledger-body').innerHTML = ledger.map((v) => {
+    const hit = v.hitA && v.hitB ? '齐备' : v.hitA || v.hitB ? '部分' : '无';
+    return `<tr>
+      <td>${esc(v.firstSeen)}</td>
+      <td>${esc(v.creator)}<div class="sub">${platLabel[v.platform] || esc(v.platform)}</div></td>
+      <td><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title || v.url)}</a></td>
+      <td class="num">${fmt(v.lastViews)}</td>
+      <td>${hit}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty">首轮快照后无新增视频</td></tr>';
+})();
+
+</script>
+</body>
+</html>
