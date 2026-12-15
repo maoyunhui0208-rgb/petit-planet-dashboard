@@ -65,15 +65,18 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .cum-item{display:grid;gap:2px}
 .cum-item .label{font-size:12px;color:var(--muted)}
 .cum-item .value{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.cum-line{margin-top:4px;font-size:11px;color:var(--muted);white-space:nowrap}
+.cum-line{margin-top:5px;font-size:10.5px;line-height:1.3;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+.cum-line span{display:block;line-height:1.4}
 
 /* trend bars */
-.bars{height:228px;display:flex;align-items:stretch;gap:12px;padding-top:28px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.bar-col{flex:1;min-width:24px;text-align:center;position:relative;display:flex;flex-direction:column}
+.bars{min-height:264px;display:flex;align-items:stretch;gap:10px;padding:22px 10px 12px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+.bar-col{flex:1 1 0;min-width:84px;text-align:center;position:relative;display:flex;flex-direction:column;padding:4px 4px 0}
 .bar-col b{font-size:13px;display:block;line-height:22px;flex:none}
-.bar-zone{height:96px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.bar-zone{height:92px;flex:none;display:flex;align-items:flex-end;justify-content:center}
 .bar{background:var(--accent);border-radius:5px 5px 0 0;min-width:10px;max-width:45px}
-.bar-col small{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding-top:8px;color:var(--muted)}
+.bar-col .delta-row{order:2}
+.bar-col .cum-line{order:3}
+.bar-col small{order:4;position:static;transform:none;left:auto;top:auto;white-space:nowrap;font-size:12px;padding-top:8px;margin-top:6px;color:var(--muted)}
 .bar-col .delta-row,.bar-col .cum-line{flex:none}
 #trend .note{margin-top:12px}
 
@@ -190,8 +193,8 @@ td .sub{display:block;color:var(--muted);font-size:12px;max-width:300px;margin-t
 .bar-col.active{background:var(--tint)}
 .bar-col.active .bar{background:var(--nav)}
 .bar-col .bar.pre{background:#b9b2e6}
-.delta-row{margin-top:6px;font-size:11px;color:var(--muted);white-space:nowrap}
-.delta{display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;margin:0 2px}
+.delta-row{margin-top:auto;padding-top:8px;font-size:11px;color:var(--muted);white-space:normal;display:flex;flex-direction:column;align-items:center;gap:3px}
+.delta{display:inline-flex;align-items:center;border-radius:5px;padding:1px 6px;margin:0;max-width:100%;white-space:nowrap}
 .delta.up{background:#e6f4f2;color:var(--green)}
 .delta.down{background:#fbecec;color:var(--red)}
 .delta.flat{background:#eef1f7;color:var(--muted)}
@@ -441,7 +444,7 @@ window.CAMPAIGN_DATA = {
   "meta": {
     "campaignName": "星布谷地 · 活动参与核查看板",
     "campaignNameEn": "PETIT PLANET CAMPAIGN",
-    "generatedAt": "2026-12-11 14:07",
+    "generatedAt": "2026-12-15 20:10",
     "source": "社媒公开数据（TikTok / YouTube / Instagram / Twitch）",
     "window": {
       "gte": "2026-12-01",
@@ -14637,8 +14640,8 @@ window.CAMPAIGN_DATA = {
     {
       "id": "g052",
       "name": "BruhOfSteel",
-      "country": "US",
-      "language": "en",
+      "country": "",
+      "language": "",
       "source": "",
       "accounts": {
         "tiktok": {
@@ -14658,6 +14661,13 @@ window.CAMPAIGN_DATA = {
           "windowViews": 0,
           "note": "窗口内未检索到活动视频",
           "daily": []
+        },
+        "youtube": {
+          "username": "bruhofsteel",
+          "profileUrl": "https://www.youtube.com/bruhofsteel",
+          "handle": "bruhofsteel",
+          "unresolved": true,
+          "note": ""
         },
         "twitch": {
           "username": "bruhofsteel",
@@ -14829,8 +14839,8 @@ window.CAMPAIGN_DATA = {
     {
       "id": "g053",
       "name": "CozieSweets",
-      "country": "US",
-      "language": "en",
+      "country": "",
+      "language": "",
       "source": "",
       "accounts": {
         "tiktok": {
@@ -14850,6 +14860,13 @@ window.CAMPAIGN_DATA = {
           "windowViews": 0,
           "note": "窗口内未检索到活动视频",
           "daily": []
+        },
+        "youtube": {
+          "username": "SweetsnCoZ",
+          "profileUrl": "https://www.youtube.com/@SweetsnCoZ",
+          "handle": "SweetsnCoZ",
+          "unresolved": true,
+          "note": ""
         },
         "twitch": {
           "username": "sweetsncozy",
@@ -15097,6 +15114,215 @@ window.CAMPAIGN_DATA = {
     },
     {
       "id": "g057",
+      "name": "simplysakura",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "username": "SimplySakuraYT",
+          "profileUrl": "https://www.youtube.com/@SimplySakuraYT",
+          "handle": "SimplySakuraYT",
+          "unresolved": true,
+          "note": ""
+        },
+        "twitch": {
+          "username": "simplysakura",
+          "profileUrl": "https://www.twitch.tv/simplysakura",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g058",
+      "name": "Amalie PrettyAngelBuilds",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "username": "prettyangelbuilds",
+          "profileUrl": "https://www.youtube.com/@prettyangelbuilds",
+          "handle": "prettyangelbuilds",
+          "unresolved": true,
+          "note": ""
+        },
+        "tiktok": {
+          "username": "prettyangelbuilds",
+          "profileUrl": "https://www.tiktok.com/@prettyangelbuilds",
+          "handle": "prettyangelbuilds",
+          "unresolved": true,
+          "note": ""
+        },
+        "instagram": {
+          "username": "prettyangelbuilds",
+          "profileUrl": "https://www.instagram.com/prettyangelbuilds",
+          "handle": "prettyangelbuilds",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g059",
+      "name": "힐잉",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "username": "힐잉_healing",
+          "profileUrl": "https://www.youtube.com/@힐잉_healing",
+          "handle": "힐잉_healing",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g060",
+      "name": "Strawberry Milk Farm",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "username": "StMilk_yt",
+          "profileUrl": "https://www.youtube.com/@StMilk_yt",
+          "handle": "StMilk_yt",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g061",
+      "name": "Snaxbreak",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "youtube": {
+          "username": "snaxbreak",
+          "profileUrl": "https://www.youtube.com/@snaxbreak",
+          "handle": "snaxbreak",
+          "unresolved": true,
+          "note": ""
+        },
+        "tiktok": {
+          "username": "snaxbreak",
+          "profileUrl": "https://www.tiktok.com/@snaxbreak",
+          "handle": "snaxbreak",
+          "unresolved": true,
+          "note": ""
+        },
+        "instagram": {
+          "username": "snaxbreak",
+          "profileUrl": "https://www.instagram.com/snaxbreak",
+          "handle": "snaxbreak",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g062",
+      "name": "Farik",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "tiktok": {
+          "username": "fariksaga",
+          "profileUrl": "https://www.tiktok.com/@fariksaga",
+          "handle": "fariksaga",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g063",
+      "name": "Pinkican",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "instagram": {
+          "username": "pinkican",
+          "profileUrl": "https://www.instagram.com/pinkican",
+          "handle": "pinkican",
+          "unresolved": true,
+          "note": ""
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g064",
       "name": "AnnaKcau",
       "country": "",
       "language": "",
@@ -15235,7 +15461,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g058",
+      "id": "g065",
       "name": "Baguette Chaussette",
       "country": "",
       "language": "",
@@ -15493,7 +15719,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g059",
+      "id": "g066",
       "name": "Bunnies",
       "country": "",
       "language": "",
@@ -15799,7 +16025,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g060",
+      "id": "g067",
       "name": "Destiny Snow",
       "country": "",
       "language": "",
@@ -15938,7 +16164,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g061",
+      "id": "g068",
       "name": "Katleenz",
       "country": "",
       "language": "",
@@ -16291,7 +16517,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g062",
+      "id": "g069",
       "name": "Meloka",
       "country": "",
       "language": "",
@@ -16524,7 +16750,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g063",
+      "id": "g070",
       "name": "Otako",
       "country": "",
       "language": "",
@@ -16746,7 +16972,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g064",
+      "id": "g071",
       "name": "Pan Kat",
       "country": "",
       "language": "",
@@ -17039,7 +17265,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g065",
+      "id": "g072",
       "name": "PerditaVulpecula",
       "country": "",
       "language": "",
@@ -17201,7 +17427,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g066",
+      "id": "g073",
       "name": "TheMamaPotat",
       "country": "",
       "language": "",
@@ -17542,7 +17768,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g067",
+      "id": "g074",
       "name": "Tinksy",
       "country": "",
       "language": "",
@@ -17787,7 +18013,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g068",
+      "id": "g075",
       "name": "Zeraora",
       "country": "",
       "language": "",
@@ -17914,7 +18140,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g069",
+      "id": "g076",
       "name": "butterflygarden gaming",
       "country": "",
       "language": "",
@@ -18005,7 +18231,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g070",
+      "id": "g077",
       "name": "eggdropmoon",
       "country": "",
       "language": "",
@@ -18072,7 +18298,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g071",
+      "id": "g078",
       "name": "leeniehunnie",
       "country": "",
       "language": "",
@@ -18258,7 +18484,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g072",
+      "id": "g079",
       "name": "morifae",
       "country": "",
       "language": "",
@@ -18408,7 +18634,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g073",
+      "id": "g080",
       "name": "shalalaka",
       "country": "",
       "language": "",
@@ -18570,7 +18796,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g074",
+      "id": "g081",
       "name": "margoggi",
       "country": "",
       "language": "",
@@ -18684,7 +18910,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g075",
+      "id": "g082",
       "name": "StarCrossedCh",
       "country": "",
       "language": "",
@@ -19013,7 +19239,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g076",
+      "id": "g083",
       "name": "stal",
       "country": "",
       "language": "",
@@ -19354,7 +19580,7 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g077",
+      "id": "g084",
       "name": "yuuki",
       "country": "",
       "language": "",
@@ -19493,7 +19719,79 @@ window.CAMPAIGN_DATA = {
       "note": ""
     },
     {
-      "id": "g078",
+      "id": "g085",
+      "name": "Miel Crapouille",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "mielcrapouille",
+          "profileUrl": "https://www.twitch.tv/mielcrapouille",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g086",
+      "name": "Staish",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "staish",
+          "profileUrl": "https://www.twitch.tv/staish",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g087",
+      "name": "PluckyVT",
+      "country": "",
+      "language": "",
+      "source": "",
+      "accounts": {
+        "twitch": {
+          "username": "plucky",
+          "profileUrl": "https://www.twitch.tv/plucky",
+          "note": "",
+          "manual": true
+        }
+      },
+      "status": "no_video",
+      "tagCompliance": "n/a",
+      "identityStatus": "unknown",
+      "windowVideos": 0,
+      "windowViews": 0,
+      "daily": [],
+      "liveSessions": [],
+      "liveRoster": null,
+      "note": ""
+    },
+    {
+      "id": "g088",
       "name": "Vinxie",
       "country": "ID",
       "language": "en",
@@ -19529,7 +19827,7 @@ window.CAMPAIGN_DATA = {
       "note": "窗口内未检索到活动视频"
     },
     {
-      "id": "g079",
+      "id": "g089",
       "name": "Arcane",
       "country": "US",
       "language": "en",
@@ -19866,7 +20164,7 @@ window.CAMPAIGN_DATA = {
           <div class="bar-zone"><div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 84)}px"></div></div>
           <small>${x.date.slice(5)}</small>
           <div class="delta-row">${p ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">首日</span>'}</div>
-          <div class="cum-line">累计 ${fmtNum(cum.v)} · ${cum.n} 条</div>
+          <div class="cum-line"><span>累计 ${fmtNum(cum.v)}</span><span>${cum.n} 条</span></div>
         </div>`;
     }).join("");
 
