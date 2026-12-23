@@ -18468,77 +18468,117 @@ window.CAMPAIGN_DATA = {
     {
       "date": "2026-12-01",
       "videos": 9,
-      "views": 153432
+      "views": 154077
     },
     {
       "date": "2026-12-02",
       "videos": 21,
-      "views": 248118
+      "views": 317284
     },
     {
       "date": "2026-12-03",
       "videos": 37,
-      "views": 480392
+      "views": 488922
     },
     {
       "date": "2026-12-04",
       "videos": 75,
-      "views": 1448815
+      "views": 1902802
     },
     {
       "date": "2026-12-05",
       "videos": 61,
-      "views": 1220747
+      "views": 1456023
     },
     {
       "date": "2026-12-06",
       "videos": 59,
-      "views": 935266
+      "views": 1392016
     },
     {
       "date": "2026-12-07",
       "videos": 49,
-      "views": 577482
+      "views": 678493
     },
     {
       "date": "2026-12-08",
       "videos": 41,
-      "views": 421375
+      "views": 528608
     },
     {
       "date": "2026-12-09",
       "videos": 52,
-      "views": 775468
+      "views": 1043532
     },
     {
       "date": "2026-12-10",
       "videos": 53,
-      "views": 873707
+      "views": 1180697
     },
     {
       "date": "2026-12-11",
       "videos": 44,
-      "views": 499898
+      "views": 618980
     },
     {
       "date": "2026-12-12",
       "videos": 37,
-      "views": 277325
+      "views": 459539
     },
     {
       "date": "2026-12-13",
       "videos": 22,
-      "views": 206897
+      "views": 250424
     },
     {
       "date": "2026-12-14",
       "videos": 25,
-      "views": 102334
+      "views": 167795
     },
     {
       "date": "2026-12-15",
+      "videos": 14,
+      "views": 330537
+    },
+    {
+      "date": "2026-12-16",
+      "videos": 16,
+      "views": 312954
+    },
+    {
+      "date": "2026-12-17",
+      "videos": 9,
+      "views": 129896
+    },
+    {
+      "date": "2026-12-18",
       "videos": 12,
-      "views": 71815
+      "views": 166520
+    },
+    {
+      "date": "2026-12-19",
+      "videos": 11,
+      "views": 83388
+    },
+    {
+      "date": "2026-12-20",
+      "videos": 4,
+      "views": 45299
+    },
+    {
+      "date": "2026-12-21",
+      "videos": 5,
+      "views": 45783
+    },
+    {
+      "date": "2026-12-22",
+      "videos": 8,
+      "views": 43775
+    },
+    {
+      "date": "2026-12-23",
+      "videos": 0,
+      "views": 0
     }
   ],
   "creatorGroups": [
@@ -32559,14 +32599,23 @@ window.CAMPAIGN_DATA = {
   };
   const dayOf = (v) => String(v.publishDate || "").slice(0, 10);
 
-  const ALL_DATES = [...new Set([
-    ...(DATA.dailyTrend || []).map((x) => x.date),
-    ...(DATA.videos || []).map(dayOf)
-  ].filter(Boolean))].sort();
+  // 日期轴由活动窗口和实际视频日期生成，不依赖缓存的 dailyTrend。
+  const OBSERVED_DATES = [...new Set((DATA.videos || []).map(dayOf).filter(Boolean))].sort();
+  const windowStart = Date.parse(DATA.meta?.window?.gte + "T00:00:00Z");
+  const windowEnd = Date.parse(DATA.meta?.window?.lte + "T00:00:00Z");
+  const calendarDates = [];
+  if (Number.isFinite(windowStart) && Number.isFinite(windowEnd) &&
+      windowEnd >= windowStart && windowEnd - windowStart <= 730 * 86400000) {
+    for (let t = windowStart; t <= windowEnd; t += 86400000) {
+      calendarDates.push(new Date(t).toISOString().slice(0, 10));
+    }
+  }
+  const ALL_DATES = [...new Set([...calendarDates, ...OBSERVED_DATES])].sort();
+  const comparisonDates = OBSERVED_DATES.length ? OBSERVED_DATES : ALL_DATES;
 
-  if (ALL_DATES.length) {
-    state.cmpB = ALL_DATES[ALL_DATES.length - 1];
-    state.cmpA = ALL_DATES[ALL_DATES.length - 2] || ALL_DATES[0];
+  if (comparisonDates.length) {
+    state.cmpB = comparisonDates[comparisonDates.length - 1];
+    state.cmpA = comparisonDates[comparisonDates.length - 2] || comparisonDates[0];
   }
 
   function dayStats(date) {
@@ -32754,7 +32803,12 @@ window.CAMPAIGN_DATA = {
 
   /* ---------- render: daily trend (clickable, delta vs previous day) ---------- */
   function renderTrend() {
-    const t = DATA.dailyTrend || [];
+    const stats = new Map(ALL_DATES.map(date => [date, {date, videos: 0, views: 0}]));
+    for (const v of (DATA.videos || [])) {
+      const x = stats.get(dayOf(v));
+      if (x) { x.videos++; x.views += Number(v.views) || 0; }
+    }
+    const t = [...stats.values()];
     if (!t.length) { $("#trend").innerHTML = '<div class="empty-sm">窗口内暂无每日趋势数据</div>'; return; }
     const max = Math.max(1, ...t.map((x) => x.views));
 
@@ -32774,10 +32828,10 @@ window.CAMPAIGN_DATA = {
       const cum = cumByDate[x.date];
       return `
         <div class="bar-col clickable${active ? " active" : ""}" data-date="${x.date}" title="点击查看 ${x.date} 当天明细">
-          <b>${x.videos} 条</b>
-          <div class="bar-zone"><div class="bar${pre ? " pre" : ""}" style="height:${Math.max(4, x.views / max * 84)}px"></div></div>
+          <b>${x.videos ? x.videos + " 条" : "暂无收录"}</b>
+          <div class="bar-zone"><div class="bar${pre ? " pre" : ""}" style="height:${x.videos ? Math.max(4, x.views / max * 84) : 0}px"></div></div>
           <small>${x.date.slice(5)}</small>
-          <div class="delta-row">${p ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">首日</span>'}</div>
+          <div class="delta-row">${!x.videos ? '<span class="delta flat">待补采</span>' : p && p.videos ? deltaChip(vDelta, "播放") + " " + deltaChip(nDelta, "条") : '<span class="delta flat">—</span>'}</div>
           <div class="cum-line"><span>累计 ${fmtNum(cum.v)}</span><span>${cum.n} 条</span></div>
         </div>`;
     }).join("");
@@ -32790,7 +32844,7 @@ window.CAMPAIGN_DATA = {
       </div>`;
 
     $("#trend").innerHTML = `${strip}<div class="bars">${cols}</div>
-      <div class="note">柱下为较前一日变化（绿涨 / 红跌）；浅色柱为开播前预热期；柱底为截至当天累计；点击柱体下钻当天明细</div>`;
+      <div class="note">柱下为较前一日已收录作品的变化（绿涨 / 红跌）；浅色柱为开播前预热期；柱底为截至当天累计。暂无收录不代表未发布；点击柱体下钻当天明细。</div>`;
     $("#trend").querySelectorAll(".bar-col").forEach((el) => el.addEventListener("click", () => {
       state.date = state.date === el.dataset.date ? "" : el.dataset.date;
       state.creatorPage = 1; state.videoPage = 1;
@@ -32823,7 +32877,7 @@ window.CAMPAIGN_DATA = {
             <span>${esc(g.name)}</span>
             <span class="vc">${g._dayVideos} 条</span>
             <span class="views">${fmtNum(g._dayViews)} 播放</span>
-          </div>`).join("") : '<div class="empty-sm">当天无已发布活动作品</div>'}
+          </div>`).join("") : '<div class="empty-sm">当天暂无已收录的活动作品（不代表未发布）</div>'}
       </div>`;
     const clear = $("#day-clear");
     if (clear) clear.addEventListener("click", () => {
@@ -32838,6 +32892,10 @@ window.CAMPAIGN_DATA = {
     if (!ALL_DATES.length) { body.innerHTML = '<div class="empty-sm">暂无日期可对比</div>'; return; }
     const a = dayStats(state.cmpA);
     const b = dayStats(state.cmpB);
+    if (!a.videos || !b.videos) {
+      body.innerHTML = `<div class="empty-sm">${esc(a.date)} 或 ${esc(b.date)} 暂无已收录作品，待补采后再对比。</div>`;
+      return;
+    }
     const rows = [
       { label: "视频数", unit: "条", av: a.videos, bv: b.videos },
       { label: "播放量", unit: "播放", av: a.views, bv: b.views },
